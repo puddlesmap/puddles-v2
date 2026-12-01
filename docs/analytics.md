@@ -53,7 +53,8 @@ After changing env vars, **trigger a new deploy** so the public token is baked i
 - Canonical event names match Plausible / code (`activity_opened`, `add_to_calendar_clicked`, etc.) — **no alias duplicates**
 - Manual SPA `$pageview` via [`trackPageView()`](../src/utils/analytics.ts) only (`capture_pageview: false`)
 - Autocapture off; masked session replay and heatmaps on for the public site; `/admin` does not record; no automatic `identify()` for public visitors
-- Optional admin-only control: “Mark this browser as internal” → `identify('schei_internal', { is_internal: true, user_type: 'owner' })` (no email/name)
+- Optional admin-only control: “Mark this browser as internal” → set person props `{ is_internal: true, user_type: 'owner' }` on the **current** distinct id (no `identify('schei_internal')`, no email/name)
+- Clerk sign-out calls `posthog.reset()` so the next login does not merge two parent accounts
 - No names, emails, form content, or precise location (existing prop sanitizer)
 - Production capture on `puddlesmap.com` only (unless `NEXT_PUBLIC_POSTHOG_DEBUG=true` on localhost)
 
@@ -157,8 +158,13 @@ Comparable Study 2 metrics (reading/sections, event clicks, and saves **only whe
 | Event | Properties |
 |-------|------------|
 | `activity_save_clicked` | `event_id`, `save_surface`, `intended_saved`, plus attribution props |
-| `activity_save_blocked` | `event_id`, `reason` (`persist_failed` \| `persist_error` \| `sync_failed`), `save_surface`, attribution |
-| `activity_saved` | Confirmed localStorage persistence only: `event_id`, `saved` (`true`\|`false`), `save_surface`, `discovery_origin`, optional `source_guide_slug`, `guide_view_id`, `guide_version`, `map_assisted` |
+| `activity_save_blocked` | Local persist failures only: `event_id`, `reason` (`persist_failed` \| `persist_error`), `save_surface`, attribution |
+| `activity_saved` | Confirmed localStorage **save** only: `event_id`, `saved` (`true`), `save_surface`, `discovery_origin`, optional `source_guide_slug`, `guide_view_id`, `guide_version`, `map_assisted` |
+| `activity_unsaved` | Confirmed localStorage **unsave**: `event_id`, `saved` (`false`), `save_surface`, attribution |
+| `activity_sync_failed` | Backend sync failure after local success (or background resync): `reason` (`sync_failed`), `trigger` (`save_click` \| `background`), optional `attempt`, `error`, attribution |
+| `activity_sync_succeeded` | Confirmed audience blob sync for signed-in user: `trigger`, `attempt` |
+
+Count “saves” with `activity_saved` (not raw event totals that used to include unsaves). Use `activity_sync_succeeded` when the funnel means account-level persistence.
 
 `save_surface`: `guide_article` \| `guide_map` \| `browse_list` \| `browse_map` \| `event_detail`.
 

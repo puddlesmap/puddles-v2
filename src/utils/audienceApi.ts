@@ -4,6 +4,7 @@ import type {
   AudienceSavePayload,
   NewsletterSignupSource,
 } from '../types/audience'
+import { missingClerkTokenResult, resolveClerkSessionToken } from './audienceSessionToken.mjs'
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   try {
@@ -111,14 +112,9 @@ export async function syncClerkAudienceSaves(input: {
   getToken: (options?: { skipCache?: boolean }) => Promise<string | null>
 }): Promise<AudienceContinueResponse> {
   // Prefer a fresh token — cached session JWTs expire while the UI still looks signed in.
-  let token = await input.getToken({ skipCache: true })
-  if (!token) token = await input.getToken()
+  const token = await resolveClerkSessionToken(input.getToken)
   if (!token) {
-    return {
-      ok: false,
-      error: 'No Clerk session token on this device — try Sign out, then Log in again.',
-      saves: [],
-    }
+    return missingClerkTokenResult()
   }
   const response = await fetch('/api/audience', {
     method: 'POST',

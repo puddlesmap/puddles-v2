@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
+import { emptyAudience, upsertClerkParent } from '../src/utils/audienceCore.mjs'
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'audience-store-'))
 process.env.AUDIENCE_STORE = 'file'
@@ -14,6 +15,8 @@ const {
   applySubscribeNewsletter,
   audienceConsistency,
   readAudienceView,
+  runAudienceCompareAndSwap,
+  useDeployScopedAudienceStore,
 } = await import('../netlify/lib/audience-store.mjs')
 
 test('edge-only blob context does not request a strong read', () => {
@@ -28,6 +31,14 @@ test('edge-only blob context does not request a strong read', () => {
     'strong',
   )
   assert.equal(audienceConsistency({ apiURL: 'https://api.netlify.com', siteID: 's', token: 't' }), 'strong')
+})
+
+test('Deploy Preview and branch deploys use deploy-scoped audience blobs', () => {
+  assert.equal(useDeployScopedAudienceStore({ CONTEXT: 'deploy-preview' }), true)
+  assert.equal(useDeployScopedAudienceStore({ CONTEXT: 'branch-deploy' }), true)
+  assert.equal(useDeployScopedAudienceStore({ CONTEXT: 'dev' }), true)
+  assert.equal(useDeployScopedAudienceStore({ CONTEXT: 'production' }), false)
+  assert.equal(useDeployScopedAudienceStore({}), false)
 })
 
 test('file store keeps a parent and a newsletter signup', async () => {
@@ -69,3 +80,74 @@ test('file store keeps a Clerk account signup and saved events for admin', async
   assert.equal(row.savedCount, 2)
   assert.equal(view.summary.parents >= 1, true)
 })
+
+test('identical Clerk sync leaves file payload unchanged', async () => {
+  const email = 'noop.store@example.com'
+  const saves = [{ eventId: 'library-hour', savedAt: '2026-11-20T16:00:00.000Z' }]
+  const first = await applyClerkParent({
+    userId: 'user_noop_store',
+    email,
+    saves,
+  })
+  assert.equal(first.ok, true)
+  const before = fs.readFileSync(process.env.AUDIENCE_PATH, 'utf8')
+
+  const second = await applyClerkParent({
+    userId: 'user_noop_store',
+    email,
+    saves,
+  })
+  assert.equal(second.ok, true)
+  assert.equal(second.saves.length, 1)
+  const after = fs.readFileSync(process.env.AUDIENCE_PATH, 'utf8')
+  assert.equal(after, before)
+})
+
+test('compare-and-swap re-reads after conflict then succeeds', async () => {
+  let reads = 0
+  let writes = 0
+  let etag = 'v1'
+  const base = emptyAudience()
+
+  const result = await runAudienceCompareAndSwap({
+    maxAttempts: 4,
+    read: async () => {
+      reads += 1
+      return { state: structuredClone(base), etag, backend: 'mock' }
+    },
+    write: async (loaded) => {
+      writes += 1
+      if (loaded.etag === 'v1' && writes === 1) {
+        etag = 'v2'
+        return false
+      }
+      return true
+    },
+    apply: (state) =>
+      upsertClerkParent(state, {
+        userId: 'user_cas',
+        email: 'cas@example.com',
+        saves: [{ eventId: 'cas-event', savedAt: '2026-11-21T00:00:00.000Z' }],
+      }),
+  })
+
+  assert.equal(result.ok, true)
+  assert.equal(result.saves.length, 1)
+  assert.equal(reads, 2)
+  assert.equal(writes, 2)
+})
+
+test('compare-and-swap fails when strong reads keep erroring', async () => {
+  const result = await runAudienceCompareAndSwap({
+    maxAttempts: 3,
+    read: async () => {
+      throw new Error('Strong blob read unavailable')
+    },
+    write: async () => true,
+    apply: () => ({ ok: true, state: emptyAudience() }),
+  })
+  assert.equal(result.ok, false)
+  assert.equal(result.status, 503)
+  assert.match(result.error, /Strong blob read unavailable/)
+})
+

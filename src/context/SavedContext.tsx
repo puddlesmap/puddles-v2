@@ -16,12 +16,18 @@ import {
   activeLocalEventIds,
   mergeRemoteActiveSaves,
   readLocalSaves,
+  readRemindersGloballyEnabled,
+  setLocalReminder,
   toggleLocalSave,
   toAudienceSavePayloads,
+  turnOffAllLocalReminders,
+  writeRemindersGloballyEnabled,
   type LocalSave,
 } from '../utils/savedStorage'
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics'
 import { attributionProps, type SaveSurface } from '../utils/discoveryAttribution'
+import { isSavedSyncStillForUser } from '../utils/savedSyncAccountGuard.mjs'
+import { createSavedSyncScheduler } from '../utils/savedSyncScheduler.mjs'
 
 type ToastKind = 'saved' | 'removed'
 
@@ -52,6 +58,10 @@ type SavedContextValue = {
   setSignedInEmail: (email: string | null) => void
   setSyncError: (error: string | null) => void
   registerSync: (fn: (() => Promise<void>) | null) => void
+  remindersGloballyEnabled: boolean
+  setReminder: (eventId: string, enabled: boolean) => Promise<void>
+  setRemindersGlobal: (enabled: boolean) => Promise<void>
+  turnOffAllReminders: () => Promise<void>
 }
 
 const SavedContext = createContext<SavedContextValue | null>(null)
@@ -73,10 +83,14 @@ export function SavedProvider({ children }: { children: ReactNode }) {
   const [authMode, setAuthMode] = useState<SavedAuthMode>('create')
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null)
   const [syncError, setSyncError] = useState<string | null>(null)
+  const [remindersGloballyEnabled, setRemindersGloballyEnabledState] = useState(() =>
+    typeof window === 'undefined' ? true : readRemindersGloballyEnabled(),
+  )
   const syncFnRef = useRef<(() => Promise<void>) | null>(null)
 
   const refreshFromStorage = useCallback(() => {
     setSaves(readLocalSaves())
+    setRemindersGloballyEnabledState(readRemindersGloballyEnabled())
   }, [])
 
   const syncNow = useCallback(async () => {
@@ -125,20 +139,28 @@ export function SavedProvider({ children }: { children: ReactNode }) {
       }
 
       setSaves(result.saves)
-      // Confirmed persisted state only — never count a failed write as success.
-      trackEvent(ANALYTICS_EVENTS.ACTIVITY_SAVED, {
-        ...saveAnalyticsProps(id, saveSurface),
-        saved: result.nowSaved ? 'true' : 'false',
-      })
+      // Confirmed local persist only — unsaves use activity_unsaved (not activity_saved + saved=false).
+      if (result.nowSaved) {
+        trackEvent(ANALYTICS_EVENTS.ACTIVITY_SAVED, {
+          ...saveAnalyticsProps(id, saveSurface),
+          saved: 'true',
+        })
+      } else {
+        trackEvent(ANALYTICS_EVENTS.ACTIVITY_UNSAVED, {
+          ...saveAnalyticsProps(id, saveSurface),
+          saved: 'false',
+        })
+      }
       setToast(
         result.nowSaved
           ? { eventId: id, visible: true, kind: 'saved' }
           : { eventId: id, visible: true, kind: 'removed' },
       )
       void syncNow().catch(() => {
-        trackEvent(ANALYTICS_EVENTS.ACTIVITY_SAVE_BLOCKED, {
+        trackEvent(ANALYTICS_EVENTS.ACTIVITY_SYNC_FAILED, {
           ...saveAnalyticsProps(id, saveSurface),
           reason: 'sync_failed',
+          trigger: 'save_click',
         })
       })
     },
@@ -177,6 +199,42 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     [syncNow],
   )
 
+  const setReminder = useCallback(async (eventId: string, enabled: boolean) => {
+    const id = eventId.trim()
+    if (!id || !activeLocalEventIds().has(id)) return
+    const next = setLocalReminder(id, enabled)
+    setSaves(next)
+    if (enabled && !readRemindersGloballyEnabled()) {
+      writeRemindersGloballyEnabled(true)
+      setRemindersGloballyEnabledState(true)
+    }
+    trackEvent(ANALYTICS_EVENTS.REMINDER_REQUESTED, { event_id: id, enabled: enabled ? 'true' : 'false' })
+    trackEvent(
+      enabled ? ANALYTICS_EVENTS.SAVED_REMINDER_ENABLED : ANALYTICS_EVENTS.SAVED_REMINDER_DISABLED,
+      { event_id: id },
+    )
+    trackEvent(enabled ? ANALYTICS_EVENTS.REMINDER_ENABLED : ANALYTICS_EVENTS.REMINDER_DISABLED, {
+      event_id: id,
+    })
+    void syncNow().catch(() => {})
+  }, [syncNow])
+
+  const setRemindersGlobal = useCallback(async (enabled: boolean) => {
+    writeRemindersGloballyEnabled(enabled)
+    setRemindersGloballyEnabledState(enabled)
+    trackEvent(
+      enabled ? ANALYTICS_EVENTS.SAVED_REMINDERS_GLOBAL_ON : ANALYTICS_EVENTS.SAVED_REMINDERS_GLOBAL_OFF,
+    )
+  }, [])
+
+  const turnOffAllReminders = useCallback(async () => {
+    const next = turnOffAllLocalReminders()
+    setSaves(next)
+    setRemindersGloballyEnabledState(false)
+    trackEvent(ANALYTICS_EVENTS.SAVED_REMINDERS_ALL_OFF)
+    void syncNow().catch(() => {})
+  }, [syncNow])
+
   const value = useMemo<SavedContextValue>(
     () => ({
       saves,
@@ -197,19 +255,27 @@ export function SavedProvider({ children }: { children: ReactNode }) {
       setSignedInEmail,
       setSyncError,
       registerSync,
+      remindersGloballyEnabled,
+      setReminder,
+      setRemindersGlobal,
+      turnOffAllReminders,
     }),
     [
       authMode,
       openAuthSheet,
       refreshFromStorage,
       registerSync,
+      remindersGloballyEnabled,
       saves,
+      setReminder,
+      setRemindersGlobal,
       signInOpen,
       signedInEmail,
       syncError,
       syncNow,
       toast,
       toggleSave,
+      turnOffAllReminders,
       undoRemove,
     ],
   )
@@ -222,78 +288,107 @@ export function SavedClerkBridge() {
   const saved = useSavedOptional()
   const { isLoaded, isSignedIn, userId, getToken } = useAuth()
   const { user } = useUser()
-  const syncInFlightRef = useRef(false)
+  const savedRef = useRef(saved)
+  const getTokenRef = useRef(getToken)
+  const userIdRef = useRef(userId)
+
+  savedRef.current = saved
+  getTokenRef.current = getToken
+  userIdRef.current = userId
 
   useEffect(() => {
     saved?.setSignedInEmail(user?.primaryEmailAddress?.emailAddress ?? null)
   }, [saved, user?.primaryEmailAddress?.emailAddress])
 
   useEffect(() => {
-    if (!saved) return
+    const bridge = savedRef.current
+    if (!bridge) return
     if (!isLoaded || !isSignedIn || !userId) {
-      saved.registerSync(null)
-      saved.setSyncError(null)
+      bridge.registerSync(null)
+      bridge.setSyncError(null)
       return
     }
 
-    const runSync = async (attempt: number): Promise<boolean> => {
+    const scheduler = createSavedSyncScheduler()
+    // Capture the account this effect owns — in-flight work must not continue for another user.
+    const expectedUserId = userId
+
+    const runSyncAttempt = async (attempt: number): Promise<boolean> => {
+      const current = savedRef.current
+      if (!current) return false
+      if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return false
       try {
         const ph = (
           window as unknown as { posthog?: { identify?: (id: string, props?: object) => void } }
         ).posthog
-        ph?.identify?.(userId, { user_type: 'parent' })
+        ph?.identify?.(expectedUserId, { user_type: 'parent' })
       } catch {
         /* ignore */
       }
+      // Snapshot local payloads before the network call. On failure we leave localStorage alone
+      // so the next successful sync still uploads pending saves/tombstones.
+      const localPayload = toAudienceSavePayloads()
       const result = await syncClerkAudienceSaves({
-        saves: toAudienceSavePayloads(),
-        getToken: (options) => getToken(options),
+        saves: localPayload,
+        getToken: async (options) => {
+          if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return null
+          return getTokenRef.current(options)
+        },
       })
+      // Sign-out / switch after the response: do not merge another account into shared local saves.
+      if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return false
       if (result.ok && Array.isArray(result.saves)) {
         mergeRemoteActiveSaves(result.saves)
-        saved.refreshFromStorage()
-        saved.setSyncError(null)
+        current.refreshFromStorage()
+        current.setSyncError(null)
+        trackEvent(ANALYTICS_EVENTS.ACTIVITY_SYNC_SUCCEEDED, {
+          trigger: attempt === 1 ? 'background' : 'background_retry',
+          attempt: String(attempt),
+        })
         return true
       }
       const error = result.error || 'Could not sync saves.'
-      trackEvent(ANALYTICS_EVENTS.ACTIVITY_SAVE_BLOCKED, {
+      trackEvent(ANALYTICS_EVENTS.ACTIVITY_SYNC_FAILED, {
         reason: 'sync_failed',
+        trigger: 'background',
         attempt: String(attempt),
         error,
       })
-      if (attempt >= 2) saved.setSyncError(error)
+      if (attempt >= 2) current.setSyncError(error)
       return false
     }
 
-    const sync = async () => {
-      if (syncInFlightRef.current) return
-      syncInFlightRef.current = true
-      try {
-        const ok = await runSync(1)
-        if (!ok) {
-          await new Promise((resolve) => setTimeout(resolve, 800))
-          await runSync(2)
-        }
-      } finally {
-        syncInFlightRef.current = false
+    const runSyncJob = async () => {
+      if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return
+      const ok = await runSyncAttempt(1)
+      if (!ok) {
+        if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return
+        await new Promise((resolve) => setTimeout(resolve, 800))
+        if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return
+        await runSyncAttempt(2)
       }
+    }
+
+    const syncForced = async () => {
+      await scheduler.request(runSyncJob, { force: true })
     }
 
     const onVisibleOrFocus = () => {
       if (document.visibilityState && document.visibilityState !== 'visible') return
-      void sync()
+      void scheduler.request(runSyncJob, { force: false })
     }
 
-    saved.registerSync(sync)
-    void sync()
+    bridge.registerSync(syncForced)
+    void syncForced()
     window.addEventListener('focus', onVisibleOrFocus)
     document.addEventListener('visibilitychange', onVisibleOrFocus)
     return () => {
-      saved.registerSync(null)
+      scheduler.cancel()
+      savedRef.current?.registerSync(null)
       window.removeEventListener('focus', onVisibleOrFocus)
       document.removeEventListener('visibilitychange', onVisibleOrFocus)
     }
-  }, [getToken, isLoaded, isSignedIn, saved, userId])
+  }, [isLoaded, isSignedIn, userId])
 
   return null
 }

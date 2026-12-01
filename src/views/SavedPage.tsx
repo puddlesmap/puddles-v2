@@ -7,12 +7,14 @@ import { BrowseEventCard } from '../components/BrowseEventCard'
 import { SavedCardActions } from '../components/saved/SavedCardActions'
 import { SavedListRow } from '../components/saved/SavedListRow'
 import { SavedLocationUpdatedSlot } from '../components/saved/SavedLocationUpdatedChip'
+import { SavedRemindersSummary } from '../components/saved/SavedRemindersSummary'
 import { AppHeader } from '../components/layout/AppHeader'
 import { Footer } from '../components/layout/Footer'
 import { PageContainer } from '../components/layout/PageContainer'
 import { useEventNavigation } from '../hooks/useEventNavigation'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useSaved } from '../context/SavedContext'
+import { resetPostHogIdentity } from '../utils/analytics'
 import type { Event } from '../types/event'
 import { getCatalogEventById } from '../utils/eventPages'
 import {
@@ -33,7 +35,10 @@ function SavedSignOutButton() {
       <button
         type="button"
         className="saved-page__persist-login-link"
-        onClick={() => void signOut({ redirectUrl: '/saved' })}
+        onClick={() => {
+          resetPostHogIdentity()
+          void signOut({ redirectUrl: '/saved' })
+        }}
       >
         Sign out
       </button>
@@ -133,7 +138,7 @@ export function SavedPage() {
       <PageContainer layout="wide" className="saved-page">
         <header className="saved-page__header">
           <h1 className="saved-page__title">Saved</h1>
-          <p className="saved-page__lede">Activities for your little ones, all in one place.</p>
+          <p className="saved-page__lede">Activities you&apos;ve saved for later.</p>
         </header>
 
         {signedInEmail ? (
@@ -151,9 +156,9 @@ export function SavedPage() {
           </aside>
         ) : (
           <aside className="saved-page__persist">
-            <p className="saved-page__persist-title">Save now, plan later</p>
+            <p className="saved-page__persist-title">Keep your saves across devices</p>
             <p className="saved-page__persist-body">
-              Create an account to access your saved activities on any device.
+              Create an account to access your saved activities anywhere and receive email reminders.
             </p>
             <button
               type="button"
@@ -189,6 +194,7 @@ export function SavedPage() {
           </section>
         ) : (
           <>
+            <SavedRemindersSummary events={upcoming} />
             {upcoming.length > 0 ? (
               <section className="saved-page__section saved-page__browse">
                 <h2 className="saved-page__section-title">Your saves</h2>

@@ -71,9 +71,22 @@ export const ANALYTICS_EVENTS = {
   NEWSLETTER_SUBSCRIBED: 'newsletter_subscribed',
   NEWSLETTER_UNSUBSCRIBED: 'newsletter_unsubscribed',
   ACTIVITY_SAVED: 'activity_saved',
+  ACTIVITY_UNSAVED: 'activity_unsaved',
+  ACTIVITY_SYNC_FAILED: 'activity_sync_failed',
+  ACTIVITY_SYNC_SUCCEEDED: 'activity_sync_succeeded',
   SAVED_SIGN_IN: 'saved_sign_in',
   SAVED_REMINDER_PROMPT_ACCEPTED: 'saved_reminder_prompt_accepted',
   SAVED_REMINDER_PROMPT_DECLINED: 'saved_reminder_prompt_declined',
+  SAVED_REMINDER_ENABLED: 'saved_reminder_enabled',
+  SAVED_REMINDER_DISABLED: 'saved_reminder_disabled',
+  SAVED_REMINDERS_GLOBAL_ON: 'saved_reminders_global_on',
+  SAVED_REMINDERS_GLOBAL_OFF: 'saved_reminders_global_off',
+  SAVED_REMINDERS_ALL_OFF: 'saved_reminders_all_off',
+  /** Alias names from Reminder V1 product metrics */
+  REMINDER_REQUESTED: 'reminder_requested',
+  REMINDER_ENABLED: 'reminder_enabled',
+  REMINDER_DISABLED: 'reminder_disabled',
+  REMINDER_RETURN_VISIT: 'reminder_return_visit',
 } as const
 
 type PlausibleInitOptions = {
@@ -98,12 +111,13 @@ declare global {
       capture: (event: string, properties?: Record<string, unknown>) => void
       captureException: (error: unknown) => void
       identify: (distinctId: string, properties?: Record<string, unknown>) => void
+      reset?: () => void
+      setPersonProperties?: (properties: Record<string, unknown>) => void
+      people?: { set?: (properties: Record<string, unknown>) => void }
       stopSessionRecording?: () => void
     }
   }
 }
-
-const INTERNAL_OWNER_DISTINCT_ID = 'schei_internal'
 
 /** Wait until posthog-js finished init (or fail). Does not auto-identify anyone. */
 function waitForPostHogReady(timeoutMs = 5000): Promise<NonNullable<Window['posthog']>> {
@@ -117,7 +131,7 @@ function waitForPostHogReady(timeoutMs = 5000): Promise<NonNullable<Window['post
 
     function tryResolve(): boolean {
       const ph = window.posthog
-      if (!ph || typeof ph.identify !== 'function') return false
+      if (!ph || typeof ph.capture !== 'function') return false
       // Wait while the SDK reports it is still loading.
       if (ph.__loaded === false) return false
       resolve(ph)
@@ -140,15 +154,33 @@ function waitForPostHogReady(timeoutMs = 5000): Promise<NonNullable<Window['post
 }
 
 /**
- * Admin-only: mark this browser's PostHog person as internal owner.
+ * Admin-only: mark this browser's current PostHog person as internal owner.
+ * Does not call identify('schei_internal') — that merged unrelated browsers into one person.
  * Call only from an explicit admin UI action — never on public page load.
  */
 export async function markBrowserAsInternalOwner(): Promise<void> {
   const ph = await waitForPostHogReady()
-  ph.identify(INTERNAL_OWNER_DISTINCT_ID, {
-    is_internal: true,
-    user_type: 'owner',
-  })
+  const props = { is_internal: true, user_type: 'owner' }
+  if (typeof ph.setPersonProperties === 'function') {
+    ph.setPersonProperties(props)
+    return
+  }
+  if (typeof ph.people?.set === 'function') {
+    ph.people.set(props)
+    return
+  }
+  // Fallback: attach person properties via $set without changing distinct id.
+  ph.capture('$set', { $set: props })
+}
+
+/** Clear PostHog identity on Clerk sign-out so the next login does not merge accounts. */
+export function resetPostHogIdentity(): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.posthog?.reset?.()
+  } catch {
+    /* ignore */
+  }
 }
 
 let analyticsInitialized = false
