@@ -14,6 +14,7 @@ const {
   applyContinue,
   applySubscribeNewsletter,
   audienceConsistency,
+  mutationConsistency,
   readAudienceView,
   runAudienceCompareAndSwap,
   useDeployScopedAudienceStore,
@@ -31,6 +32,21 @@ test('edge-only blob context does not request a strong read', () => {
     'strong',
   )
   assert.equal(audienceConsistency({ apiURL: 'https://api.netlify.com', siteID: 's', token: 't' }), 'strong')
+})
+
+test('mutationConsistency never forces strong without uncachedEdgeURL', () => {
+  assert.equal(mutationConsistency(null), 'eventual')
+  assert.equal(mutationConsistency({ edgeURL: 'https://edge.example', siteID: 's', token: 't' }), 'eventual')
+  assert.equal(
+    mutationConsistency({
+      edgeURL: 'https://edge.example',
+      uncachedEdgeURL: 'https://uncached.example',
+      siteID: 's',
+      token: 't',
+    }),
+    'strong',
+  )
+  assert.equal(mutationConsistency({ apiURL: 'https://api.netlify.com', siteID: 's', token: 't' }), 'strong')
 })
 
 test('Deploy Preview and branch deploys use deploy-scoped audience blobs', () => {

@@ -71,6 +71,17 @@ export function audienceConsistency(context) {
 }
 
 /**
+ * CAS / mutation reads: request strong only when the runtime can actually serve it.
+ * Deploy Preview and edge-only contexts lack `uncachedEdgeURL`; forcing strong fails with:
+ * "Netlify Blobs has failed to perform a read using strong consistency…"
+ */
+export function mutationConsistency(context = readBlobContext()) {
+  if (context?.uncachedEdgeURL || context?.uncachedURL || context?.uncached_url) return 'strong'
+  if (context?.apiURL) return 'strong'
+  return 'eventual'
+}
+
+/**
  * Prefer per-request Lambda Blobs credentials when present.
  *
  * A site-env `NETLIFY_BLOBS_CONTEXT` can go stale ("Failed to decode token: Token
@@ -225,7 +236,7 @@ async function readBlobState(store, consistency, options = {}) {
 
 /**
  * @param {{ forMutation?: boolean }} [options]
- * forMutation: strong consistency only — no eventual etag for compare-and-swap.
+ * forMutation: prefer strong CAS when available; never request strong without uncachedEdgeURL/apiURL.
  */
 export async function readState(options = {}) {
   const forMutation = options.forMutation === true
@@ -234,13 +245,15 @@ export async function readState(options = {}) {
   }
 
   if (forMutation) {
+    const consistency = mutationConsistency()
     let store
     try {
-      store = openAudienceBlobStore('strong')
+      store = openAudienceBlobStore(consistency)
     } catch (error) {
       throw new Error(blobsErrorMessage(error))
     }
-    const saved = await readBlobState(store, 'strong', { allowEventualFallback: false })
+    // Do not fall back across consistency modes mid-CAS (mixed etags). Pick one mode above.
+    const saved = await readBlobState(store, consistency, { allowEventualFallback: false })
     if (!saved) return { state: emptyAudience(), etag: null, backend: 'blobs', store }
     return {
       state: { ...emptyAudience(), ...(saved.data || {}) },
