@@ -57,6 +57,33 @@ test('Deploy Preview and branch deploys use deploy-scoped audience blobs', () =>
   assert.equal(useDeployScopedAudienceStore({}), false)
 })
 
+test('missing CONTEXT still isolates Deploy Preview hosts from production blobs', () => {
+  assert.equal(
+    useDeployScopedAudienceStore({
+      URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+      NETLIFY: 'true',
+    }),
+    true,
+  )
+  assert.equal(
+    useDeployScopedAudienceStore({
+      DEPLOY_PRIME_URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+      AWS_LAMBDA_FUNCTION_NAME: 'audience',
+    }),
+    true,
+  )
+  assert.equal(
+    useDeployScopedAudienceStore({
+      URL: 'https://puddlesmap.com',
+      CONTEXT: 'production',
+      NETLIFY: 'true',
+    }),
+    false,
+  )
+  // Unknown Netlify runtime with no production proof → isolate rather than write live store.
+  assert.equal(useDeployScopedAudienceStore({ NETLIFY: 'true' }), true)
+})
+
 test('file store keeps a parent and a newsletter signup', async () => {
   const parent = await applyContinue({
     email: 'parent@example.com',

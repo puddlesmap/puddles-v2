@@ -122,12 +122,31 @@ function useFileStore() {
 /**
  * Site-scoped getStore('audience') is shared by production AND Deploy Previews.
  * Non-production contexts must use getDeployStore so preview QA cannot rewrite live saves.
+ *
+ * Important: Netlify Functions sometimes omit CONTEXT at runtime. Empty CONTEXT used to
+ * fall through to getStore and write production — detect preview hosts as a backup.
  * @see https://www.netlify.com/knowledge-base/why-your-deploy-preview-can-delete-netlify-blobs-data/
  */
 export function useDeployScopedAudienceStore(env = process.env) {
   const context = String(env.CONTEXT || '').trim().toLowerCase()
-  if (!context) return false
-  return context !== 'production'
+  if (context === 'production') return false
+  if (context === 'deploy-preview' || context === 'branch-deploy' || context === 'dev') {
+    return true
+  }
+
+  const urls = [env.URL, env.DEPLOY_URL, env.DEPLOY_PRIME_URL, env.SITE_URL]
+    .filter(Boolean)
+    .map((value) => String(value).toLowerCase())
+  const joined = urls.join(' ')
+  if (joined.includes('deploy-preview') || /--[\w-]+\.netlify\.app/.test(joined)) {
+    return true
+  }
+  // Custom production domain → shared store. Unknown Netlify runtime → isolate (safe default).
+  if (joined.includes('puddlesmap.com') && !joined.includes('netlify.app')) return false
+  if (env.NETLIFY === 'true' || env.AWS_LAMBDA_FUNCTION_NAME || env.LAMBDA_TASK_ROOT) {
+    return context !== 'production'
+  }
+  return false
 }
 
 function blobsErrorMessage(error) {
