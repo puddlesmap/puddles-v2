@@ -54,6 +54,56 @@ test('Preview bootstrap secret authorizes when AUDIENCE_DIAG_SECRET unset', () =
   )
 })
 
+test('Preview bootstrap still works when AUDIENCE_DIAG_SECRET is also set', () => {
+  const env = {
+    CONTEXT: 'deploy-preview',
+    URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+    AUDIENCE_DIAG_SECRET: 'diag-secret',
+  }
+  assert.equal(
+    authorizeAudienceDiag({ headers: { 'x-puddles-audience-diag': PREVIEW_DIAG_BOOTSTRAP_SECRET } }, env),
+    true,
+  )
+  assert.equal(
+    authorizeAudienceDiag({ headers: { 'x-puddles-audience-diag': 'diag-secret' } }, env),
+    true,
+  )
+})
+
+test('deploy-preview URL wins over mis-set CONTEXT=production', () => {
+  assert.equal(
+    isAudienceDiagEnvironment({
+      CONTEXT: 'production',
+      URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+      DEPLOY_URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+    }),
+    true,
+  )
+})
+
+test('request Host deploy-preview wins when env looks like production', () => {
+  assert.equal(
+    isAudienceDiagEnvironment(
+      {
+        CONTEXT: 'production',
+        SITE_URL: 'https://puddlesmap.com',
+      },
+      { headers: { host: 'deploy-preview-9--puddlesmap.netlify.app' } },
+    ),
+    true,
+  )
+  assert.equal(
+    isAudienceDiagEnvironment(
+      {
+        CONTEXT: 'production',
+        SITE_URL: 'https://puddlesmap.com',
+      },
+      { headers: { host: 'puddlesmap.com' } },
+    ),
+    false,
+  )
+})
+
 test('production never accepts bootstrap or env secret', () => {
   const env = {
     CONTEXT: 'production',
@@ -73,7 +123,7 @@ test('production never accepts bootstrap or env secret', () => {
   )
 })
 
-test('diag_probe reports bootstrap when env secret unset', () => {
+test('diag_probe reports headerAccepted with bootstrap', () => {
   const env = {
     CONTEXT: 'deploy-preview',
     URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
@@ -84,7 +134,7 @@ test('diag_probe reports bootstrap when env secret unset', () => {
   )
   assert.equal(probe.diagEnvironment, true)
   assert.equal(probe.envSecretConfigured, false)
-  assert.equal(probe.bootstrapFallbackActive, true)
+  assert.equal(probe.bootstrapAccepted, true)
   assert.equal(probe.headerAccepted, true)
 })
 

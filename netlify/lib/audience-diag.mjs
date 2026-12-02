@@ -31,19 +31,41 @@ function timingSafeEqualString(a, b) {
   return crypto.timingSafeEqual(left, right)
 }
 
+function audienceDiagUrlHints(env = process.env) {
+  return [env.URL, env.DEPLOY_URL, env.DEPLOY_PRIME_URL, env.SITE_URL, env.DEPLOY_ID]
+    .filter(Boolean)
+    .map((value) => String(value).toLowerCase())
+}
+
+function requestHostHint(event) {
+  const raw =
+    readHeader(event, 'x-forwarded-host') ||
+    readHeader(event, 'host') ||
+    ''
+  return String(raw).split(',')[0].trim().toLowerCase()
+}
+
+function looksLikeDeployPreviewHost(value) {
+  const text = String(value || '').toLowerCase()
+  return text.includes('deploy-preview') || /--[\w-]+\.netlify\.app/.test(text)
+}
+
 /**
  * Mirror deploy-scope gate from audience-store (avoid circular import).
  * Production CONTEXT / puddlesmap.com host → diagnostics off.
+ * Request Host + deploy-preview URL hints win when CONTEXT/SITE_URL look like production.
  */
-export function isAudienceDiagEnvironment(env = process.env) {
+export function isAudienceDiagEnvironment(env = process.env, event = null) {
+  const host = requestHostHint(event)
+  if (looksLikeDeployPreviewHost(host)) return true
+  if (host.includes('puddlesmap.com') && !host.includes('netlify.app')) return false
+
   const context = String(env.CONTEXT || '').trim().toLowerCase()
-  if (context === 'production') return false
-  if (context === 'deploy-preview' || context === 'branch-deploy' || context === 'dev') return true
-  const urls = [env.URL, env.DEPLOY_URL, env.DEPLOY_PRIME_URL, env.SITE_URL]
-    .filter(Boolean)
-    .map((value) => String(value).toLowerCase())
+  const urls = audienceDiagUrlHints(env)
   const joined = urls.join(' ')
-  if (joined.includes('deploy-preview') || /--[\w-]+\.netlify\.app/.test(joined)) return true
+  if (looksLikeDeployPreviewHost(joined)) return true
+  if (context === 'deploy-preview' || context === 'branch-deploy' || context === 'dev') return true
+  if (context === 'production') return false
   if (joined.includes('puddlesmap.com') && !joined.includes('netlify.app')) return false
   if (env.NETLIFY === 'true' || env.AWS_LAMBDA_FUNCTION_NAME || env.LAMBDA_TASK_ROOT) {
     return context !== 'production'
@@ -55,32 +77,46 @@ export function isAudienceDiagEnvironment(env = process.env) {
  * Authz: Preview environment AND (admin session cookie OR shared diag secret header).
  * A query string alone must never authorize.
  *
- * Secret resolution on Preview:
- * 1. `AUDIENCE_DIAG_SECRET` Netlify env (preferred when set)
- * 2. Else Preview bootstrap secret (so QA can proceed without Netlify UI access)
+ * On Preview, accept either Netlify `AUDIENCE_DIAG_SECRET` or the Preview bootstrap
+ * (so auto-unlocked parent devices work even when a custom env secret is set).
  */
 export function authorizeAudienceDiag(event, env = process.env) {
-  if (!isAudienceDiagEnvironment(env)) return false
+  if (!isAudienceDiagEnvironment(env, event)) return false
   // When admin auth is enabled, a valid admin session authorizes diag on Preview.
   if (isAdminAuthEnabled() && hasAdminSession(event)) return true
   const provided = String(readHeader(event, AUDIENCE_DIAG_HEADER) || '').trim()
   if (!provided) return false
   const envSecret = String(env.AUDIENCE_DIAG_SECRET || '').trim()
-  if (envSecret) return timingSafeEqualString(provided, envSecret)
+  if (envSecret && timingSafeEqualString(provided, envSecret)) return true
   return timingSafeEqualString(provided, PREVIEW_DIAG_BOOTSTRAP_SECRET)
 }
 
 /** Observe-only probe for setup verification (no parent data). */
 export function describeAudienceDiagProbe(event, env = process.env) {
-  const diagEnvironment = isAudienceDiagEnvironment(env)
+  const diagEnvironment = isAudienceDiagEnvironment(env, event)
   const envSecretConfigured = Boolean(String(env.AUDIENCE_DIAG_SECRET || '').trim())
   const headerPresent = Boolean(String(readHeader(event, AUDIENCE_DIAG_HEADER) || '').trim())
   const adminSession = isAdminAuthEnabled() && hasAdminSession(event)
+  const context = String(env.CONTEXT || '').trim() || null
+  const requestHost = requestHostHint(event) || null
+  const urlHost = audienceDiagUrlHints(env)
+    .map((value) => {
+      try {
+        return new URL(value).host
+      } catch {
+        return value.slice(0, 48)
+      }
+    })
+    .filter(Boolean)
+    .slice(0, 4)
   return {
     ok: true,
     diagEnvironment,
+    context,
+    requestHost,
+    urlHost,
     envSecretConfigured,
-    bootstrapFallbackActive: diagEnvironment && !envSecretConfigured,
+    bootstrapAccepted: diagEnvironment,
     headerPresent,
     adminSession,
     headerAccepted: authorizeAudienceDiag(event, env),

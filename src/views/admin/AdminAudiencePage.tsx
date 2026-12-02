@@ -267,8 +267,8 @@ export function AdminAudiencePage() {
               <p className="admin-sync-hint">
                 Probe: diagEnvironment={String(diagProbe.diagEnvironment)} · headerAccepted=
                 {String(diagProbe.headerAccepted)} · envSecretConfigured=
-                {String(diagProbe.envSecretConfigured)} · bootstrap=
-                {String(diagProbe.bootstrapFallbackActive)}
+                {String(diagProbe.envSecretConfigured)} · bootstrapAccepted=
+                {String(diagProbe.bootstrapAccepted)} · context={String(diagProbe.context)}
               </p>
             ) : null}
             <label className="admin-search" style={{ display: 'block', marginTop: '0.75rem' }}>

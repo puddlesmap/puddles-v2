@@ -194,10 +194,11 @@ export async function probeAudienceDiag(): Promise<{
   ok: boolean
   diagEnvironment?: boolean
   envSecretConfigured?: boolean
-  bootstrapFallbackActive?: boolean
+  bootstrapAccepted?: boolean
   headerPresent?: boolean
   adminSession?: boolean
   headerAccepted?: boolean
+  context?: string | null
   error?: string
 }> {
   const response = await fetch('/api/audience', {
@@ -217,10 +218,11 @@ export async function probeAudienceDiag(): Promise<{
     ok: body.ok !== false,
     diagEnvironment: Boolean(body.diagEnvironment),
     envSecretConfigured: Boolean(body.envSecretConfigured),
-    bootstrapFallbackActive: Boolean(body.bootstrapFallbackActive),
+    bootstrapAccepted: Boolean(body.bootstrapAccepted),
     headerPresent: Boolean(body.headerPresent),
     adminSession: Boolean(body.adminSession),
     headerAccepted: Boolean(body.headerAccepted),
+    context: typeof body.context === 'string' ? body.context : null,
   }
 }
 
