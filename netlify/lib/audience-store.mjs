@@ -14,9 +14,8 @@ import {
   consumeLoginToken,
   continueWithEmail,
   emptyAudience,
-  isActiveSave,
   issueLoginToken,
-  mapSaveForClient,
+  listUserSavesForSync,
   setNewsletterProviderContactId,
   setSaveReminder,
   subscribeNewsletter,
@@ -467,16 +466,12 @@ export async function readParentSessionView(userId) {
   const { state } = await readState()
   const parent = (state.parents || []).find((row) => row.userId === userId)
   if (!parent?.emailVerifiedAt) return { ok: false, error: 'Not signed in.', status: 401 }
-  const saves = (state.savedEvents || [])
-    .filter((row) => row.userId === userId && isActiveSave(row))
-    .map(mapSaveForClient)
-    .filter(Boolean)
   return {
     ok: true,
     userId: parent.userId,
     email: parent.email,
     emailVerified: true,
-    saves,
+    saves: listUserSavesForSync(state, userId),
     remindersGloballyEnabled: parent.remindersGloballyEnabled !== false,
   }
 }

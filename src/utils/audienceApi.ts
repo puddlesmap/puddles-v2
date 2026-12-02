@@ -22,10 +22,29 @@ function asContinue(body: Record<string, unknown>, ok: boolean): AudienceContinu
     email: typeof body.email === 'string' ? body.email : undefined,
     emailVerified: Boolean(body.emailVerified),
     saves: Array.isArray(body.saves)
-      ? body.saves.filter(
-          (row): row is { eventId: string; savedAt: string } =>
-            Boolean(row && typeof row === 'object' && typeof (row as { eventId?: unknown }).eventId === 'string'),
-        )
+      ? body.saves
+          .filter(
+            (row): row is { eventId: string; savedAt?: string; removedAt?: string; reminderEnabled?: boolean } =>
+              Boolean(
+                row &&
+                  typeof row === 'object' &&
+                  typeof (row as { eventId?: unknown }).eventId === 'string',
+              ),
+          )
+          .map((row) => {
+            const savedAt =
+              typeof row.savedAt === 'string' && row.savedAt
+                ? row.savedAt
+                : new Date().toISOString()
+            const removedAt =
+              typeof row.removedAt === 'string' && row.removedAt ? row.removedAt : undefined
+            return {
+              eventId: row.eventId,
+              savedAt,
+              ...(removedAt ? { removedAt } : {}),
+              ...(row.reminderEnabled === true ? { reminderEnabled: true as const } : {}),
+            }
+          })
       : [],
   }
 }

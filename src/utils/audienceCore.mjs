@@ -89,6 +89,35 @@ export function mapSaveForClient(row) {
   }
 }
 
+/**
+ * Sync responses must include tombstones so other devices can drop hearts.
+ * Admin / reminder UIs keep using mapSaveForClient (active-only).
+ */
+export function mapSaveForSync(row) {
+  if (!row?.eventId) return null
+  if (isActiveSave(row)) {
+    return {
+      eventId: row.eventId,
+      savedAt: row.savedAt,
+      ...(row.reminderEnabled ? { reminderEnabled: true } : {}),
+    }
+  }
+  if (!row.removedAt) return null
+  return {
+    eventId: row.eventId,
+    savedAt: row.savedAt,
+    removedAt: row.removedAt,
+  }
+}
+
+export function listUserSavesForSync(state, userId) {
+  if (!userId) return []
+  return (state?.savedEvents || [])
+    .filter((row) => row?.userId === userId && row?.eventId)
+    .map(mapSaveForSync)
+    .filter(Boolean)
+}
+
 export function mergeSaveRow(existing, incoming) {
   if (!existing) {
     const next = {
@@ -105,7 +134,7 @@ export function mergeSaveRow(existing, incoming) {
     return next
   }
 
-  const savedAt = earlierIso(existing.savedAt, incoming.savedAt) || incoming.savedAt
+  const earliestSavedAt = earlierIso(existing.savedAt, incoming.savedAt) || incoming.savedAt
   const reSaved = !incoming.removedAt
   if (reSaved) {
     // Stale devices may still send an active row after another device removed it.
@@ -115,15 +144,30 @@ export function mergeSaveRow(existing, incoming) {
         return {
           userId: existing.userId,
           eventId: existing.eventId,
-          savedAt,
+          savedAt: earliestSavedAt,
           removedAt: existing.removedAt,
           ...(existing.reminderLastSentForYmd
             ? { reminderLastSentForYmd: existing.reminderLastSentForYmd }
             : {}),
         }
       }
+      // Use the re-save timestamp so peer clients can apply this active over their tombstones.
+      const next = {
+        userId: existing.userId,
+        eventId: existing.eventId,
+        savedAt: incoming.savedAt || earliestSavedAt,
+      }
+      if (incoming.reminderEnabled) {
+        next.reminderEnabled = true
+        next.reminderConsentAt = incoming.reminderConsentAt || new Date().toISOString()
+        next.reminderConsentVersion = incoming.reminderConsentVersion || REMINDER_CONSENT_VERSION
+      }
+      if (existing.reminderLastSentForYmd) {
+        next.reminderLastSentForYmd = existing.reminderLastSentForYmd
+      }
+      return next
     }
-    const next = { userId: existing.userId, eventId: existing.eventId, savedAt }
+    const next = { userId: existing.userId, eventId: existing.eventId, savedAt: earliestSavedAt }
     const reminderEnabled =
       incoming.reminderEnabled === true
         ? true
@@ -141,7 +185,7 @@ export function mergeSaveRow(existing, incoming) {
     return next
   }
   const removedAt = laterIso(existing.removedAt, incoming.removedAt)
-  const next = { userId: existing.userId, eventId: existing.eventId, savedAt }
+  const next = { userId: existing.userId, eventId: existing.eventId, savedAt: earliestSavedAt }
   if (removedAt) next.removedAt = removedAt
   return next
 }
@@ -268,9 +312,7 @@ export function continueWithEmail(state, input, now = new Date().toISOString()) 
   const verified = Boolean(parent.emailVerifiedAt)
   if (verified) next = linkNewsletterToParent(next, parent)
 
-  const activeSaves = verified
-    ? (next.savedEvents || []).filter((row) => row.userId === parent.userId && isActiveSave(row))
-    : []
+  const saves = verified ? listUserSavesForSync(next, parent.userId) : []
 
   return {
     ok: true,
@@ -278,7 +320,7 @@ export function continueWithEmail(state, input, now = new Date().toISOString()) 
     userId: parent.userId,
     email,
     emailVerified: verified,
-    saves: activeSaves.map(mapSaveForClient).filter(Boolean),
+    saves,
     remindersGloballyEnabled: parent.remindersGloballyEnabled !== false,
   }
 }
@@ -317,15 +359,12 @@ export function upsertClerkParent(state, input, now = new Date().toISOString()) 
   if (previousUserId) next = reassignSavesUserId(next, previousUserId, userId)
   next = upsertSaves(next, userId, input?.saves)
   next = linkNewsletterToParent(next, parent)
-  const activeSaves = (next.savedEvents || []).filter(
-    (row) => row.userId === userId && isActiveSave(row),
-  )
   const response = {
     ok: true,
     userId,
     email,
     emailVerified: true,
-    saves: activeSaves.map(mapSaveForClient).filter(Boolean),
+    saves: listUserSavesForSync(next, userId),
     remindersGloballyEnabled: parent.remindersGloballyEnabled !== false,
   }
 
@@ -390,9 +429,6 @@ export function setSaveReminder(state, input, now = new Date().toISOString()) {
     next = replaceParent(next, { ...parent, remindersGloballyEnabled: true, lastSeenAt: now })
   }
 
-  const activeSaves = (next.savedEvents || []).filter(
-    (row) => row.userId === userId && isActiveSave(row),
-  )
   const nextParent = findParentById(next, userId)
   return {
     ok: true,
@@ -400,7 +436,7 @@ export function setSaveReminder(state, input, now = new Date().toISOString()) {
     userId,
     email: nextParent?.email,
     emailVerified: Boolean(nextParent?.emailVerifiedAt),
-    saves: activeSaves.map(mapSaveForClient).filter(Boolean),
+    saves: listUserSavesForSync(next, userId),
     remindersGloballyEnabled: nextParent?.remindersGloballyEnabled !== false,
   }
 }

@@ -160,6 +160,7 @@ export function toggleLocalSave(
 export type RemoteActiveSave = {
   eventId: string
   savedAt: string
+  removedAt?: string
   reminderEnabled?: boolean
 }
 
@@ -169,7 +170,7 @@ export const applyRemoteActiveSaves = applyRemoteActiveSavesPure as (
   remote: RemoteActiveSave[],
 ) => LocalSave[]
 
-/** Apply active saves returned by the server into localStorage. */
+/** Apply active saves and tombstones returned by the server into localStorage. */
 export function mergeRemoteActiveSaves(remote: RemoteActiveSave[]) {
   const next = applyRemoteActiveSaves(readLocalSaves(), remote)
   writeLocalSaves(next)

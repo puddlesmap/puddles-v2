@@ -150,7 +150,8 @@ test('mergeSaveRow resurrects when re-save is newer than removedAt', () => {
   })
   assert.equal(merged.removedAt, undefined)
   assert.equal(isActiveSave(merged), true)
-  assert.equal(merged.savedAt, '2026-11-01T00:00:00.000Z')
+  // Re-save timestamp must win so peer devices can clear their tombstones.
+  assert.equal(merged.savedAt, '2026-11-11T00:00:00.000Z')
 })
 
 test('upsertClerkParent does not resurrect from stale active payload', () => {
@@ -165,17 +166,42 @@ test('upsertClerkParent does not resurrect from stale active payload', () => {
       },
     ],
   })
-  assert.equal(removed.saves.length, 0)
+  assert.equal(removed.saves.length, 1)
+  assert.equal(removed.saves[0].removedAt, '2026-11-12T00:00:00.000Z')
+  assert.equal(buildAudienceRows(removed.state)[0].savedCount, 0)
 
   const stale = upsertClerkParent(removed.state, {
     userId: 'user_tomb',
     email: 'tomb@example.com',
     saves: [{ eventId: 'pumpkin', savedAt: '2026-11-01T00:00:00.000Z' }],
   })
-  assert.equal(stale.saves.length, 0)
-  const row = stale.state
-    ? stale.state.savedEvents.find((item) => item.eventId === 'pumpkin')
-    : removed.state.savedEvents.find((item) => item.eventId === 'pumpkin')
+  const syncTombstone = stale.saves.find((item) => item.eventId === 'pumpkin')
+  assert.ok(syncTombstone?.removedAt)
+  const row = (stale.state || removed.state).savedEvents.find((item) => item.eventId === 'pumpkin')
   assert.ok(row?.removedAt)
+  assert.equal(buildAudienceRows(stale.state || removed.state)[0].savedCount, 0)
+})
+
+test('upsertClerkParent sync response includes tombstones for other devices', () => {
+  const saved = upsertClerkParent(emptyAudience(), {
+    userId: 'user_unsave',
+    email: 'unsave@example.com',
+    saves: [{ eventId: 'farm', savedAt: '2026-11-01T00:00:00.000Z' }],
+  })
+  const unsaved = upsertClerkParent(saved.state, {
+    userId: 'user_unsave',
+    email: 'unsave@example.com',
+    saves: [
+      {
+        eventId: 'farm',
+        savedAt: '2026-11-01T00:00:00.000Z',
+        removedAt: '2026-11-15T09:00:00.000Z',
+      },
+    ],
+  })
+  assert.equal(unsaved.saves.length, 1)
+  assert.equal(unsaved.saves[0].eventId, 'farm')
+  assert.equal(unsaved.saves[0].removedAt, '2026-11-15T09:00:00.000Z')
+  assert.equal(buildAudienceRows(unsaved.state)[0].savedCount, 0)
 })
 

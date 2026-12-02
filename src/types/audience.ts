@@ -26,7 +26,7 @@ export interface AudienceContinueResponse {
   userId?: string
   email?: string
   emailVerified?: boolean
-  saves?: Array<{ eventId: string; savedAt: string }>
+  saves?: Array<{ eventId: string; savedAt: string; removedAt?: string; reminderEnabled?: boolean }>
   sent?: boolean
   throttled?: boolean
 }
