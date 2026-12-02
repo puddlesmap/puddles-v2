@@ -8,7 +8,7 @@ Do **not** use puddlesmap.com for this pass. Do **not** clear localStorage. Do *
 
 On Deploy Preview, parent browsers **auto-install** a Preview bootstrap diag secret into `sessionStorage` the first time Saved sync runs (or when you open Admin → Audience). You do **not** need mobile DevTools or Network inspection.
 
-Optional Netlify env `AUDIENCE_DIAG_SECRET` (Deploy Preview context only) overrides the bootstrap. This repo currently uses the bootstrap path because Netlify UI/CLI was not available to set the env var.
+Optional Netlify env `AUDIENCE_DIAG_SECRET` (Deploy Preview context only) is also accepted when set. Parent devices still auto-use the Preview bootstrap — both unlock diag on Preview. Netlify UI/CLI was not available in this agent session; probe showed an env secret already configured on the site.
 
 A URL query parameter alone does **not** unlock diag.
 
