@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useAuth, useUser } from '@clerk/nextjs'
-import { syncClerkAudienceSaves } from '../utils/audienceApi'
+import { postAudienceDiagClientReconcile, syncClerkAudienceSaves } from '../utils/audienceApi'
 import {
   activeLocalEventIds,
   mergeRemoteActiveSaves,
@@ -359,12 +359,21 @@ export function SavedClerkBridge() {
         mergeRemoteActiveSaves(result.saves)
         const afterLocal = readLocalSaves()
         if (readAudienceDiagSecret() || result._diag) {
+          const reconcile = describeReconcileDecisions(beforeLocal, afterLocal, focusIds)
+          const entryCorrelationId = (result._diag?.correlationId as string) || correlationId
+          const entryTrigger = (result._diag?.trigger as string) || diagTrigger
           appendClientDiagRing({
             at: new Date().toISOString(),
-            correlationId: (result._diag?.correlationId as string) || correlationId,
-            trigger: (result._diag?.trigger as string) || diagTrigger,
+            correlationId: entryCorrelationId,
+            trigger: entryTrigger,
             serverDiag: result._diag || null,
-            clientReconcile: describeReconcileDecisions(beforeLocal, afterLocal, focusIds),
+            clientReconcile: reconcile,
+          })
+          // Mirror into server ring so Admin desktop captures mobile without DevTools.
+          void postAudienceDiagClientReconcile({
+            correlationId: entryCorrelationId,
+            trigger: entryTrigger,
+            clientReconcile: reconcile,
           })
         }
         current.refreshFromStorage()

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { DetailRow, DetailSection } from '../../components/admin/AdminDetailGrid'
 import { ACTIVITY_TYPES, type ActivityType } from '../../types/event'
 import type { AudienceRow } from '../../types/audience'
-import { fetchAudienceAdmin, patchAudienceAdmin } from '../../utils/audienceApi'
+import { fetchAudienceAdmin, patchAudienceAdmin, probeAudienceDiag } from '../../utils/audienceApi'
 import { trackNewsletterUnsubscribed } from '../../utils/analytics'
 import { downloadRowsAsCsv } from '../../utils/exportCsv'
 import { exportFilename } from '../../utils/adminExport'
@@ -10,6 +10,7 @@ import { formatEventDate } from '../../utils/dates'
 import { getCatalogEventById } from '../../utils/eventPages'
 import {
   clearAudienceDiagSecret,
+  ensurePreviewAudienceDiagSecret,
   readAudienceDiagSecret,
   readClientDiagRing,
   writeAudienceDiagSecret,
@@ -138,9 +139,12 @@ export function AdminAudiencePage() {
   const [diagSecretDraft, setDiagSecretDraft] = useState('')
   const [diagSecretSaved, setDiagSecretSaved] = useState(() => Boolean(readAudienceDiagSecret()))
   const [clientDiagRing, setClientDiagRing] = useState<unknown[]>([])
+  const [diagProbe, setDiagProbe] = useState<Record<string, unknown> | null>(null)
 
   async function load() {
     setLoading(true)
+    ensurePreviewAudienceDiagSecret()
+    setDiagSecretSaved(Boolean(readAudienceDiagSecret()))
     const view = await fetchAudienceAdmin()
     setLoading(false)
     if (!view.ok) {
@@ -155,8 +159,18 @@ export function AdminAudiencePage() {
     setClientDiagRing(readClientDiagRing())
   }
 
+  async function runDiagProbe() {
+    ensurePreviewAudienceDiagSecret()
+    setDiagSecretSaved(Boolean(readAudienceDiagSecret()))
+    const result = await probeAudienceDiag()
+    setDiagProbe(result as unknown as Record<string, unknown>)
+  }
+
   useEffect(() => {
+    ensurePreviewAudienceDiagSecret()
+    setDiagSecretSaved(Boolean(readAudienceDiagSecret()))
     void load()
+    void runDiagProbe()
   }, [])
 
   const filtered = useMemo(() => {
@@ -234,9 +248,9 @@ export function AdminAudiencePage() {
         <div className="admin-interest-panel" style={{ marginTop: '1rem' }} aria-label="Saved sync diagnostics">
             <h3>Saved sync diagnostics (Preview)</h3>
             <p className="admin-interest-derived">
-              Temporary Phase 1 instrumentation. Requires admin session on Deploy Preview and/or{' '}
-              <code>AUDIENCE_DIAG_SECRET</code> header — a URL query param alone cannot unlock this.
-              Event ids are hashed. Do not paste tokens here.
+              Temporary Phase 1 instrumentation on Deploy Preview only. Parent devices auto-unlock
+              via Preview bootstrap when <code>AUDIENCE_DIAG_SECRET</code> is unset. Admin session
+              also unlocks reading this panel. Event ids are hashed.
             </p>
             {diagMeta ? (
               <p className="admin-sync-hint">
@@ -249,8 +263,18 @@ export function AdminAudiencePage() {
                 No server diag meta yet (Production, or Preview without admin/secret auth).
               </p>
             )}
+            {diagProbe ? (
+              <p className="admin-sync-hint">
+                Probe: diagEnvironment={String(diagProbe.diagEnvironment)} · headerAccepted=
+                {String(diagProbe.headerAccepted)} · envSecretConfigured=
+                {String(diagProbe.envSecretConfigured)} · bootstrap=
+                {String(diagProbe.bootstrapFallbackActive)}
+              </p>
+            ) : null}
             <label className="admin-search" style={{ display: 'block', marginTop: '0.75rem' }}>
-              <span className="admin-select-label">Device diag secret (session only)</span>
+              <span className="admin-select-label">
+                Optional override secret (auto-set on Preview — usually leave alone)
+              </span>
               <input
                 type="password"
                 className="admin-search-input"
@@ -278,18 +302,23 @@ export function AdminAudiencePage() {
                 className="admin-btn admin-btn-secondary"
                 onClick={() => {
                   clearAudienceDiagSecret()
-                  setDiagSecretSaved(false)
+                  ensurePreviewAudienceDiagSecret()
+                  setDiagSecretSaved(Boolean(readAudienceDiagSecret()))
                   setDiagSecretDraft('')
                 }}
               >
-                Clear secret
+                Reset to Preview bootstrap
+              </button>
+              <button type="button" className="admin-btn admin-btn-secondary" onClick={() => void runDiagProbe()}>
+                Verify probe
               </button>
               <button type="button" className="admin-btn admin-btn-secondary" onClick={() => void load()}>
                 Refresh diag ring
               </button>
             </div>
             <p className="admin-sync-hint" style={{ marginTop: '0.75rem' }}>
-              Server ring entries: {diagRing.length}. Client ring entries: {clientDiagRing.length}.
+              Server ring entries: {diagRing.length} (includes both devices’ sync + client reconcile).
+              This browser’s client ring: {clientDiagRing.length}.
             </p>
             <pre
               className="admin-sync-hint"

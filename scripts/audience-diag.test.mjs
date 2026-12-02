@@ -4,8 +4,10 @@ import {
   authorizeAudienceDiag,
   classifyPersistProbe,
   createAudienceDiagCorrelationId,
+  describeAudienceDiagProbe,
   hashEventIdForDiag,
   isAudienceDiagEnvironment,
+  PREVIEW_DIAG_BOOTSTRAP_SECRET,
 } from '../netlify/lib/audience-diag.mjs'
 
 test('diag environment is off for production CONTEXT', () => {
@@ -35,6 +37,55 @@ test('query param alone cannot authorize — needs admin session or secret', () 
     authorizeAudienceDiag({ headers: { 'x-puddles-audience-diag': 'diag-secret' } }, env),
     true,
   )
+})
+
+test('Preview bootstrap secret authorizes when AUDIENCE_DIAG_SECRET unset', () => {
+  const env = {
+    CONTEXT: 'deploy-preview',
+    URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+  }
+  assert.equal(
+    authorizeAudienceDiag({ headers: { 'x-puddles-audience-diag': PREVIEW_DIAG_BOOTSTRAP_SECRET } }, env),
+    true,
+  )
+  assert.equal(
+    authorizeAudienceDiag({ headers: { 'x-puddles-audience-diag': 'wrong' } }, env),
+    false,
+  )
+})
+
+test('production never accepts bootstrap or env secret', () => {
+  const env = {
+    CONTEXT: 'production',
+    URL: 'https://puddlesmap.com',
+    AUDIENCE_DIAG_SECRET: 'diag-secret',
+  }
+  assert.equal(
+    authorizeAudienceDiag({ headers: { 'x-puddles-audience-diag': 'diag-secret' } }, env),
+    false,
+  )
+  assert.equal(
+    authorizeAudienceDiag(
+      { headers: { 'x-puddles-audience-diag': PREVIEW_DIAG_BOOTSTRAP_SECRET } },
+      env,
+    ),
+    false,
+  )
+})
+
+test('diag_probe reports bootstrap when env secret unset', () => {
+  const env = {
+    CONTEXT: 'deploy-preview',
+    URL: 'https://deploy-preview-9--puddlesmap.netlify.app',
+  }
+  const probe = describeAudienceDiagProbe(
+    { headers: { 'x-puddles-audience-diag': PREVIEW_DIAG_BOOTSTRAP_SECRET } },
+    env,
+  )
+  assert.equal(probe.diagEnvironment, true)
+  assert.equal(probe.envSecretConfigured, false)
+  assert.equal(probe.bootstrapFallbackActive, true)
+  assert.equal(probe.headerAccepted, true)
 })
 
 test('correlation ids are unique opaque strings', () => {

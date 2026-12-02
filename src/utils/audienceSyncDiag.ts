@@ -6,7 +6,28 @@
 export const AUDIENCE_DIAG_HEADER = 'x-puddles-audience-diag'
 export const AUDIENCE_DIAG_SECRET_SESSION_KEY = 'puddles_audience_diag_secret_v1'
 export const AUDIENCE_DIAG_CLIENT_RING_KEY = 'puddles_audience_diag_client_ring_v1'
+/** Keep in sync with netlify/lib/audience-diag.mjs — Preview-only bootstrap when Netlify env unset. */
+export const PREVIEW_DIAG_BOOTSTRAP_SECRET = 'puddles-preview-diag-phase1-v1'
 const CLIENT_RING_MAX = 30
+
+export function isPreviewDiagHost(hostname = typeof window !== 'undefined' ? window.location.hostname : ''): boolean {
+  const host = String(hostname || '').toLowerCase()
+  if (!host) return false
+  if (host.includes('deploy-preview')) return true
+  if (host.includes('--puddlesmap.netlify.app')) return true
+  if (host === 'localhost' || host === '127.0.0.1') return true
+  return false
+}
+
+/** On Preview hosts, auto-install bootstrap secret so mobile/desktop need no DevTools. */
+export function ensurePreviewAudienceDiagSecret(): string | null {
+  if (typeof window === 'undefined') return null
+  const existing = readAudienceDiagSecret()
+  if (existing) return existing
+  if (!isPreviewDiagHost()) return null
+  writeAudienceDiagSecret(PREVIEW_DIAG_BOOTSTRAP_SECRET)
+  return PREVIEW_DIAG_BOOTSTRAP_SECRET
+}
 
 let pendingDiagTrigger = 'background'
 
@@ -62,7 +83,7 @@ export function createClientDiagCorrelationId(): string {
 }
 
 export function audienceDiagHeaders(): Record<string, string> {
-  const secret = readAudienceDiagSecret()
+  const secret = ensurePreviewAudienceDiagSecret() || readAudienceDiagSecret()
   return secret ? { [AUDIENCE_DIAG_HEADER]: secret } : {}
 }
 

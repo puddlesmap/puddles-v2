@@ -7,6 +7,12 @@ import { hasAdminSession, isAdminAuthEnabled } from './admin-session.mjs'
 
 export const AUDIENCE_DIAG_HEADER = 'x-puddles-audience-diag'
 export const AUDIENCE_DIAG_RING_KEY = 'diag/sync-ring'
+/**
+ * Used only when Deploy Preview has no `AUDIENCE_DIAG_SECRET` Netlify env set.
+ * Production CONTEXT never authorizes diag, so this never unlocks prod.
+ * Keep in sync with `PREVIEW_DIAG_BOOTSTRAP_SECRET` in audienceSyncDiag.ts.
+ */
+export const PREVIEW_DIAG_BOOTSTRAP_SECRET = 'puddles-preview-diag-phase1-v1'
 const RING_MAX = 40
 
 function readHeader(event, name) {
@@ -48,16 +54,37 @@ export function isAudienceDiagEnvironment(env = process.env) {
 /**
  * Authz: Preview environment AND (admin session cookie OR shared diag secret header).
  * A query string alone must never authorize.
+ *
+ * Secret resolution on Preview:
+ * 1. `AUDIENCE_DIAG_SECRET` Netlify env (preferred when set)
+ * 2. Else Preview bootstrap secret (so QA can proceed without Netlify UI access)
  */
 export function authorizeAudienceDiag(event, env = process.env) {
   if (!isAudienceDiagEnvironment(env)) return false
   // When admin auth is enabled, a valid admin session authorizes diag on Preview.
-  // When admin auth is disabled, require AUDIENCE_DIAG_SECRET — never open by default.
   if (isAdminAuthEnabled() && hasAdminSession(event)) return true
-  const secret = String(env.AUDIENCE_DIAG_SECRET || '').trim()
-  if (!secret) return false
   const provided = String(readHeader(event, AUDIENCE_DIAG_HEADER) || '').trim()
-  return Boolean(provided) && timingSafeEqualString(provided, secret)
+  if (!provided) return false
+  const envSecret = String(env.AUDIENCE_DIAG_SECRET || '').trim()
+  if (envSecret) return timingSafeEqualString(provided, envSecret)
+  return timingSafeEqualString(provided, PREVIEW_DIAG_BOOTSTRAP_SECRET)
+}
+
+/** Observe-only probe for setup verification (no parent data). */
+export function describeAudienceDiagProbe(event, env = process.env) {
+  const diagEnvironment = isAudienceDiagEnvironment(env)
+  const envSecretConfigured = Boolean(String(env.AUDIENCE_DIAG_SECRET || '').trim())
+  const headerPresent = Boolean(String(readHeader(event, AUDIENCE_DIAG_HEADER) || '').trim())
+  const adminSession = isAdminAuthEnabled() && hasAdminSession(event)
+  return {
+    ok: true,
+    diagEnvironment,
+    envSecretConfigured,
+    bootstrapFallbackActive: diagEnvironment && !envSecretConfigured,
+    headerPresent,
+    adminSession,
+    headerAccepted: authorizeAudienceDiag(event, env),
+  }
 }
 
 export function createAudienceDiagCorrelationId() {

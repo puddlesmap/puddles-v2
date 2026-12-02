@@ -5,7 +5,11 @@ import type {
   NewsletterSignupSource,
 } from '../types/audience'
 import { missingClerkTokenResult, resolveClerkSessionToken } from './audienceSessionToken.mjs'
-import { audienceDiagHeaders, createClientDiagCorrelationId } from './audienceSyncDiag'
+import {
+  audienceDiagHeaders,
+  createClientDiagCorrelationId,
+  type ClientReconcileDecision,
+} from './audienceSyncDiag'
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   try {
@@ -182,6 +186,68 @@ export async function subscribeNewsletter(input: {
     ok: response.ok && body.ok !== false,
     error: typeof body.error === 'string' ? body.error : undefined,
     alreadySubscribed: Boolean(body.alreadySubscribed),
+  }
+}
+
+/** Preview setup check — no Clerk / no parent data. */
+export async function probeAudienceDiag(): Promise<{
+  ok: boolean
+  diagEnvironment?: boolean
+  envSecretConfigured?: boolean
+  bootstrapFallbackActive?: boolean
+  headerPresent?: boolean
+  adminSession?: boolean
+  headerAccepted?: boolean
+  error?: string
+}> {
+  const response = await fetch('/api/audience', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      'Content-Type': 'application/json',
+      ...audienceDiagHeaders(),
+    },
+    body: JSON.stringify({ action: 'diag_probe' }),
+  })
+  const body = await readJson(response)
+  if (!response.ok) {
+    return { ok: false, error: typeof body.error === 'string' ? body.error : 'Probe failed.' }
+  }
+  return {
+    ok: body.ok !== false,
+    diagEnvironment: Boolean(body.diagEnvironment),
+    envSecretConfigured: Boolean(body.envSecretConfigured),
+    bootstrapFallbackActive: Boolean(body.bootstrapFallbackActive),
+    headerPresent: Boolean(body.headerPresent),
+    adminSession: Boolean(body.adminSession),
+    headerAccepted: Boolean(body.headerAccepted),
+  }
+}
+
+/** Upload client reconcile decisions into the shared Preview server ring (Admin can read both devices). */
+export async function postAudienceDiagClientReconcile(input: {
+  correlationId: string
+  trigger: string
+  clientReconcile: ClientReconcileDecision[]
+}): Promise<boolean> {
+  try {
+    const response = await fetch('/api/audience', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        ...audienceDiagHeaders(),
+      },
+      body: JSON.stringify({
+        action: 'diag_client_reconcile',
+        correlationId: input.correlationId,
+        trigger: input.trigger,
+        clientReconcile: input.clientReconcile,
+      }),
+    })
+    return response.ok
+  } catch {
+    return false
   }
 }
 

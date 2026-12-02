@@ -1,7 +1,9 @@
 import { hasAdminSession, isAdminAuthEnabled, jsonResponse, unauthorizedResponse } from '../lib/admin-session.mjs'
 import {
+  appendAudienceDiagRing,
   authorizeAudienceDiag,
   createAudienceDiagCorrelationId,
+  describeAudienceDiagProbe,
   isAudienceDiagEnvironment,
   readAudienceDiagRing,
 } from '../lib/audience-diag.mjs'
@@ -129,6 +131,37 @@ export async function handler(event) {
   if (!body) return jsonResponse(400, { ok: false, error: 'Invalid JSON body' })
 
   try {
+    if (body.action === 'diag_probe') {
+      // Observe-only setup check — no parent data, safe on Preview.
+      return jsonResponse(200, describeAudienceDiagProbe(event))
+    }
+    if (body.action === 'diag_client_reconcile') {
+      if (!authorizeAudienceDiag(event)) {
+        return jsonResponse(403, { ok: false, error: 'Diagnostics locked.' })
+      }
+      const correlationId =
+        typeof body.correlationId === 'string' && body.correlationId.trim()
+          ? body.correlationId.trim().slice(0, 80)
+          : createAudienceDiagCorrelationId()
+      const trigger =
+        typeof body.trigger === 'string' && body.trigger.trim()
+          ? body.trigger.trim().slice(0, 64)
+          : 'client_reconcile'
+      const decisions = Array.isArray(body.clientReconcile) ? body.clientReconcile.slice(0, 12) : []
+      try {
+        const store = openAudienceBlobStoreForDiag(mutationConsistency())
+        await appendAudienceDiagRing(store, {
+          at: new Date().toISOString(),
+          kind: 'client_reconcile',
+          correlationId,
+          trigger,
+          clientReconcile: decisions,
+        })
+      } catch {
+        return jsonResponse(500, { ok: false, error: 'Could not append client reconcile.' })
+      }
+      return jsonResponse(200, { ok: true, correlationId })
+    }
     if (body.action === 'clerk_status') {
       return jsonResponse(200, { ok: true, ...(await clerkSecretStatus()) })
     }
