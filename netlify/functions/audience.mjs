@@ -1,5 +1,11 @@
 import { hasAdminSession, isAdminAuthEnabled, jsonResponse, unauthorizedResponse } from '../lib/admin-session.mjs'
 import {
+  authorizeAudienceDiag,
+  createAudienceDiagCorrelationId,
+  isAudienceDiagEnvironment,
+  readAudienceDiagRing,
+} from '../lib/audience-diag.mjs'
+import {
   applyClerkParent,
   applyContinue,
   applyRequestLogin,
@@ -9,8 +15,11 @@ import {
   applyUnsubscribeNewsletter,
   applyVerifyParent,
   bindAudienceRequest,
+  mutationConsistency,
+  openAudienceBlobStoreForDiag,
   readAudienceView,
   readParentSessionView,
+  useDeployScopedAudienceStore,
 } from '../lib/audience-store.mjs'
 import { clerkSecretStatus, readClerkAudienceUser } from '../lib/clerk-audience.mjs'
 import { readParentSession, requestOrigin } from '../lib/parent-session.mjs'
@@ -31,9 +40,13 @@ function adminOk(event) {
   return hasAdminSession(event)
 }
 
-function publicResult(result) {
+function publicResult(result, options = {}) {
   if (!result?.ok) {
-    return jsonResponse(result?.status || 400, { ok: false, error: result?.error || 'Request failed.' })
+    return jsonResponse(result?.status || 400, {
+      ok: false,
+      error: result?.error || 'Request failed.',
+      ...(options.includeDiag && result?._diag ? { _diag: result._diag } : {}),
+    })
   }
   return jsonResponse(200, {
     ok: true,
@@ -45,6 +58,7 @@ function publicResult(result) {
     sent: result.sent,
     throttled: result.throttled,
     remindersGloballyEnabled: result.remindersGloballyEnabled,
+    ...(options.includeDiag && result?._diag ? { _diag: result._diag } : {}),
   })
 }
 
@@ -56,6 +70,24 @@ export async function handler(event) {
     if (!adminOk(event)) return unauthorizedResponse()
     try {
       const view = await readAudienceView()
+      // Diag ring: admin session on Preview only (query param alone is not enough — adminOk already required).
+      if (authorizeAudienceDiag(event) || (isAudienceDiagEnvironment() && hasAdminSession(event))) {
+        try {
+          const store = openAudienceBlobStoreForDiag(mutationConsistency())
+          const ring = await readAudienceDiagRing(store)
+          return jsonResponse(200, {
+            ...view,
+            _diagMeta: {
+              storeScope: useDeployScopedAudienceStore() ? 'deploy' : 'site',
+              readConsistency: mutationConsistency(),
+              diagEnvironment: isAudienceDiagEnvironment(),
+            },
+            _diagRing: ring,
+          })
+        } catch {
+          return jsonResponse(200, view)
+        }
+      }
       return jsonResponse(200, view)
     } catch (error) {
       return jsonResponse(500, {
@@ -132,13 +164,26 @@ export async function handler(event) {
       if (!clerkUser.ok) {
         return jsonResponse(clerkUser.status || 401, { ok: false, error: clerkUser.error })
       }
-      return publicResult(
-        await applyClerkParent({
+      const diagAuthorized = authorizeAudienceDiag(event)
+      const correlationId =
+        typeof body.diagCorrelationId === 'string' && body.diagCorrelationId.trim()
+          ? body.diagCorrelationId.trim().slice(0, 80)
+          : createAudienceDiagCorrelationId()
+      const trigger =
+        typeof body.diagTrigger === 'string' && body.diagTrigger.trim()
+          ? body.diagTrigger.trim().slice(0, 64)
+          : 'clerk_session'
+      const result = await applyClerkParent(
+        {
           userId: clerkUser.userId,
           email: clerkUser.email,
           saves: body.saves,
-        }),
+        },
+        diagAuthorized
+          ? { diag: true, correlationId, trigger }
+          : { diag: false },
       )
+      return publicResult(result, { includeDiag: diagAuthorized })
     }
     if (body.action === 'session') {
       const clerkUser = await readClerkAudienceUser(event, { bearerToken: sessionToken })

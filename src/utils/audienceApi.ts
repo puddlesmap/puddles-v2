@@ -5,6 +5,7 @@ import type {
   NewsletterSignupSource,
 } from '../types/audience'
 import { missingClerkTokenResult, resolveClerkSessionToken } from './audienceSessionToken.mjs'
+import { audienceDiagHeaders, createClientDiagCorrelationId } from './audienceSyncDiag'
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   try {
@@ -46,6 +47,9 @@ function asContinue(body: Record<string, unknown>, ok: boolean): AudienceContinu
             }
           })
       : [],
+    ...(body._diag && typeof body._diag === 'object'
+      ? { _diag: body._diag as Record<string, unknown> }
+      : {}),
   }
 }
 
@@ -129,24 +133,30 @@ export async function syncAudienceSaves(input: {
 export async function syncClerkAudienceSaves(input: {
   saves: AudienceSavePayload[]
   getToken: (options?: { skipCache?: boolean }) => Promise<string | null>
+  diagTrigger?: string
+  diagCorrelationId?: string
 }): Promise<AudienceContinueResponse> {
   // Prefer a fresh token — cached session JWTs expire while the UI still looks signed in.
   const token = await resolveClerkSessionToken(input.getToken)
   if (!token) {
     return missingClerkTokenResult()
   }
+  const diagCorrelationId = input.diagCorrelationId || createClientDiagCorrelationId()
   const response = await fetch('/api/audience', {
     method: 'POST',
     credentials: 'same-origin',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
+      ...audienceDiagHeaders(),
     },
     body: JSON.stringify({
       action: 'clerk_session',
       // Body fallback when a proxy/rewrite drops the Authorization header.
       sessionToken: token,
       saves: input.saves,
+      diagTrigger: input.diagTrigger || 'clerk_session',
+      diagCorrelationId,
     }),
   })
   const body = await readJson(response)
@@ -176,7 +186,13 @@ export async function subscribeNewsletter(input: {
 }
 
 export async function fetchAudienceAdmin(): Promise<AudienceAdminView> {
-  const response = await fetch('/api/audience', { method: 'GET', credentials: 'same-origin' })
+  const response = await fetch('/api/audience', {
+    method: 'GET',
+    credentials: 'same-origin',
+    headers: {
+      ...audienceDiagHeaders(),
+    },
+  })
   const body = await readJson(response)
   if (!response.ok || body.ok === false) {
     return {
@@ -193,6 +209,10 @@ export async function fetchAudienceAdmin(): Promise<AudienceAdminView> {
       body.summary && typeof body.summary === 'object'
         ? (body.summary as AudienceAdminView['summary'])
         : { total: 0, parents: 0, verified: 0, newsletterOnly: 0, overlap: 0, subscribed: 0 },
+    ...(body._diagMeta && typeof body._diagMeta === 'object'
+      ? { _diagMeta: body._diagMeta as Record<string, unknown> }
+      : {}),
+    ...(Array.isArray(body._diagRing) ? { _diagRing: body._diagRing } : {}),
   }
 }
 

@@ -28,6 +28,14 @@ import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics'
 import { attributionProps, type SaveSurface } from '../utils/discoveryAttribution'
 import { isSavedSyncStillForUser } from '../utils/savedSyncAccountGuard.mjs'
 import { createSavedSyncScheduler } from '../utils/savedSyncScheduler.mjs'
+import {
+  appendClientDiagRing,
+  createClientDiagCorrelationId,
+  describeReconcileDecisions,
+  readAudienceDiagSecret,
+  setPendingDiagTrigger,
+  takePendingDiagTrigger,
+} from '../utils/audienceSyncDiag'
 
 type ToastKind = 'saved' | 'removed'
 
@@ -156,6 +164,7 @@ export function SavedProvider({ children }: { children: ReactNode }) {
           ? { eventId: id, visible: true, kind: 'saved' }
           : { eventId: id, visible: true, kind: 'removed' },
       )
+      setPendingDiagTrigger(result.nowSaved ? 'save_click' : 'unsave_click')
       void syncNow().catch(() => {
         trackEvent(ANALYTICS_EVENTS.ACTIVITY_SYNC_FAILED, {
           ...saveAnalyticsProps(id, saveSurface),
@@ -328,8 +337,14 @@ export function SavedClerkBridge() {
       // Snapshot local payloads before the network call. On failure we leave localStorage alone
       // so the next successful sync still uploads pending saves/tombstones.
       const localPayload = toAudienceSavePayloads()
+      const beforeLocal = readLocalSaves()
+      const diagTrigger =
+        takePendingDiagTrigger() || (attempt === 1 ? 'focus_or_background' : 'background_retry')
+      const correlationId = createClientDiagCorrelationId()
       const result = await syncClerkAudienceSaves({
         saves: localPayload,
+        diagTrigger,
+        diagCorrelationId: correlationId,
         getToken: async (options) => {
           if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return null
           return getTokenRef.current(options)
@@ -338,7 +353,20 @@ export function SavedClerkBridge() {
       // Sign-out / switch after the response: do not merge another account into shared local saves.
       if (!isSavedSyncStillForUser(expectedUserId, userIdRef.current)) return false
       if (result.ok && Array.isArray(result.saves)) {
+        const focusIds = localPayload
+          .filter((row) => row.removedAt)
+          .map((row) => row.eventId)
         mergeRemoteActiveSaves(result.saves)
+        const afterLocal = readLocalSaves()
+        if (readAudienceDiagSecret() || result._diag) {
+          appendClientDiagRing({
+            at: new Date().toISOString(),
+            correlationId: (result._diag?.correlationId as string) || correlationId,
+            trigger: (result._diag?.trigger as string) || diagTrigger,
+            serverDiag: result._diag || null,
+            clientReconcile: describeReconcileDecisions(beforeLocal, afterLocal, focusIds),
+          })
+        }
         current.refreshFromStorage()
         current.setSyncError(null)
         trackEvent(ANALYTICS_EVENTS.ACTIVITY_SYNC_SUCCEEDED, {
@@ -375,10 +403,12 @@ export function SavedClerkBridge() {
 
     const onVisibleOrFocus = () => {
       if (document.visibilityState && document.visibilityState !== 'visible') return
+      setPendingDiagTrigger('focus')
       void scheduler.request(runSyncJob, { force: false })
     }
 
     bridge.registerSync(syncForced)
+    setPendingDiagTrigger('sign_in_or_mount')
     void syncForced()
     window.addEventListener('focus', onVisibleOrFocus)
     document.addEventListener('visibilitychange', onVisibleOrFocus)

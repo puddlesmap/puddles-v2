@@ -167,6 +167,11 @@ function openAudienceBlobStore(consistency) {
   return getStore({ name: 'audience', consistency })
 }
 
+/** Exported for Preview diag ring read (admin/secret gated at the function layer). */
+export function openAudienceBlobStoreForDiag(consistency = 'eventual') {
+  return openAudienceBlobStore(consistency)
+}
+
 function openBlobStore() {
   const consistency = audienceConsistency(readBlobContext())
   try {
@@ -379,8 +384,192 @@ export async function applySyncSaves(input) {
 }
 
 /** @returns {Promise<AudienceMutation>} */
-export async function applyClerkParent(input) {
-  return mutate((state) => upsertClerkParent(state, input))
+export async function applyClerkParent(input, options = {}) {
+  if (!options?.diag) {
+    return mutate((state) => upsertClerkParent(state, input))
+  }
+  return applyClerkParentDiagnosed(input, options)
+}
+
+/**
+ * Observe-only diagnostic wrapper around clerk parent upsert + CAS.
+ * Does not change merge semantics; adds re-read probe after a successful write.
+ */
+async function applyClerkParentDiagnosed(input, options = {}) {
+  const {
+    createAudienceDiagCorrelationId,
+    buildIncomingDiagRows,
+    buildOutgoingDiagRows,
+    snapshotSaveRowForDiag,
+    findUserSave,
+    classifyPersistProbe,
+    appendAudienceDiagRing,
+  } = await import('./audience-diag.mjs')
+
+  const correlationId =
+    typeof options.correlationId === 'string' && options.correlationId
+      ? options.correlationId
+      : createAudienceDiagCorrelationId()
+  const trigger = typeof options.trigger === 'string' ? options.trigger : 'clerk_session'
+  const consistency = mutationConsistency()
+  const storeScope = useDeployScopedAudienceStore() ? 'deploy' : 'site'
+  const incomingRows = buildIncomingDiagRows(input?.saves)
+  const focusIds = (Array.isArray(input?.saves) ? input.saves : [])
+    .map((row) => (typeof row?.eventId === 'string' ? row.eventId.trim() : ''))
+    .filter(Boolean)
+    .slice(0, 12)
+
+  let casAttempts = 0
+  let writeAttempted = false
+  let writeModified = null
+  let writeNoop = false
+  let etagBefore = null
+  let etagAfterProbe = null
+  let beforeMerge = []
+  let afterMerge = []
+  let afterPersist = []
+  let persistMeta = {
+    persistProbe: 'not_run',
+    persistVerdict: 'n/a',
+    note: 'No successful write in this attempt.',
+  }
+
+  const result = await withWriteLock(async () => {
+    const maxAttempts = 4
+    let lastReadError = null
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      casAttempts = attempt + 1
+      let loaded
+      try {
+        loaded = await readState({ forMutation: true })
+        lastReadError = null
+      } catch (error) {
+        lastReadError = error
+        continue
+      }
+
+      etagBefore = loaded.etag || null
+      const userIdHint = typeof input?.userId === 'string' ? input.userId.trim() : ''
+      beforeMerge = focusIds.map((eventId) =>
+        snapshotSaveRowForDiag(findUserSave(loaded.state, userIdHint, eventId)),
+      )
+
+      const applied = upsertClerkParent(loaded.state, input)
+      if (!applied?.ok) return applied
+
+      const userId = applied.userId || userIdHint
+      const mergeState = applied.state || loaded.state
+      afterMerge = focusIds.map((eventId) =>
+        snapshotSaveRowForDiag(findUserSave(mergeState, userId, eventId)),
+      )
+
+      if (!applied.state) {
+        writeNoop = true
+        writeAttempted = false
+        writeModified = null
+        persistMeta = {
+          persistProbe: 'noop_skip_write',
+          persistVerdict: 'n/a',
+          note: 'Fingerprint unchanged — blob write skipped. Response is from in-memory merge only.',
+        }
+        afterPersist = afterMerge
+        return applied
+      }
+
+      writeAttempted = true
+      const modified = await writeState(loaded, applied.state)
+      writeModified = modified
+      if (!modified) continue
+
+      try {
+        const probed = await readState({ forMutation: true })
+        etagAfterProbe = probed.etag || null
+        afterPersist = focusIds.map((eventId) =>
+          snapshotSaveRowForDiag(findUserSave(probed.state, userId, eventId)),
+        )
+        // Prefer tombstone-focused probe when any incoming row had removedAt.
+        const tombstoneFocus = (Array.isArray(input?.saves) ? input.saves : []).find(
+          (row) => typeof row?.removedAt === 'string' && row.removedAt,
+        )
+        const focusId = tombstoneFocus?.eventId || focusIds[0]
+        const beforeRow = focusId
+          ? snapshotSaveRowForDiag(findUserSave(applied.state, userId, focusId))
+          : null
+        const afterRow = focusId
+          ? snapshotSaveRowForDiag(findUserSave(probed.state, userId, focusId))
+          : null
+        persistMeta = {
+          ...classifyPersistProbe({
+            writeAttempted: true,
+            writeModified: true,
+            beforeWrite: beforeRow,
+            afterWriteReRead: afterRow,
+            consistency,
+          }),
+          note:
+            consistency === 'eventual'
+              ? 'Eventual re-read missing a tombstone is inconclusive (stale read vs lost write). Compare peer sync before/after and etags.'
+              : 'Strong re-read after CAS success.',
+        }
+      } catch (error) {
+        persistMeta = {
+          persistProbe: 're_read_error',
+          persistVerdict: 'inconclusive',
+          note: error instanceof Error ? error.message.slice(0, 160) : 're-read failed',
+        }
+        afterPersist = []
+      }
+      return applied
+    }
+
+    if (lastReadError) {
+      return {
+        ok: false,
+        error: lastReadError instanceof Error ? lastReadError.message : String(lastReadError),
+        status: 503,
+      }
+    }
+    return {
+      ok: false,
+      error: 'Audience list was updated at the same time. Try again.',
+      status: 503,
+    }
+  })
+
+  const diag = {
+    correlationId,
+    trigger,
+    storeScope,
+    readConsistency: consistency,
+    casAttempts,
+    writeAttempted,
+    writeModified,
+    writeNoop,
+    etagBeforePresent: Boolean(etagBefore),
+    etagChangedAfterWrite:
+      writeModified === true && etagBefore && etagAfterProbe
+        ? etagBefore !== etagAfterProbe
+        : null,
+    incoming: incomingRows,
+    serverBeforeMerge: beforeMerge,
+    serverAfterMerge: afterMerge,
+    persistedAfterWrite: afterPersist,
+    persist: persistMeta,
+    outgoing: buildOutgoingDiagRows(result?.saves),
+    ok: Boolean(result?.ok),
+    at: new Date().toISOString(),
+  }
+
+  if (result?.ok) {
+    try {
+      const store = openAudienceBlobStore(consistency === 'strong' ? 'strong' : 'eventual')
+      await appendAudienceDiagRing(store, diag)
+    } catch {
+      /* ring is best-effort */
+    }
+  }
+
+  return { ...result, _diag: diag }
 }
 
 /** @returns {Promise<AudienceMutation>} */

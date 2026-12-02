@@ -29,6 +29,8 @@ export interface AudienceContinueResponse {
   saves?: Array<{ eventId: string; savedAt: string; removedAt?: string; reminderEnabled?: boolean }>
   sent?: boolean
   throttled?: boolean
+  /** Preview-only; present when diag auth succeeds. */
+  _diag?: Record<string, unknown>
 }
 
 export interface AudienceSaveView {
@@ -67,4 +69,7 @@ export interface AudienceAdminView {
   error?: string
   rows: AudienceRow[]
   summary: AudienceSummary
+  /** Preview-only; admin/secret gated. */
+  _diagMeta?: Record<string, unknown>
+  _diagRing?: unknown[]
 }

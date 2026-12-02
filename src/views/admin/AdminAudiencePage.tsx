@@ -8,6 +8,12 @@ import { downloadRowsAsCsv } from '../../utils/exportCsv'
 import { exportFilename } from '../../utils/adminExport'
 import { formatEventDate } from '../../utils/dates'
 import { getCatalogEventById } from '../../utils/eventPages'
+import {
+  clearAudienceDiagSecret,
+  readAudienceDiagSecret,
+  readClientDiagRing,
+  writeAudienceDiagSecret,
+} from '../../utils/audienceSyncDiag'
 
 type NewsletterFilter = 'all' | 'subscribed' | 'not_subscribed'
 type SavedFilter = 'all' | 'has_saves' | 'no_saves'
@@ -127,6 +133,11 @@ export function AdminAudiencePage() {
   const [typeFilter, setTypeFilter] = useState<'all' | ActivityType>('all')
   const [interestView, setInterestView] = useState<InterestView>('aggregate')
   const [exportMessage, setExportMessage] = useState<string | null>(null)
+  const [diagRing, setDiagRing] = useState<unknown[]>([])
+  const [diagMeta, setDiagMeta] = useState<Record<string, unknown> | null>(null)
+  const [diagSecretDraft, setDiagSecretDraft] = useState('')
+  const [diagSecretSaved, setDiagSecretSaved] = useState(() => Boolean(readAudienceDiagSecret()))
+  const [clientDiagRing, setClientDiagRing] = useState<unknown[]>([])
 
   async function load() {
     setLoading(true)
@@ -139,6 +150,9 @@ export function AdminAudiencePage() {
     setError(null)
     setRows(view.rows)
     setSummary(view.summary)
+    setDiagRing(Array.isArray(view._diagRing) ? view._diagRing : [])
+    setDiagMeta(view._diagMeta && typeof view._diagMeta === 'object' ? view._diagMeta : null)
+    setClientDiagRing(readClientDiagRing())
   }
 
   useEffect(() => {
@@ -217,6 +231,86 @@ export function AdminAudiencePage() {
           off GitHub. Saving does not subscribe anyone. Interest below is computed from saved event
           ids → catalog — not stored as a profile.
         </p>
+        <div className="admin-interest-panel" style={{ marginTop: '1rem' }} aria-label="Saved sync diagnostics">
+            <h3>Saved sync diagnostics (Preview)</h3>
+            <p className="admin-interest-derived">
+              Temporary Phase 1 instrumentation. Requires admin session on Deploy Preview and/or{' '}
+              <code>AUDIENCE_DIAG_SECRET</code> header — a URL query param alone cannot unlock this.
+              Event ids are hashed. Do not paste tokens here.
+            </p>
+            {diagMeta ? (
+              <p className="admin-sync-hint">
+                storeScope={String(diagMeta.storeScope)} · consistency=
+                {String(diagMeta.readConsistency)} · diagEnvironment=
+                {String(diagMeta.diagEnvironment)}
+              </p>
+            ) : (
+              <p className="admin-sync-hint">
+                No server diag meta yet (Production, or Preview without admin/secret auth).
+              </p>
+            )}
+            <label className="admin-search" style={{ display: 'block', marginTop: '0.75rem' }}>
+              <span className="admin-select-label">Device diag secret (session only)</span>
+              <input
+                type="password"
+                className="admin-search-input"
+                value={diagSecretDraft}
+                placeholder={diagSecretSaved ? '•••••••• (saved in sessionStorage)' : 'AUDIENCE_DIAG_SECRET'}
+                onChange={(event) => setDiagSecretDraft(event.target.value)}
+                autoComplete="off"
+              />
+            </label>
+            <div className="admin-table-actions" style={{ marginTop: '0.5rem' }}>
+              <button
+                type="button"
+                className="admin-btn admin-btn-secondary"
+                onClick={() => {
+                  const ok = writeAudienceDiagSecret(diagSecretDraft)
+                  setDiagSecretSaved(ok)
+                  setDiagSecretDraft('')
+                  setClientDiagRing(readClientDiagRing())
+                }}
+              >
+                Save secret for this browser
+              </button>
+              <button
+                type="button"
+                className="admin-btn admin-btn-secondary"
+                onClick={() => {
+                  clearAudienceDiagSecret()
+                  setDiagSecretSaved(false)
+                  setDiagSecretDraft('')
+                }}
+              >
+                Clear secret
+              </button>
+              <button type="button" className="admin-btn admin-btn-secondary" onClick={() => void load()}>
+                Refresh diag ring
+              </button>
+            </div>
+            <p className="admin-sync-hint" style={{ marginTop: '0.75rem' }}>
+              Server ring entries: {diagRing.length}. Client ring entries: {clientDiagRing.length}.
+            </p>
+            <pre
+              className="admin-sync-hint"
+              style={{
+                maxHeight: '240px',
+                overflow: 'auto',
+                whiteSpace: 'pre-wrap',
+                fontSize: '11px',
+                marginTop: '0.5rem',
+              }}
+            >
+              {JSON.stringify(
+                {
+                  serverRing: diagRing.slice(-8),
+                  clientRing: clientDiagRing.slice(-8),
+                },
+                null,
+                2,
+              )}
+            </pre>
+        </div>
         {error ? (
           <p className="admin-action-alert admin-action-alert--error" role="status">
             {error}
