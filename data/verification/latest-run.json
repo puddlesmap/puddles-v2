@@ -1,16 +1,16 @@
 {
-  "today": "2026-11-25",
-  "sourceCatalogGeneratedAt": "2026-11-25T23:28:04.443Z",
+  "today": "2026-12-03",
+  "sourceCatalogGeneratedAt": "2026-12-03T17:02:11.184Z",
   "freshReadings": 178,
   "report": {
-    "checked": 83,
-    "verified": 2,
+    "checked": 99,
+    "verified": 0,
     "updated": 0,
-    "escalated": 26,
-    "failed": 55,
-    "retriesScheduled": 81,
-    "skippedNotDue": 85,
-    "skippedPast": 427,
+    "escalated": 43,
+    "failed": 56,
+    "retriesScheduled": 99,
+    "skippedNotDue": 54,
+    "skippedPast": 442,
     "skippedNotPublished": 242,
     "seriesLeftUnchanged": 0,
     "attention": [
@@ -19,146 +19,132 @@
         "title": "Storytime at Magical Bridge Playground",
         "date": "2026-12-04",
         "city": "Sunnyvale",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
       },
       {
         "id": "regional-filoli-holidays-2026-11-14",
         "title": "Holidays at Filoli",
         "date": "2026-11-14",
         "city": "Woodside",
-        "reason": "Could not verify after 5 tries. Official reading is older than this event’s check interval."
-      },
-      {
-        "id": "disc-baby-storytime-2026-11-25-17170876",
-        "title": "Baby Storytime",
-        "date": "2026-11-25",
-        "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
-      },
-      {
-        "id": "disc-western-ballet-presents-the-nutcracker-2026-11-28-17762592",
-        "title": "Western Ballet Presents the Nutcracker",
-        "date": "2026-11-28",
-        "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
-      },
-      {
-        "id": "disc-baby-storytime-2026-12-02-17170877",
-        "title": "Baby Storytime",
-        "date": "2026-12-02",
-        "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 6 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "core-weekend-frog-and-toad-2026-12-03",
         "title": "A Year with Frog and Toad",
         "date": "2026-12-03",
         "city": "Palo Alto",
-        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 5 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-baby-storytime-rerun-2026-12-04-17170904",
         "title": "Baby Storytime: Rerun",
         "date": "2026-12-04",
         "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "pages-and-paws-reading-buddy-mountain-view-public-library-2026-12-04-15-30",
         "title": "Pages and Paws Reading Buddy",
         "date": "2026-12-04",
         "city": "Mountain View",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
       },
       {
         "id": "los-altos-first-friday-2026-12-04",
         "title": "Los Altos First Friday",
         "date": "2026-12-04",
         "city": "Los Altos",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
       },
       {
         "id": "core-weekend-tlg-winter-bounce-psn-2026-12-05",
         "title": "Parent Survival Night · Winter Bounce Blast",
         "date": "2026-12-05",
         "city": "Mountain View",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
       },
       {
         "id": "barn-lighting-westwind-community-barn-2026-12-06-14-00",
         "title": "Barn Lighting",
         "date": "2026-12-06",
         "city": "Los Altos",
-        "reason": "Could not verify after 6 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 7 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "community-tree-lighting-celebration-civic-center-plaza-2026-12-07-17-30",
         "title": "Community Tree Lighting Celebration",
         "date": "2026-12-07",
         "city": "Mountain View",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
       },
       {
         "id": "disc-family-storytime-2026-12-08-699f624cb0595799c09f6059",
         "title": "Family Storytime",
         "date": "2026-12-08",
         "city": "Palo Alto",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-outdoor-storytime-2026-12-08-17142495",
         "title": "Outdoor Storytime",
         "date": "2026-12-08",
         "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-lego-tuesdays-2026-12-08-68afa7b0022de53d00d27184",
         "title": "LEGO Tuesdays!",
         "date": "2026-12-08",
         "city": "Palo Alto",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-baby-storytime-2026-12-09-17170878",
         "title": "Baby Storytime",
         "date": "2026-12-09",
         "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-little-ones-storytime-2026-12-09-6946001eea69de6e001069bb",
         "title": "Little Ones Storytime",
         "date": "2026-12-09",
         "city": "Palo Alto",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-bilingual-storytime-mandarin-english-2026-12-09-17329174",
         "title": "Bilingual Storytime: Mandarin/English",
         "date": "2026-12-09",
         "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-music-movement-2026-12-09-6a3dbc0bfddb082f00fe14a7",
         "title": "Music & Movement",
         "date": "2026-12-09",
         "city": "Palo Alto",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-cuesta-park-storytime-2026-12-10-17295777",
         "title": "Cuesta Park Storytime",
         "date": "2026-12-10",
         "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-bilingual-family-storytime-2026-12-10-69276b597eb3e430002638bd",
         "title": "Bilingual Family Storytime",
         "date": "2026-12-10",
         "city": "Palo Alto",
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-the-night-before-christmas-stories-on-st-2026-12-11-manual-the-night-before-christmas-storie",
+        "title": "The Night Before Christmas (Stories on Stage)",
+        "date": "2026-12-11",
+        "city": "Mountain View",
         "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
       },
       {
@@ -166,40 +152,173 @@
         "title": "Baby Storytime: Rerun",
         "date": "2026-12-11",
         "city": "Mountain View",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-family-storytime-2026-12-11-6946005fea69de6e001069cf",
         "title": "Family Storytime",
         "date": "2026-12-11",
         "city": "Palo Alto",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "disc-lego-fridays-2026-12-11-6a25aace2ea730c17ab50496",
         "title": "LEGO Fridays!",
         "date": "2026-12-11",
         "city": "Palo Alto",
-        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+        "reason": "Could not verify after 4 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "family-fun-days-los-altos-community-center-2026-12-12-10-00",
         "title": "Winter Wonderland",
         "date": "2026-12-12",
         "city": "Los Altos",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
+      },
+      {
+        "id": "disc-winter-storytime-spectacular-2026-12-12-698e125a2a787a47a5e73bee",
+        "title": "Winter Storytime Spectacular!",
+        "date": "2026-12-12",
+        "city": "Palo Alto",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-board-game-sunday-2026-12-13-6970253094297d3600a66ca4",
+        "title": "Board Game Sunday!",
+        "date": "2026-12-13",
+        "city": "Los Altos",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-winter-dance-party-2026-12-14-17881592",
+        "title": "Winter Dance Party",
+        "date": "2026-12-14",
+        "city": "Mountain View",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-outdoor-storytime-2026-12-15-17142496",
+        "title": "Outdoor Storytime",
+        "date": "2026-12-15",
+        "city": "Mountain View",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-animal-friends-meet-a-chicken-with-isabe-2026-12-15-6aac872065abe8002a7a2a4e",
+        "title": "Animal Friends: Meet a Chicken with Isabelle Cnudde",
+        "date": "2026-12-15",
+        "city": "Palo Alto",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-lego-tuesdays-2026-12-15-68afa7b0022de53d00d27185",
+        "title": "LEGO Tuesdays!",
+        "date": "2026-12-15",
+        "city": "Palo Alto",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-baby-storytime-2026-12-16-17170879",
+        "title": "Baby Storytime",
+        "date": "2026-12-16",
+        "city": "Mountain View",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-baby-storytime-rerun-2026-12-18-17170906",
+        "title": "Baby Storytime: Rerun",
+        "date": "2026-12-18",
+        "city": "Mountain View",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
+      },
+      {
+        "id": "disc-lego-fridays-2026-12-18-6a25aace2ea730c17ab50497",
+        "title": "LEGO Fridays!",
+        "date": "2026-12-18",
+        "city": "Palo Alto",
+        "reason": "Could not verify after 3 tries. Official reading is older than this event’s check interval."
       },
       {
         "id": "core-weekend-tlg-holiday-pajama-psn-2026-12-19",
         "title": "Parent Survival Night · Holiday Pajama Party",
         "date": "2026-12-19",
         "city": "Mountain View",
-        "reason": "Could not verify after 6 tries. No official reading matched this listing."
+        "reason": "Could not verify after 7 tries. No official reading matched this listing."
+      },
+      {
+        "id": "watchlist-sunnyvale-library-holiday-postcards-2026-12-04",
+        "title": "Holiday Postcards",
+        "date": "2026-12-04",
+        "city": "Sunnyvale",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "watchlist-sunnyvale-library-crafts-with-santa-2026-12-10",
+        "title": "Crafts with Santa",
+        "date": "2026-12-10",
+        "city": "Sunnyvale",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "watchlist-sunnyvale-library-sensory-storytime-2026-12-11",
+        "title": "Sensory Storytime",
+        "date": "2026-12-11",
+        "city": "Sunnyvale",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "watchlist-sunnyvale-library-asl-for-babies-2026-12-14",
+        "title": "ASL for Babies",
+        "date": "2026-12-14",
+        "city": "Sunnyvale",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "watchlist-sunnyvale-library-bilingual-spanish-storytime-craft-2026-12-18",
+        "title": "Bilingual (Spanish/English) Storytime & Craft",
+        "date": "2026-12-18",
+        "city": "Sunnyvale",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "watchlist-sunnyvale-library-early-learning-playtime-2026-12-18",
+        "title": "Early Learning Playtime",
+        "date": "2026-12-18",
+        "city": "Sunnyvale",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "guide-menorahs-miracles-cdm-2026-12-06",
+        "title": "Menorahs & Miracles",
+        "date": "2026-12-06",
+        "city": "San Jose",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "guide-wee-explore-north-pole-sjpl-2026-12-12",
+        "title": "WEE Explore the North Pole",
+        "date": "2026-12-12",
+        "city": "San Jose",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "regional-roaring-camp-holiday-tree-walk-2026-11-27",
+        "title": "Holiday Tree Walk (Roaring Camp)",
+        "date": "2026-11-27",
+        "city": "Felton",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
+      },
+      {
+        "id": "regional-santa-cruz-holiday-lights-train-2026-11-27",
+        "title": "Santa Cruz Holiday Lights Train",
+        "date": "2026-11-27",
+        "city": "Santa Cruz",
+        "reason": "Could not verify after 3 tries. No official reading matched this listing."
       }
     ],
     "failuresByReason": {
-      "No official reading matched this listing.": 25,
-      "Official reading is older than this event’s check interval.": 30
+      "Official reading is older than this event’s check interval.": 23,
+      "No official reading matched this listing.": 33
     },
     "updates": []
   }

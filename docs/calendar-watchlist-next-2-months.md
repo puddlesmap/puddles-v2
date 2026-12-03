@@ -1,27 +1,27 @@
 # Expansion discovery lookahead
 
-Window: **2026-11-25 → 2027-02-23** (90 days)
+Window: **2026-12-03 → 2027-03-03** (90 days)
 
-Generated 2026-11-25T23:28:04.733Z
+Generated 2026-12-03T17:02:11.480Z
 
 ## Launch expansion targets
 
 | Target | In window (discovery queue) | Pending review | On live catalog |
 |--------|----------------------------|----------------|-----------------|
-| **Sunnyvale** (new city) | 2 | 0 | 23 |
+| **Sunnyvale** (new city) | 1 | 0 | 21 |
 | **Parent & Me** (new type) | 0 | 0 | 2 |
-| **Festivals & Community** (new type) | 17 | 2 | 26 |
+| **Festivals & Community** (new type) | 17 | 3 | 23 |
 
 ## By city (discovery queue, in window)
 
 | City | Total | New for review |
 |------|-------|----------------|
-| Palo Alto | 56 | 16 |
-| Mountain View | 48 | 10 |
-| Los Altos | 21 | 1 |
-| San Carlos | 4 | 3 |
+| Palo Alto | 57 | 21 |
+| Mountain View | 53 | 19 |
+| Los Altos | 20 | 1 |
 | Oakland | 3 | 1 |
-| Sunnyvale | 2 | 0 |
+| San Carlos | 3 | 2 |
+| Sunnyvale | 1 | 0 |
 | San Francisco | 1 | 0 |
 | Sausalito | 1 | 1 |
 
@@ -29,13 +29,13 @@ Generated 2026-11-25T23:28:04.733Z
 
 | Type | Count |
 |------|-------|
-| Stories | 88 |
+| Stories | 92 |
 | Festivals & Community | 17 |
-| Outdoor | 14 |
 | Build & Explore | 14 |
-| Music & Movement | 9 |
+| Outdoor | 14 |
+| Music & Movement | 7 |
 | Other | 6 |
-| Arts & Crafts | 4 |
+| Arts & Crafts | 5 |
 | Social & Play | 1 |
 
 ## Sunnyvale — pending review
@@ -52,6 +52,7 @@ _None — re-check FIT4MOM schedule, Marti Foster, Music Together, yoga studios.
 |------|------|-------|--------|
 | 2026-12-31 | Sausalito | Noon Year's Eve | Regional · Lead · agent |
 | 2026-12-31 | Oakland | Countdown in Wonderland | Regional · Lead · agent |
+| 2027-01-30 | Palo Alto | Lunar New Year Celebration!  (欢庆春节) | Palo Alto Library · BiblioCommons |
 
 ## Calendar watchlist — grouped sources
 

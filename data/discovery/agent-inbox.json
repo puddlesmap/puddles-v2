@@ -1,8 +1,8 @@
 {
   "latestRun": {
-    "runId": "scheduled-2026-11-25",
+    "runId": "scheduled-2026-12-03",
     "startedAt": "",
-    "completedAt": "2026-11-25T23:28:05.509Z",
+    "completedAt": "2026-12-03T17:02:12.262Z",
     "agent": "Scheduled discovery adapters",
     "sourcesChecked": 0,
     "sourcesSucceeded": 0,
@@ -11,319 +11,7 @@
   },
   "candidates": [
     {
-      "title": "Little Ones Storytime",
-      "date": "2026-11-25",
-      "startTime": "10:30",
-      "endTime": "11:00",
-      "city": "Palo Alto",
-      "venue": "Children's Library",
-      "cost": "Free",
-      "ageRange": "0–2",
-      "bestFor": "",
-      "description": "Join Librarian Heidi on Wednesday mornings at 10:30AM for Little Ones Storytime at Children's Library. Storytime includes a variety of early literacy activities such as stories, songs, rhymes, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages.",
-      "tips": "baby|Designed for the littlest listeners with a grown-up. info|Programs are indoors at the Children’s Library unless the listing says otherwise.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/0e0946b2f3ffb3b2f6379bd53854af56/storytime-bears.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/6946001eea69de6e001069b9",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/6946001eea69de6e001069b9",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "Join Librarian Heidi on Wednesday mornings at 10:30AM for Little Ones Storytime at Children's Library. Storytime includes a variety of early literacy activities such as stories, songs, rhymes, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages.",
-      "sourceSnapshot": {
-        "titleText": "Little Ones Storytime",
-        "dateText": "2026-11-25",
-        "timeText": "10:30–11:00",
-        "locationText": "Children's Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2"
-      },
-      "providerEventId": "6946001eea69de6e001069b9",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-09-01",
-      "identityKey": "id:6946001eea69de6e001069b9",
-      "id": "id:6946001eea69de6e001069b9",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-18T22:27:23.866Z"
-    },
-    {
-      "title": "LEGO Fridays!",
-      "date": "2026-11-27",
-      "startTime": "16:00",
-      "endTime": "17:00",
-      "city": "Palo Alto",
-      "venue": "College Terrace Library",
-      "cost": "Free",
-      "ageRange": "0–2, 2–5, 5+",
-      "bestFor": "",
-      "description": "We have the LEGOs! Bring your imagination and build something fun! In addition to being a great way to introduce the engineering and art concepts of STEAM, playing with LEGO’s supports early childhood development because children engage in problem solving, teamwork, self-confidence, and creativity!",
-      "tips": "LEGOs stay at the library — snap a pic of creations!",
-      "types": [
-        "Build & Explore"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/5e949481f41f64e800f4bb37668c5d02/legos.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/6a25aace2ea730c17ab50494",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/6a25aace2ea730c17ab50494",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "We have the LEGOs! Bring your imagination and build something fun! In addition to being a great way to introduce the engineering and art concepts of STEAM, playing with LEGO’s supports early childhood development because children engage in problem solving, teamwork, self-confidence, and creativity!",
-      "sourceSnapshot": {
-        "titleText": "LEGO Fridays!",
-        "dateText": "2026-11-27",
-        "timeText": "16:00–17:00",
-        "locationText": "College Terrace Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2, 2–5, 5+"
-      },
-      "providerEventId": "6a25aace2ea730c17ab50494",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-09-01",
-      "identityKey": "id:6a25aace2ea730c17ab50494",
-      "id": "id:6a25aace2ea730c17ab50494",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-18T22:27:23.866Z"
-    },
-    {
-      "title": "Family Storytime",
-      "date": "2026-11-28",
-      "startTime": "10:30",
-      "endTime": "11:00",
-      "city": "Palo Alto",
-      "venue": "Mitchell Park Library",
-      "cost": "Free",
-      "ageRange": "0–2, 2–5",
-      "bestFor": "",
-      "description": "Join Librarian Juliana on Saturday mornings at 10:30 a.m. for Family Storytime at Mitchell Park Library. Come sing, rhyme, and read stories with us! F ollow us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!",
-      "tips": "baby|Grown-ups stay with little ones for the whole program. info|Programs are indoors at Mitchell Park Library unless the listing says otherwise.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/fdfb8e795a6c63d5c07f9549e3131b62/storytime-event.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/698e125a2a787a47a5e73bec",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/698e125a2a787a47a5e73bec",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "Join Librarian Juliana on Saturday mornings at 10:30 a.m. for Family Storytime at Mitchell Park Library. Come sing, rhyme, and read stories with us! F ollow us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!",
-      "sourceSnapshot": {
-        "titleText": "Family Storytime",
-        "dateText": "2026-11-28",
-        "timeText": "10:30–11:00",
-        "locationText": "Mitchell Park Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2, 2–5"
-      },
-      "providerEventId": "698e125a2a787a47a5e73bec",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-09-01",
-      "identityKey": "id:698e125a2a787a47a5e73bec",
-      "id": "id:698e125a2a787a47a5e73bec",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Family Storytime",
-      "date": "2026-12-01",
-      "startTime": "10:30",
-      "endTime": "11:00",
-      "city": "Palo Alto",
-      "venue": "Children's Library",
-      "cost": "Free",
-      "ageRange": "2–5",
-      "bestFor": "",
-      "description": "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays at 10:30 AM for Family Storytime at Children's Library! Come sing, rhyme, and read stories with us! While this storytime will be geared towards those older than 2 years, all ages are welcome! Make sure to follow us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!",
-      "tips": "baby|Grown-ups stay with little ones for the whole program. info|Programs are indoors at the Children’s Library unless the listing says otherwise.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/fdfb8e795a6c63d5c07f9549e3131b62/storytime-event.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/699f624cb0595799c09f6058",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/699f624cb0595799c09f6058",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays at 10:30 AM for Family Storytime at Children's Library! Come sing, rhyme, and read stories with us! While this storytime will be geared towards those older than 2 years, all ages are welcome! Make sure to follow us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!",
-      "sourceSnapshot": {
-        "titleText": "Family Storytime",
-        "dateText": "2026-12-01",
-        "timeText": "10:30–11:00",
-        "locationText": "Children's Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "2–5"
-      },
-      "providerEventId": "699f624cb0595799c09f6058",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:699f624cb0595799c09f6058",
-      "id": "id:699f624cb0595799c09f6058",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Outdoor Storytime",
-      "date": "2026-12-01",
-      "startTime": "10:30",
-      "endTime": "11:00",
-      "city": "Mountain View",
-      "venue": "Pioneer Park",
-      "cost": "Free",
-      "ageRange": "0–2, 2–5",
-      "bestFor": "",
-      "description": "Tuesdays at 10:30 a.m.",
-      "tips": "Bring a blanket and enjoy stories, songs, and rhymes with children's librarians in Pioneer Park. All ages welcome, no registration required. All events are weather permitting.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
-      "eventUrl": "https://mountainview.libcal.com/event/17142494",
-      "sourceUrl": "https://mountainview.libcal.com/event/17142494",
-      "sourceName": "Mountain View Library · LibCal",
-      "sourceExcerpt": "Tuesdays at 10:30 a.m.",
-      "sourceSnapshot": {
-        "titleText": "Outdoor Storytime",
-        "dateText": "2026-12-01",
-        "timeText": "10:30–11:00",
-        "locationText": "Pioneer Park, Mountain View",
-        "costText": "Free",
-        "ageText": "0–2, 2–5"
-      },
-      "providerEventId": "17142494",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:17142494",
-      "id": "id:17142494",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "LEGO Tuesdays!",
-      "date": "2026-12-01",
-      "startTime": "16:00",
-      "endTime": "17:00",
-      "city": "Palo Alto",
-      "venue": "Downtown Library",
-      "cost": "Free",
-      "ageRange": "0–2, 2–5, 5+",
-      "bestFor": "",
-      "description": "We have the LEGOs! Bring your imagination and build something fun! In addition to being a great way to introduce the engineering and art concepts of STEAM, playing with LEGO’s supports early childhood development because children engage in problem solving, teamwork, self-confidence, and creativity!",
-      "tips": "LEGOs stay at the library — snap a pic of creations!",
-      "types": [
-        "Build & Explore"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/840096b9cc5892c6303789779f2f2283/lego.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/68afa7b0022de53d00d27183",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/68afa7b0022de53d00d27183",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "We have the LEGOs! Bring your imagination and build something fun! In addition to being a great way to introduce the engineering and art concepts of STEAM, playing with LEGO’s supports early childhood development because children engage in problem solving, teamwork, self-confidence, and creativity!",
-      "sourceSnapshot": {
-        "titleText": "LEGO Tuesdays!",
-        "dateText": "2026-12-01",
-        "timeText": "16:00–17:00",
-        "locationText": "Downtown Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2, 2–5, 5+"
-      },
-      "providerEventId": "68afa7b0022de53d00d27183",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:68afa7b0022de53d00d27183",
-      "id": "id:68afa7b0022de53d00d27183",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Little Ones Storytime",
-      "date": "2026-12-02",
-      "startTime": "10:30",
-      "endTime": "11:00",
-      "city": "Palo Alto",
-      "venue": "Children's Library",
-      "cost": "Free",
-      "ageRange": "0–2",
-      "bestFor": "",
-      "description": "Join Librarian Heidi on Wednesday mornings at 10:30AM for Little Ones Storytime at Children's Library. Storytime includes a variety of early literacy activities such as stories, songs, rhymes, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages.",
-      "tips": "baby|Designed for the littlest listeners with a grown-up. info|Programs are indoors at the Children’s Library unless the listing says otherwise.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/0e0946b2f3ffb3b2f6379bd53854af56/storytime-bears.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/6946001eea69de6e001069ba",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/6946001eea69de6e001069ba",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "Join Librarian Heidi on Wednesday mornings at 10:30AM for Little Ones Storytime at Children's Library. Storytime includes a variety of early literacy activities such as stories, songs, rhymes, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages.",
-      "sourceSnapshot": {
-        "titleText": "Little Ones Storytime",
-        "dateText": "2026-12-02",
-        "timeText": "10:30–11:00",
-        "locationText": "Children's Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2"
-      },
-      "providerEventId": "6946001eea69de6e001069ba",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-04T21:01:33.652Z",
-      "identityKey": "id:6946001eea69de6e001069ba",
-      "id": "id:6946001eea69de6e001069ba",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-04T21:01:34.306Z"
-    },
-    {
-      "title": "Music & Movement",
-      "date": "2026-12-02",
-      "startTime": "18:30",
-      "endTime": "19:15",
-      "city": "Palo Alto",
-      "venue": "Mitchell Park Library",
-      "cost": "Free",
-      "ageRange": "0–2, 2–5, 5+",
-      "bestFor": "",
-      "description": "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children and no previous experience is needed!",
-      "tips": "info|Songs and movement indoors — grown-ups stay with little ones. info|Programs are indoors at Mitchell Park Library unless the listing says otherwise.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/96447a50e9a5659c33eba8e34ca1123f/BibliocommonsbannerCropsbc(2).png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/6a3dbc0bfddb082f00fe14a6",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/6a3dbc0bfddb082f00fe14a6",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children and no previous experience is needed!",
-      "sourceSnapshot": {
-        "titleText": "Music & Movement",
-        "dateText": "2026-12-02",
-        "timeText": "18:30–19:15",
-        "locationText": "Mitchell Park Library, Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2, 2–5, 5+"
-      },
-      "providerEventId": "6a3dbc0bfddb082f00fe14a6",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:6a3dbc0bfddb082f00fe14a6",
-      "id": "id:6a3dbc0bfddb082f00fe14a6",
-      "decision": "ignored",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Magical Bridge Storytime",
+      "title": "CANCELED--Magical Bridge Storytime",
       "date": "2026-12-03",
       "startTime": "10:00",
       "endTime": "10:30",
@@ -332,8 +20,8 @@
       "cost": "Free",
       "ageRange": "2–5",
       "bestFor": "",
-      "description": "Stop by the Bookmobile for stories, songs, and rhymes in the heart of Rengstorff Park! Enjoy a fun-filled storytime at the Magical Bridge Playground, and take advantage of full library services available from 10:00–11:00 a.m. Find us at 201 S. Rengstorff Ave, Mountain View, CA 94040.",
-      "tips": "Events are weather permitting.",
+      "description": "THIS MONTH'S MAGICAL BRIDGE STORYTIME HAS BEEN CANCELED DUE TO WEATHER.",
+      "tips": "THIS MONTH'S MAGICAL BRIDGE STORYTIME HAS BEEN CANCELED DUE TO WEATHER.",
       "types": [
         "Stories"
       ],
@@ -341,9 +29,9 @@
       "eventUrl": "https://mountainview.libcal.com/event/17290233",
       "sourceUrl": "https://mountainview.libcal.com/event/17290233",
       "sourceName": "Mountain View Library · LibCal",
-      "sourceExcerpt": "Stop by the Bookmobile for stories, songs, and rhymes in the heart of Rengstorff Park! Enjoy a fun-filled storytime at the Magical Bridge Playground, and take advantage of full library services available from 10:00–11:00 a.m. Find us at 201 S. Rengstorff Ave, Mountain View, CA 94040.",
+      "sourceExcerpt": "THIS MONTH'S MAGICAL BRIDGE STORYTIME HAS BEEN CANCELED DUE TO WEATHER.",
       "sourceSnapshot": {
-        "titleText": "Magical Bridge Storytime",
+        "titleText": "CANCELED--Magical Bridge Storytime",
         "dateText": "2026-12-03",
         "timeText": "10:00–10:30",
         "locationText": "Magical Bridge Playground at Rengstorff Park, Mountain View",
@@ -354,12 +42,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17290233",
       "id": "id:17290233",
       "decision": "ignored",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -393,12 +81,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:69276b597eb3e430002638bc",
       "id": "id:69276b597eb3e430002638bc",
       "decision": "ignored",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Family Storytime",
@@ -432,12 +120,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6946005fea69de6e001069ce",
       "id": "id:6946005fea69de6e001069ce",
       "decision": "ignored",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "LEGO Fridays!",
@@ -471,12 +159,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a25aace2ea730c17ab50495",
       "id": "id:6a25aace2ea730c17ab50495",
       "decision": "ignored",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Family Storytime",
@@ -510,12 +198,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:698e125a2a787a47a5e73bed",
       "id": "id:698e125a2a787a47a5e73bed",
       "decision": "ignored",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "LOCATION CHANGE: Mindfulness Meditation",
@@ -549,12 +237,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:68faeb383cbc052f00816108",
       "id": "id:68faeb383cbc052f00816108",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Parent Survival Night · Winter Bounce Blast",
@@ -627,12 +315,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:699f624cb0595799c09f6059",
       "id": "id:699f624cb0595799c09f6059",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -666,12 +354,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17142495",
       "id": "id:17142495",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "LEGO Tuesdays!",
@@ -705,12 +393,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:68afa7b0022de53d00d27184",
       "id": "id:68afa7b0022de53d00d27184",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Little Ones Storytime",
@@ -744,12 +432,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6946001eea69de6e001069bb",
       "id": "id:6946001eea69de6e001069bb",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Bilingual Storytime: Mandarin/English",
@@ -783,12 +471,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17329174",
       "id": "id:17329174",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Music & Movement",
@@ -822,12 +510,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3dbc0bfddb082f00fe14a7",
       "id": "id:6a3dbc0bfddb082f00fe14a7",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Cuesta Park Storytime",
@@ -861,12 +549,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17295777",
       "id": "id:17295777",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -900,12 +588,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:69276b597eb3e430002638bd",
       "id": "id:69276b597eb3e430002638bd",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Family Storytime",
@@ -939,12 +627,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6946005fea69de6e001069cf",
       "id": "id:6946005fea69de6e001069cf",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "LEGO Fridays!",
@@ -978,12 +666,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a25aace2ea730c17ab50496",
       "id": "id:6a25aace2ea730c17ab50496",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Winter Storytime Spectacular!",
@@ -1017,12 +705,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:698e125a2a787a47a5e73bee",
       "id": "id:698e125a2a787a47a5e73bee",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Parent Survival Night · Holiday Pajama Party",
@@ -1134,12 +822,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6970253094297d3600a66ca4",
       "id": "id:6970253094297d3600a66ca4",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -1173,12 +861,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17142496",
       "id": "id:17142496",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Animal Friends: Meet a Chicken with Isabelle Cnudde",
@@ -1212,12 +900,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6aac872065abe8002a7a2a4e",
       "id": "id:6aac872065abe8002a7a2a4e",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "LEGO Tuesdays!",
@@ -1251,12 +939,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:68afa7b0022de53d00d27185",
       "id": "id:68afa7b0022de53d00d27185",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "LEGO Fridays!",
@@ -1290,12 +978,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a25aace2ea730c17ab50497",
       "id": "id:6a25aace2ea730c17ab50497",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Smart Start Babytime",
@@ -1329,12 +1017,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:16916951",
       "id": "id:16916951",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Family Craft: Pom Pom Photo Frames",
@@ -1368,12 +1056,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a7d12d9be1482002986fdd2",
       "id": "id:6a7d12d9be1482002986fdd2",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "LEGO Tuesdays!",
@@ -1407,12 +1095,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:68afa7b0022de53d00d27186",
       "id": "id:68afa7b0022de53d00d27186",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Early Closure: Christmas Eve",
@@ -1568,7 +1256,7 @@
       "id": "id:core-weekend-frog-and-toad-2026-12-03",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Playhouse Series: The Gingerbread Man",
@@ -1607,202 +1295,7 @@
       "id": "id:core-weekend-playhouse-gingerbread-man-2026-12-19",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
-    },
-    {
-      "title": "Baby Storytime",
-      "date": "2026-11-25",
-      "startTime": "10:30",
-      "endTime": "11:15",
-      "city": "Mountain View",
-      "venue": "Mountain View Library",
-      "cost": "Free",
-      "ageRange": "0–2",
-      "bestFor": "",
-      "description": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
-      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/data/feat_img/3989/8800/1738805385.png",
-      "eventUrl": "https://mountainview.libcal.com/event/17170876",
-      "sourceUrl": "https://mountainview.libcal.com/event/17170876",
-      "sourceName": "Mountain View Library · LibCal",
-      "sourceExcerpt": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
-      "sourceSnapshot": {
-        "titleText": "Baby Storytime",
-        "dateText": "2026-11-25",
-        "timeText": "10:30–11:15",
-        "locationText": "Mountain View Library, Mountain View",
-        "costText": "Free",
-        "ageText": "0–2"
-      },
-      "providerEventId": "17170876",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:17170876",
-      "id": "id:17170876",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Early Closure: Thanksgiving Eve",
-      "date": "2026-11-25",
-      "startTime": "17:00",
-      "endTime": "21:00",
-      "city": "Palo Alto",
-      "venue": "",
-      "cost": "Free",
-      "ageRange": "0–2, 2–5, 5+",
-      "bestFor": "",
-      "description": "All Palo Alto City libraries will be closing early at 5 p.m. on Wednesday, November 25. Our eLibrary is open 24/7!",
-      "tips": "",
-      "types": [
-        "Other"
-      ],
-      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/092f9b2b2880af3a7d78d0f4dcbb9725/library-closures.png",
-      "eventUrl": "https://paloalto.bibliocommons.com/events/6ad81052a85a2c003380f3c9",
-      "sourceUrl": "https://paloalto.bibliocommons.com/events/6ad81052a85a2c003380f3c9",
-      "sourceName": "Palo Alto Library · BiblioCommons",
-      "sourceExcerpt": "All Palo Alto City libraries will be closing early at 5 p.m. on Wednesday, November 25. Our eLibrary is open 24/7!",
-      "sourceSnapshot": {
-        "titleText": "Early Closure: Thanksgiving Eve",
-        "dateText": "2026-11-25",
-        "timeText": "17:00–21:00",
-        "locationText": "Palo Alto",
-        "costText": "Free",
-        "ageText": "0–2, 2–5, 5+"
-      },
-      "providerEventId": "6ad81052a85a2c003380f3c9",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-04T21:01:33.652Z",
-      "identityKey": "id:6ad81052a85a2c003380f3c9",
-      "id": "id:6ad81052a85a2c003380f3c9",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-04T21:01:34.306Z"
-    },
-    {
-      "title": "Western Ballet Presents the Nutcracker",
-      "date": "2026-11-28",
-      "startTime": "11:00",
-      "endTime": "11:30",
-      "city": "Mountain View",
-      "venue": "Mountain View Library",
-      "cost": "Free",
-      "ageRange": "2–5",
-      "bestFor": "",
-      "description": "Western Ballet’s The Nutcracker is a holiday tradition filled with delight. Join us for a short performance and a chance to meet the dancers up close.",
-      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
-      "types": [
-        "Music & Movement"
-      ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_10_21_09_24_11.jpg",
-      "eventUrl": "https://mountainview.libcal.com/event/17762592",
-      "sourceUrl": "https://mountainview.libcal.com/event/17762592",
-      "sourceName": "Mountain View Library · LibCal",
-      "sourceExcerpt": "Western Ballet’s The Nutcracker is a holiday tradition filled with delight. Join us for a short performance and a chance to meet the dancers up close.",
-      "sourceSnapshot": {
-        "titleText": "Western Ballet Presents the Nutcracker",
-        "dateText": "2026-11-28",
-        "timeText": "11:00–11:30",
-        "locationText": "Mountain View Library, Mountain View",
-        "costText": "Free",
-        "ageText": "2–5"
-      },
-      "providerEventId": "17762592",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:17762592",
-      "id": "id:17762592",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Glider Discovery",
-      "date": "2026-11-29",
-      "startTime": "11:00",
-      "endTime": "12:00",
-      "city": "San Carlos",
-      "venue": "Hiller Aviation Museum",
-      "cost": "Paid",
-      "ageRange": "All ages · Little ones welcome",
-      "bestFor": "",
-      "description": "Build balsa gliders and help assemble a full-size model airplane; each child takes home a glider.",
-      "tips": "",
-      "types": [
-        "Build & Explore"
-      ],
-      "imageUrl": "",
-      "eventUrl": "https://www.hiller.org/event/glider-discovery/",
-      "sourceUrl": "https://www.hiller.org/event/glider-discovery/",
-      "sourceName": "Regional · Lead · agent",
-      "sourceExcerpt": "Build balsa gliders and help assemble a full-size model airplane; each child takes home a glider.",
-      "sourceSnapshot": {
-        "titleText": "Glider Discovery",
-        "dateText": "2026-11-29",
-        "timeText": "11:00–12:00",
-        "locationText": "Hiller Aviation Museum, San Carlos",
-        "costText": "Paid",
-        "ageText": "All ages · Little ones welcome"
-      },
-      "providerEventId": "regional-hiller-glider-discovery-2026-11-29",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-10-29",
-      "identityKey": "id:regional-hiller-glider-discovery-2026-11-29",
-      "id": "id:regional-hiller-glider-discovery-2026-11-29",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Baby Storytime",
-      "date": "2026-12-02",
-      "startTime": "10:30",
-      "endTime": "11:15",
-      "city": "Mountain View",
-      "venue": "Mountain View Library",
-      "cost": "Free",
-      "ageRange": "0–2",
-      "bestFor": "",
-      "description": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
-      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
-      "types": [
-        "Stories"
-      ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/data/feat_img/3989/8800/1738805385.png",
-      "eventUrl": "https://mountainview.libcal.com/event/17170877",
-      "sourceUrl": "https://mountainview.libcal.com/event/17170877",
-      "sourceName": "Mountain View Library · LibCal",
-      "sourceExcerpt": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
-      "sourceSnapshot": {
-        "titleText": "Baby Storytime",
-        "dateText": "2026-12-02",
-        "timeText": "10:30–11:15",
-        "locationText": "Mountain View Library, Mountain View",
-        "costText": "Free",
-        "ageText": "0–2"
-      },
-      "providerEventId": "17170877",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
-      "identityKey": "id:17170877",
-      "id": "id:17170877",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Baby Storytime: Rerun",
@@ -1836,12 +1329,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17170904",
       "id": "id:17170904",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "GIFTY Holiday Craft Fair & Open House",
@@ -1881,7 +1374,7 @@
       "id": "id:regional-crucible-gifty-2026-12-05",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Magical Santa Dance Party",
@@ -1921,7 +1414,7 @@
       "id": "id:core-weekend-magical-santa-dance-party-2026-12-05",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Holiday Craft Cafe",
@@ -1960,7 +1453,7 @@
       "id": "id:core-weekend-holiday-craft-cafe-palo-alto-2026-12-08",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Baby Storytime",
@@ -1994,12 +1487,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17170878",
       "id": "id:17170878",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Baby Storytime: Rerun",
@@ -2033,12 +1526,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17170905",
       "id": "id:17170905",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Fairy Winterland",
@@ -2078,7 +1571,7 @@
       "id": "id:regional-fairyland-fairy-winterland-2026-12-12",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Winter Dance Party",
@@ -2112,12 +1605,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17881592",
       "id": "id:17881592",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Baby Storytime",
@@ -2151,12 +1644,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17170879",
       "id": "id:17170879",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Seasonal Senses: A Festive Sensory Playtime for Toddlers & Preschoolers",
@@ -2190,12 +1683,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17861213",
       "id": "id:17861213",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "A Look into the Night Sky with Astro Everywhere",
@@ -2229,12 +1722,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6ae3c3ad9b955d531f7ba1df",
       "id": "id:6ae3c3ad9b955d531f7ba1df",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Baby Storytime: Rerun",
@@ -2268,12 +1761,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17170906",
       "id": "id:17170906",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Fratello Marionettes: The North Pole Review",
@@ -2307,12 +1800,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17788741",
       "id": "id:17788741",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Performance: Nathan's Fearless Five returns!",
@@ -2346,12 +1839,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6ad7a697295d793e2d1803ec",
       "id": "id:6ad7a697295d793e2d1803ec",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Celebrating Yalda Night",
@@ -2385,12 +1878,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6abc44f5295b3b0033ca0dd7",
       "id": "id:6abc44f5295b3b0033ca0dd7",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Open Cockpit Day",
@@ -2429,7 +1922,7 @@
       "id": "id:regional-hiller-open-cockpit-day-2026-12-26",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Robot Roundup · Bee-Bots",
@@ -2468,7 +1961,7 @@
       "id": "id:regional-hiller-robot-roundup-beebots-2026-12-27",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "LEGO Tuesdays!",
@@ -2502,12 +1995,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:68afa7b0022de53d00d27187",
       "id": "id:68afa7b0022de53d00d27187",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Los Altos Library Closes at 5pm for New Year's Eve",
@@ -2624,7 +2117,7 @@
       "id": "id:regional-badm-noon-years-eve-2026-12-31",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Countdown in Wonderland",
@@ -2663,7 +2156,7 @@
       "id": "id:regional-fairyland-countdown-wonderland-2026-12-31",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Noon Year's Eve Celebration!",
@@ -2697,12 +2190,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a750a3788e9bf28003613ac",
       "id": "id:6a750a3788e9bf28003613ac",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Time for Twos",
@@ -2736,12 +2229,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632956",
       "id": "id:17632956",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Board Game Sunday!",
@@ -2775,12 +2268,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6970253094297d3600a66ca5",
       "id": "id:6970253094297d3600a66ca5",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -2814,12 +2307,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313a0361280dd2264b891",
       "id": "id:6a3313a0361280dd2264b891",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Time for Twos",
@@ -2853,12 +2346,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632957",
       "id": "id:17632957",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Family Storytime",
@@ -2892,12 +2385,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313053e640a440019dd7f",
       "id": "id:6a3313053e640a440019dd7f",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -2931,12 +2424,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313a0361280dd2264b892",
       "id": "id:6a3313a0361280dd2264b892",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Time for Twos",
@@ -2970,12 +2463,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632958",
       "id": "id:17632958",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Family Storytime",
@@ -3009,90 +2502,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313053e640a440019dd80",
       "id": "id:6a3313053e640a440019dd80",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
-    },
-    {
-      "title": "Western Ballet Nutcracker Preview",
-      "date": "2026-11-29",
-      "startTime": "14:00",
-      "endTime": "15:00",
-      "city": "Sunnyvale",
-      "venue": "Sunnyvale Public Library",
-      "cost": "Free",
-      "ageRange": "0–5",
-      "bestFor": "",
-      "description": "Short Nutcracker preview performance at the library.",
-      "tips": "",
-      "types": [
-        "Music & Movement"
-      ],
-      "imageUrl": "",
-      "eventUrl": "https://www.library.sunnyvale.ca.gov/events/kids-events#western-ballet-nutcracker-preview-2026-11-29",
-      "sourceUrl": "https://www.library.sunnyvale.ca.gov/events/kids-events#western-ballet-nutcracker-preview-2026-11-29",
-      "sourceName": "Calendar Watchlist · Sunnyvale Public Library · Kids Events",
-      "sourceExcerpt": "Short Nutcracker preview performance at the library.",
-      "sourceSnapshot": {
-        "titleText": "Western Ballet Nutcracker Preview",
-        "dateText": "2026-11-29",
-        "timeText": "14:00–15:00",
-        "locationText": "Sunnyvale Public Library, Sunnyvale",
-        "costText": "Free",
-        "ageText": "0–5"
-      },
-      "providerEventId": "watchlist-sunnyvale-library-western-ballet-nutcracker-preview-2026-11-29",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-09-02",
-      "identityKey": "id:watchlist-sunnyvale-library-western-ballet-nutcracker-preview-2026-11-29",
-      "id": "id:watchlist-sunnyvale-library-western-ballet-nutcracker-preview-2026-11-29",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
-    },
-    {
-      "title": "Los Altos Festival of Lights Parade",
-      "date": "2026-11-29",
-      "startTime": "18:00",
-      "endTime": "19:45",
-      "city": "Los Altos",
-      "venue": "Downtown Los Altos",
-      "cost": "Free",
-      "ageRange": "All ages · Little ones welcome",
-      "bestFor": "",
-      "description": "Lighted floats and marching bands down First and State Streets.",
-      "tips": "info|The organizer lists the times as estimates.",
-      "types": [
-        "Festivals & Community"
-      ],
-      "imageUrl": "",
-      "eventUrl": "https://www.losaltosparade.org/welcome",
-      "sourceUrl": "https://www.losaltosparade.org/welcome",
-      "sourceName": "Seasonal · Holiday magic · collection",
-      "sourceExcerpt": "Lighted floats and marching bands down First and State Streets.",
-      "sourceSnapshot": {
-        "titleText": "Los Altos Festival of Lights Parade",
-        "dateText": "2026-11-29",
-        "timeText": "18:00–19:45",
-        "locationText": "Downtown Los Altos, Los Altos",
-        "costText": "Free",
-        "ageText": "All ages · Little ones welcome"
-      },
-      "providerEventId": "seasonal-los-altos-festival-of-lights-parade-2026-11-29",
-      "isCancelled": false,
-      "needsReview": false,
-      "reviewReasons": [],
-      "discoveredAt": "2026-10-27",
-      "identityKey": "id:seasonal-los-altos-festival-of-lights-parade-2026-11-29",
-      "id": "id:seasonal-los-altos-festival-of-lights-parade-2026-11-29",
-      "decision": "pending",
-      "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.155Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Once Upon a Garden: Through the Looking Glass",
@@ -3131,7 +2546,7 @@
       "id": "id:seasonal-once-upon-a-garden-2026-12-04",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Holiday Tree Lighting at Lytton Plaza",
@@ -3170,7 +2585,7 @@
       "id": "id:seasonal-lytton-tree-lighting-2026-12-04",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Holiday Tree Celebration",
@@ -3209,7 +2624,7 @@
       "id": "id:seasonal-los-altos-holiday-tree-celebration-2026-12-04",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Breakfast with Santa",
@@ -3248,7 +2663,7 @@
       "id": "id:seasonal-breakfast-with-santa-2026-12-05",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Santa Arrives by Helicopter",
@@ -3287,7 +2702,7 @@
       "id": "id:seasonal-hiller-santa-helicopter-2026-12-05",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Selfies with Santa",
@@ -3326,7 +2741,7 @@
       "id": "id:manual-selfies-with-santa-2026-12-05",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Autism/Sensory Friendly Nutcracker (Pacific Ballet Academy)",
@@ -3365,7 +2780,7 @@
       "id": "id:manual-autism-sensory-friendly-nutcracker-pacific-balle-2026-12-06",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.902Z"
     },
     {
       "title": "Barn Lighting",
@@ -3405,7 +2820,7 @@
       "id": "id:barn-lighting-westwind-community-barn-2026-12-06-14-00",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Community Tree Lighting Celebration",
@@ -3444,7 +2859,7 @@
       "id": "id:community-tree-lighting-celebration-civic-center-plaza-2026-12-07-17-30",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Holiday Market (Downtown Los Altos)",
@@ -3483,7 +2898,7 @@
       "id": "id:manual-holiday-market-downtown-los-altos-2026-12-10",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "The Night Before Christmas (Stories on Stage)",
@@ -3522,7 +2937,7 @@
       "id": "id:manual-the-night-before-christmas-stories-on-stage-2026-12-11",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.156Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Celebrating Yalda Night",
@@ -3561,7 +2976,7 @@
       "id": "id:disc-celebrating-yalda-night-2026-12-19-6abc44f5295b3b0033ca0dd7",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Noon Year's Eve Celebration!",
@@ -3600,7 +3015,7 @@
       "id": "id:disc-noon-year-s-eve-celebration-2026-12-31-6a750a3788e9bf28003613ac",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -3634,12 +3049,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313a0361280dd2264b893",
       "id": "id:6a3313a0361280dd2264b893",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Time for Twos",
@@ -3673,12 +3088,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632959",
       "id": "id:17632959",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Family Storytime",
@@ -3712,12 +3127,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313053e640a440019dd81",
       "id": "id:6a3313053e640a440019dd81",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Rinconada Library's Holiday Movie Night: Polar Express",
@@ -3751,12 +3166,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6aebd2e3fb96d55bb888da9e",
       "id": "id:6aebd2e3fb96d55bb888da9e",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -3773,7 +3188,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868920",
       "sourceUrl": "https://mountainview.libcal.com/event/17868920",
       "sourceName": "Mountain View Library · LibCal",
@@ -3790,12 +3205,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868920",
       "id": "id:17868920",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Magical Bridge Storytime",
@@ -3829,12 +3244,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17935366",
       "id": "id:17935366",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -3851,7 +3266,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868921",
       "sourceUrl": "https://mountainview.libcal.com/event/17868921",
       "sourceName": "Mountain View Library · LibCal",
@@ -3868,12 +3283,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868921",
       "id": "id:17868921",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Cuesta Park Storytime",
@@ -3907,12 +3322,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17944178",
       "id": "id:17944178",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -3929,7 +3344,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868922",
       "sourceUrl": "https://mountainview.libcal.com/event/17868922",
       "sourceName": "Mountain View Library · LibCal",
@@ -3946,12 +3361,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868922",
       "id": "id:17868922",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -3968,7 +3383,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868923",
       "sourceUrl": "https://mountainview.libcal.com/event/17868923",
       "sourceName": "Mountain View Library · LibCal",
@@ -3985,12 +3400,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868923",
       "id": "id:17868923",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -4007,7 +3422,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868924",
       "sourceUrl": "https://mountainview.libcal.com/event/17868924",
       "sourceName": "Mountain View Library · LibCal",
@@ -4024,12 +3439,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868924",
       "id": "id:17868924",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Magical Bridge Storytime",
@@ -4063,12 +3478,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17935367",
       "id": "id:17935367",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -4102,12 +3517,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313a0361280dd2264b894",
       "id": "id:6a3313a0361280dd2264b894",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Time for Twos",
@@ -4141,12 +3556,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632960",
       "id": "id:17632960",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Family Storytime: Celebrate Black History Month!",
@@ -4180,12 +3595,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313053e640a440019dd82",
       "id": "id:6a3313053e640a440019dd82",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Music & Storytelling with Kirk Waller",
@@ -4219,12 +3634,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6abd91d1901b02002cbf1cae",
       "id": "id:6abd91d1901b02002cbf1cae",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -4241,7 +3656,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868925",
       "sourceUrl": "https://mountainview.libcal.com/event/17868925",
       "sourceName": "Mountain View Library · LibCal",
@@ -4258,12 +3673,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868925",
       "id": "id:17868925",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Baby Storytime",
@@ -4297,12 +3712,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032190",
       "id": "id:18032190",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Baby Storytime",
@@ -4336,12 +3751,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032191",
       "id": "id:18032191",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Music & Movement",
@@ -4375,12 +3790,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6af74dca4896360041d13b1e",
       "id": "id:6af74dca4896360041d13b1e",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Baby Storytime",
@@ -4414,12 +3829,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032192",
       "id": "id:18032192",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Music & Movement",
@@ -4453,12 +3868,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6af74dca4896360041d13b1f",
       "id": "id:6af74dca4896360041d13b1f",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Baby Storytime",
@@ -4492,12 +3907,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032193",
       "id": "id:18032193",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Music & Movement",
@@ -4531,12 +3946,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6af74dca4896360041d13b20",
       "id": "id:6af74dca4896360041d13b20",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Baby Storytime",
@@ -4570,12 +3985,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032194",
       "id": "id:18032194",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Music & Movement",
@@ -4609,12 +4024,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6af74dca4896360041d13b21",
       "id": "id:6af74dca4896360041d13b21",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Baby Storytime",
@@ -4648,12 +4063,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032195",
       "id": "id:18032195",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Music & Movement",
@@ -4687,12 +4102,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6af74dca4896360041d13b22",
       "id": "id:6af74dca4896360041d13b22",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Cuesta Park Storytime",
@@ -4726,12 +4141,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17944193",
       "id": "id:17944193",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Bilingual Family Storytime: Celebrate Valentine's Day!",
@@ -4765,12 +4180,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313a0361280dd2264b895",
       "id": "id:6a3313a0361280dd2264b895",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Time for Twos",
@@ -4804,12 +4219,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632961",
       "id": "id:17632961",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Family Storytime: Celebrate Valentine's Day!",
@@ -4843,12 +4258,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313053e640a440019dd83",
       "id": "id:6a3313053e640a440019dd83",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Board Game Sunday!",
@@ -4882,12 +4297,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6970253094297d3600a66ca6",
       "id": "id:6970253094297d3600a66ca6",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -4904,7 +4319,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868926",
       "sourceUrl": "https://mountainview.libcal.com/event/17868926",
       "sourceName": "Mountain View Library · LibCal",
@@ -4921,12 +4336,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868926",
       "id": "id:17868926",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "LEGO® Time",
@@ -4938,7 +4353,7 @@
       "cost": "Free",
       "ageRange": "2–5",
       "bestFor": "",
-      "description": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
+      "description": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, December 16 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
       "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
       "types": [
         "Build & Explore"
@@ -4947,7 +4362,7 @@
       "eventUrl": "https://mountainview.libcal.com/event/17907017",
       "sourceUrl": "https://mountainview.libcal.com/event/17907017",
       "sourceName": "Mountain View Library · LibCal",
-      "sourceExcerpt": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
+      "sourceExcerpt": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, December 16 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
       "sourceSnapshot": {
         "titleText": "LEGO® Time",
         "dateText": "2026-12-16",
@@ -4960,12 +4375,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17907017",
       "id": "id:17907017",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.903Z"
     },
     {
       "title": "Family Craft: Snow Dough People",
@@ -4999,12 +4414,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6b0218d8d164f314d93d590f",
       "id": "id:6b0218d8d164f314d93d590f",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.157Z"
+      "updatedAt": "2026-12-03T17:02:11.904Z"
     },
     {
       "title": "Baby Storytime",
@@ -5038,12 +4453,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:18032196",
       "id": "id:18032196",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Music & Movement",
@@ -5077,12 +4492,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6af74dca4896360041d13b23",
       "id": "id:6af74dca4896360041d13b23",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Bilingual Family Storytime",
@@ -5116,12 +4531,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313a0361280dd2264b896",
       "id": "id:6a3313a0361280dd2264b896",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Time for Twos",
@@ -5155,12 +4570,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17632962",
       "id": "id:17632962",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Family Storytime",
@@ -5194,12 +4609,12 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:6a3313053e640a440019dd84",
       "id": "id:6a3313053e640a440019dd84",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     },
     {
       "title": "Outdoor Storytime",
@@ -5216,7 +4631,7 @@
       "types": [
         "Stories"
       ],
-      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_07_21_15_59_33.png",
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
       "eventUrl": "https://mountainview.libcal.com/event/17868927",
       "sourceUrl": "https://mountainview.libcal.com/event/17868927",
       "sourceName": "Mountain View Library · LibCal",
@@ -5233,12 +4648,558 @@
       "isCancelled": false,
       "needsReview": false,
       "reviewReasons": [],
-      "discoveredAt": "2026-11-25T23:28:04.443Z",
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
       "identityKey": "id:17868927",
       "id": "id:17868927",
       "decision": "pending",
       "occurrenceChoice": "",
-      "updatedAt": "2026-11-25T23:28:05.857Z"
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "The Year of the Sheep: Tales from the Chinese Zodiac",
+      "date": "2027-01-16",
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "2–5",
+      "bestFor": "",
+      "description": "Celebrate the Lunar New Year with local author Oliver Chin! He will read his latest picture book from Tales of the Chinese Zodiac, Year of the Sheep; teach everyone how to draw the sheep from the story; and introduce the audience to themes of the Lunar New Year.",
+      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
+      "types": [
+        "Arts & Crafts"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_28_15_27_09.png",
+      "eventUrl": "https://mountainview.libcal.com/event/17633047",
+      "sourceUrl": "https://mountainview.libcal.com/event/17633047",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "Celebrate the Lunar New Year with local author Oliver Chin! He will read his latest picture book from Tales of the Chinese Zodiac, Year of the Sheep; teach everyone how to draw the sheep from the story; and introduce the audience to themes of the Lunar New Year.",
+      "sourceSnapshot": {
+        "titleText": "The Year of the Sheep: Tales from the Chinese Zodiac",
+        "dateText": "2027-01-16",
+        "timeText": "11:00–12:00",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "2–5"
+      },
+      "providerEventId": "17633047",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:17633047",
+      "id": "id:17633047",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:11.904Z"
+    },
+    {
+      "title": "Smart Start Babytime",
+      "date": "2027-01-19",
+      "startTime": "18:00",
+      "endTime": "18:45",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "0–2",
+      "bestFor": "",
+      "description": "Smart Start Babytime is a special program for babies (0–2) and their caregivers that blends stories, songs, and early play with guidance from child development specialists from Stanford Medical School. Caregivers will gain practical tips, build confidence, and have the opportunity to ask questions—all in a warm, supportive environment designed for your baby’s earliest learning.",
+      "tips": "Smart Start Babytime is a special program for babies (0–2) and their caregivers that blends stories, songs, and early play with guidance from child development specialists from Stanford Medical School. Caregivers will gain practical tips, build confidence, and have the opportunity to ask questions—all in a warm, supportive environment designed for your baby’s earliest learning.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_28_15_24_00.png",
+      "eventUrl": "https://mountainview.libcal.com/event/16917019",
+      "sourceUrl": "https://mountainview.libcal.com/event/16917019",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "Smart Start Babytime is a special program for babies (0–2) and their caregivers that blends stories, songs, and early play with guidance from child development specialists from Stanford Medical School. Caregivers will gain practical tips, build confidence, and have the opportunity to ask questions—all in a warm, supportive environment designed for your baby’s earliest learning.",
+      "sourceSnapshot": {
+        "titleText": "Smart Start Babytime",
+        "dateText": "2027-01-19",
+        "timeText": "18:00–18:45",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "0–2"
+      },
+      "providerEventId": "16917019",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:16917019",
+      "id": "id:16917019",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:11.904Z"
+    },
+    {
+      "title": "LEGO® Time",
+      "date": "2027-01-27",
+      "startTime": "18:30",
+      "endTime": "19:30",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "2–5",
+      "bestFor": "",
+      "description": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, December 16 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
+      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
+      "types": [
+        "Build & Explore"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_10_27_15_39_32.png",
+      "eventUrl": "https://mountainview.libcal.com/event/17907018",
+      "sourceUrl": "https://mountainview.libcal.com/event/17907018",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, December 16 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
+      "sourceSnapshot": {
+        "titleText": "LEGO® Time",
+        "dateText": "2027-01-27",
+        "timeText": "18:30–19:30",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "2–5"
+      },
+      "providerEventId": "17907018",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:17907018",
+      "id": "id:17907018",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:11.904Z"
+    },
+    {
+      "title": "Lunar New Year Celebration! (欢庆春节)",
+      "date": "2027-01-30",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "city": "Palo Alto",
+      "venue": "",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5, 5+",
+      "bestFor": "",
+      "description": "Palo Alto City Library's Lunar New Year Celebration will take place Saturday, January 30, 2027. More details to come.",
+      "tips": "",
+      "types": [
+        "Festivals & Community"
+      ],
+      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/51433fc1585dca3ed0949e50dde052de/LNY2027_1780x890.png",
+      "eventUrl": "https://paloalto.bibliocommons.com/events/6b077370b2246f003336505f",
+      "sourceUrl": "https://paloalto.bibliocommons.com/events/6b077370b2246f003336505f",
+      "sourceName": "Palo Alto Library · BiblioCommons",
+      "sourceExcerpt": "Palo Alto City Library's Lunar New Year Celebration will take place Saturday, January 30, 2027. More details to come.",
+      "sourceSnapshot": {
+        "titleText": "Lunar New Year Celebration! (欢庆春节)",
+        "dateText": "2027-01-30",
+        "timeText": "14:00–16:00",
+        "locationText": "Palo Alto",
+        "costText": "Free",
+        "ageText": "0–2, 2–5, 5+"
+      },
+      "providerEventId": "6b077370b2246f003336505f",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:6b077370b2246f003336505f",
+      "id": "id:6b077370b2246f003336505f",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:11.904Z"
+    },
+    {
+      "title": "Smart Start Babytime",
+      "date": "2027-02-16",
+      "startTime": "18:00",
+      "endTime": "18:45",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "0–2",
+      "bestFor": "",
+      "description": "Smart Start Babytime is a special program for babies (0–2) and their caregivers that blends stories, songs, and early play with guidance from child development specialists from Stanford Medical School. Caregivers will gain practical tips, build confidence, and have the opportunity to ask questions—all in a warm, supportive environment designed for your baby’s earliest learning.",
+      "tips": "Smart Start Babytime is a special program for babies (0–2) and their caregivers that blends stories, songs, and early play with guidance from child development specialists from Stanford Medical School. Caregivers will gain practical tips, build confidence, and have the opportunity to ask questions—all in a warm, supportive environment designed for your baby’s earliest learning.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_28_15_24_00.png",
+      "eventUrl": "https://mountainview.libcal.com/event/16917020",
+      "sourceUrl": "https://mountainview.libcal.com/event/16917020",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "Smart Start Babytime is a special program for babies (0–2) and their caregivers that blends stories, songs, and early play with guidance from child development specialists from Stanford Medical School. Caregivers will gain practical tips, build confidence, and have the opportunity to ask questions—all in a warm, supportive environment designed for your baby’s earliest learning.",
+      "sourceSnapshot": {
+        "titleText": "Smart Start Babytime",
+        "dateText": "2027-02-16",
+        "timeText": "18:00–18:45",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "0–2"
+      },
+      "providerEventId": "16917020",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:16917020",
+      "id": "id:16917020",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Baby Storytime",
+      "date": "2027-02-24",
+      "startTime": "10:30",
+      "endTime": "11:15",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "0–2",
+      "bestFor": "",
+      "description": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
+      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/data/feat_img/3989/8800/1738805385.png",
+      "eventUrl": "https://mountainview.libcal.com/event/18032197",
+      "sourceUrl": "https://mountainview.libcal.com/event/18032197",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
+      "sourceSnapshot": {
+        "titleText": "Baby Storytime",
+        "dateText": "2027-02-24",
+        "timeText": "10:30–11:15",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "0–2"
+      },
+      "providerEventId": "18032197",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:18032197",
+      "id": "id:18032197",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "LEGO® Time",
+      "date": "2027-02-24",
+      "startTime": "18:30",
+      "endTime": "19:30",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "2–5",
+      "bestFor": "",
+      "description": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, December 16 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
+      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
+      "types": [
+        "Build & Explore"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_10_27_15_39_32.png",
+      "eventUrl": "https://mountainview.libcal.com/event/17907019",
+      "sourceUrl": "https://mountainview.libcal.com/event/17907019",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "It's an open invitation to a LEGO&reg; building extravaganza! Everyone is encouraged to participate in the construction excitement. LEGOs&reg; will be supplied Join the building fun on three dates : Wednesday, December 2 Wednesday, December 16 Wednesday, January 27 Wednesday, February 24 This event is generously sponsored by the Friends of the Mountain View Library.",
+      "sourceSnapshot": {
+        "titleText": "LEGO® Time",
+        "dateText": "2027-02-24",
+        "timeText": "18:30–19:30",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "2–5"
+      },
+      "providerEventId": "17907019",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:17907019",
+      "id": "id:17907019",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Music & Movement",
+      "date": "2027-02-24",
+      "startTime": "18:30",
+      "endTime": "19:15",
+      "city": "Palo Alto",
+      "venue": "Mitchell Park Library",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5, 5+",
+      "bestFor": "",
+      "description": "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children and no previous experience is needed!",
+      "tips": "info|Songs and movement indoors — grown-ups stay with little ones. info|Programs are indoors at Mitchell Park Library unless the listing says otherwise.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/96447a50e9a5659c33eba8e34ca1123f/BibliocommonsbannerCropsbc(2).png",
+      "eventUrl": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b24",
+      "sourceUrl": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b24",
+      "sourceName": "Palo Alto Library · BiblioCommons",
+      "sourceExcerpt": "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children and no previous experience is needed!",
+      "sourceSnapshot": {
+        "titleText": "Music & Movement",
+        "dateText": "2027-02-24",
+        "timeText": "18:30–19:15",
+        "locationText": "Mitchell Park Library, Palo Alto",
+        "costText": "Free",
+        "ageText": "0–2, 2–5, 5+"
+      },
+      "providerEventId": "6af74dca4896360041d13b24",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:6af74dca4896360041d13b24",
+      "id": "id:6af74dca4896360041d13b24",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Bilingual Family Storytime",
+      "date": "2027-02-25",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "city": "Palo Alto",
+      "venue": "College Terrace Library",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5",
+      "bestFor": "",
+      "description": "Join Señorita Juliana for Bilingual Family Storytime at the College Terrace Library! Enjoy stories, songs, rhymes, and movement activities in Spanish and English . Thursdays from 10:30-11 AM. Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorites! ¡Participa con la Señorita Juliana en la Hora Cuentos Bilingüe en la Biblioteca College Terrace! Disfruta de cuentos, canciones, rimas y actividades con movimiento en Español e Inglés . Jueves de 10:30-11 AM. La Hora de Cuentos se realizará adentro o al aire libre, dependiendo del clima. ¡Síguenos en YouTube para ver más cuentos, canciones y rimas, incluyendo una lista de reproducción con nuestros favoritos!",
+      "tips": "Storytime may be held indoors or outdoors depending on the weather.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/9b7a25ea67902bd2fd8d042fab8b9d0b/18.png",
+      "eventUrl": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b897",
+      "sourceUrl": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b897",
+      "sourceName": "Palo Alto Library · BiblioCommons",
+      "sourceExcerpt": "Join Señorita Juliana for Bilingual Family Storytime at the College Terrace Library! Enjoy stories, songs, rhymes, and movement activities in Spanish and English . Thursdays from 10:30-11 AM. Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorites! ¡Participa con la Señorita Juliana en la Hora Cuentos Bilingüe en la Biblioteca College Terrace! Disfruta de cuentos, canciones, rimas y actividades con movimiento en Español e Inglés . Jueves de 10:30-11 AM. La Hora de Cuentos se realizará adentro o al aire libre, dependiendo del clima. ¡Síguenos en YouTube p",
+      "sourceSnapshot": {
+        "titleText": "Bilingual Family Storytime",
+        "dateText": "2027-02-25",
+        "timeText": "10:30–11:00",
+        "locationText": "College Terrace Library, Palo Alto",
+        "costText": "Free",
+        "ageText": "0–2, 2–5"
+      },
+      "providerEventId": "6a3313a0361280dd2264b897",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:6a3313a0361280dd2264b897",
+      "id": "id:6a3313a0361280dd2264b897",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Time for Twos",
+      "date": "2027-02-26",
+      "startTime": "10:30",
+      "endTime": "11:15",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5",
+      "bestFor": "",
+      "description": "A storytime designed for 2-year-olds with books, action songs, and puppets!",
+      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_10_21_11_40_04.png",
+      "eventUrl": "https://mountainview.libcal.com/event/17632963",
+      "sourceUrl": "https://mountainview.libcal.com/event/17632963",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "A storytime designed for 2-year-olds with books, action songs, and puppets!",
+      "sourceSnapshot": {
+        "titleText": "Time for Twos",
+        "dateText": "2027-02-26",
+        "timeText": "10:30–11:15",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "0–2, 2–5"
+      },
+      "providerEventId": "17632963",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:17632963",
+      "id": "id:17632963",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Family Storytime",
+      "date": "2027-02-27",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "city": "Palo Alto",
+      "venue": "Mitchell Park Library",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5",
+      "bestFor": "",
+      "description": "Join Librarian Juliana on Saturdays from 10:30-11 AM at Mitchell Park Library for Family Storytime! Come sing, rhyme, and read stories with us! Make sure to follow us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!",
+      "tips": "baby|Grown-ups stay with little ones for the whole program. info|Programs are indoors at Mitchell Park Library unless the listing says otherwise.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/fdfb8e795a6c63d5c07f9549e3131b62/storytime-event.png",
+      "eventUrl": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd85",
+      "sourceUrl": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd85",
+      "sourceName": "Palo Alto Library · BiblioCommons",
+      "sourceExcerpt": "Join Librarian Juliana on Saturdays from 10:30-11 AM at Mitchell Park Library for Family Storytime! Come sing, rhyme, and read stories with us! Make sure to follow us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!",
+      "sourceSnapshot": {
+        "titleText": "Family Storytime",
+        "dateText": "2027-02-27",
+        "timeText": "10:30–11:00",
+        "locationText": "Mitchell Park Library, Palo Alto",
+        "costText": "Free",
+        "ageText": "0–2, 2–5"
+      },
+      "providerEventId": "6a3313053e640a440019dd85",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:6a3313053e640a440019dd85",
+      "id": "id:6a3313053e640a440019dd85",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Outdoor Storytime",
+      "date": "2027-03-02",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "city": "Mountain View",
+      "venue": "Pioneer Park",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5",
+      "bestFor": "",
+      "description": "Tuesdays at 10:30 a.m.",
+      "tips": "Bring a blanket and enjoy stories, songs, and rhymes with children's librarians in Pioneer Park. All ages welcome, no registration required. All events are weather permitting.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/misc/3989/events/8800/2026_11_30_14_08_05.png",
+      "eventUrl": "https://mountainview.libcal.com/event/17868928",
+      "sourceUrl": "https://mountainview.libcal.com/event/17868928",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "Tuesdays at 10:30 a.m.",
+      "sourceSnapshot": {
+        "titleText": "Outdoor Storytime",
+        "dateText": "2027-03-02",
+        "timeText": "10:30–11:00",
+        "locationText": "Pioneer Park, Mountain View",
+        "costText": "Free",
+        "ageText": "0–2, 2–5"
+      },
+      "providerEventId": "17868928",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:17868928",
+      "id": "id:17868928",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Baby Storytime",
+      "date": "2027-03-03",
+      "startTime": "10:30",
+      "endTime": "11:15",
+      "city": "Mountain View",
+      "venue": "Mountain View Library",
+      "cost": "Free",
+      "ageRange": "0–2",
+      "bestFor": "",
+      "description": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
+      "tips": "restroom|Restrooms are inside the library. info|Free parking at the Mountain View Library lots.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://d68g328n4ug0e.cloudfront.net/data/feat_img/3989/8800/1738805385.png",
+      "eventUrl": "https://mountainview.libcal.com/event/18032198",
+      "sourceUrl": "https://mountainview.libcal.com/event/18032198",
+      "sourceName": "Mountain View Library · LibCal",
+      "sourceExcerpt": "A musical storytime for infants, babies, and new toddlers with books, baby bounces, and dancing! After storytime, we will host a brief Stay & Play for grownups to connect and mingle. This program is designed for ages 0-18 months. Assisted Listening Devices available upon request.",
+      "sourceSnapshot": {
+        "titleText": "Baby Storytime",
+        "dateText": "2027-03-03",
+        "timeText": "10:30–11:15",
+        "locationText": "Mountain View Library, Mountain View",
+        "costText": "Free",
+        "ageText": "0–2"
+      },
+      "providerEventId": "18032198",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:18032198",
+      "id": "id:18032198",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
+    },
+    {
+      "title": "Music & Movement",
+      "date": "2027-03-03",
+      "startTime": "18:30",
+      "endTime": "19:15",
+      "city": "Palo Alto",
+      "venue": "Mitchell Park Library",
+      "cost": "Free",
+      "ageRange": "0–2, 2–5, 5+",
+      "bestFor": "",
+      "description": "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children and no previous experience is needed!",
+      "tips": "info|Songs and movement indoors — grown-ups stay with little ones. info|Programs are indoors at Mitchell Park Library unless the listing says otherwise.",
+      "types": [
+        "Stories"
+      ],
+      "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/96447a50e9a5659c33eba8e34ca1123f/BibliocommonsbannerCropsbc(2).png",
+      "eventUrl": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b25",
+      "sourceUrl": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b25",
+      "sourceName": "Palo Alto Library · BiblioCommons",
+      "sourceExcerpt": "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children and no previous experience is needed!",
+      "sourceSnapshot": {
+        "titleText": "Music & Movement",
+        "dateText": "2027-03-03",
+        "timeText": "18:30–19:15",
+        "locationText": "Mitchell Park Library, Palo Alto",
+        "costText": "Free",
+        "ageText": "0–2, 2–5, 5+"
+      },
+      "providerEventId": "6af74dca4896360041d13b25",
+      "isCancelled": false,
+      "needsReview": false,
+      "reviewReasons": [],
+      "discoveredAt": "2026-12-03T17:02:11.184Z",
+      "identityKey": "id:6af74dca4896360041d13b25",
+      "id": "id:6af74dca4896360041d13b25",
+      "decision": "pending",
+      "occurrenceChoice": "",
+      "updatedAt": "2026-12-03T17:02:12.612Z"
     }
   ],
   "pendingUrls": []
