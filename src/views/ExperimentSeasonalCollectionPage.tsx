@@ -412,8 +412,6 @@ export function ExperimentSeasonalCollectionPage({
   const showOutingRows =
     slug === 'holiday-magic' &&
     (eventsLayout === 'outing-rows' || (eventsLayout === 'default' && !typeaheadFiltersProp))
-  const eventsHeading =
-    eventsHeadingProp ?? (typeaheadFiltersProp ? DEFAULT_EVENTS_HEADING : undefined)
   const { coords, requestLocation } = useUserLocation()
   const [browseFilters, setBrowseFilters] = useState<BrowseFilters>(DEFAULT_BROWSE_FILTERS)
   const [pickedYmd, setPickedYmd] = useState<string | null>(null)
@@ -547,6 +545,8 @@ export function ExperimentSeasonalCollectionPage({
   const isHalloween = collection.slug === 'halloween-with-little-ones'
   const isHelloFall = collection.slug === 'hello-fall'
   const isHoliday = collection.slug === 'holiday-magic'
+  const eventsHeading =
+    eventsHeadingProp ?? ((isHoliday || typeaheadFiltersProp) ? DEFAULT_EVENTS_HEADING : undefined)
   const holidaySkin: HolidayMagicSkin = isHoliday ? skinProp : 'reverse'
   const holidayShellClass =
     holidaySkin === 'lighten'
@@ -565,7 +565,8 @@ export function ExperimentSeasonalCollectionPage({
       : collection.title
   /** Holiday Magic hub: date label + title only — no hero dek. */
   const showDescription = Boolean(collection.description) && !isHoliday
-  const showTypeahead = typeaheadFilters && isHoliday
+  /** Live outing-rows hub has no typed Explore list; filters mock opts in via typeaheadFilters. */
+  const showTypeahead = isHoliday && typeaheadFiltersProp
   const locationLabel = searchAnchor
     ? formatSearchAnchorLocationLabel(searchAnchor)
     : getBrowseLocationLabel(browseFilters.city)
@@ -646,6 +647,37 @@ export function ExperimentSeasonalCollectionPage({
       />
     </div>
   ) : null
+
+  const holidayExploreSection =
+    showTypeahead && eventsHeading ? (
+      <section
+        id={isHoliday ? 'events' : undefined}
+        className="hmg-events-section"
+        aria-labelledby="hmg-events-heading"
+      >
+        <h2 id="hmg-events-heading" className="hmg-events-section__heading">
+          {eventsHeading}
+        </h2>
+        {browseStyleFilters}
+        {hasGeographicSections ? (
+          <CollectionGeoTabs
+            collection={collection}
+            closeToHomeEvents={closeToHomeEvents}
+            driveEvents={driveEvents}
+            onEventClick={(event) => openEvent(event, 'home', { viewMode: 'list' })}
+            hideTimingLabels
+            bandHeadingLevel="h3"
+          />
+        ) : (
+          <TimingGroups
+            events={closeToHomeEvents}
+            onEventClick={(event) => openEvent(event, 'home', { viewMode: 'list' })}
+            geoLabel={collection.subtitle}
+            hideTimingLabels
+          />
+        )}
+      </section>
+    ) : null
 
   return (
     <div
@@ -778,8 +810,8 @@ export function ExperimentSeasonalCollectionPage({
           {showOutingRows ? (
             <HolidayOutingRowsSection
               collection={collection}
-              closeToHomeEvents={closeToHomeEvents}
-              driveEvents={driveEvents}
+              closeToHomeEvents={closeToHomeEventsRaw}
+              driveEvents={driveEventsRaw}
               city={
                 searchAnchor
                   ? null
@@ -789,34 +821,8 @@ export function ExperimentSeasonalCollectionPage({
               }
               onEventClick={(event) => openEvent(event, 'home', { viewMode: 'list' })}
             />
-          ) : showTypeahead && eventsHeading ? (
-            <section
-              id={isHoliday ? 'events' : undefined}
-              className="hmg-events-section"
-              aria-labelledby="hmg-events-heading"
-            >
-              <h2 id="hmg-events-heading" className="hmg-events-section__heading">
-                {eventsHeading}
-              </h2>
-              {browseStyleFilters}
-              {hasGeographicSections ? (
-                <CollectionGeoTabs
-                  collection={collection}
-                  closeToHomeEvents={closeToHomeEvents}
-                  driveEvents={driveEvents}
-                  onEventClick={(event) => openEvent(event, 'home', { viewMode: 'list' })}
-                  hideTimingLabels
-                  bandHeadingLevel="h3"
-                />
-              ) : (
-                <TimingGroups
-                  events={closeToHomeEvents}
-                  onEventClick={(event) => openEvent(event, 'home', { viewMode: 'list' })}
-                  geoLabel={collection.subtitle}
-                  hideTimingLabels
-                />
-              )}
-            </section>
+          ) : holidayExploreSection ? (
+            holidayExploreSection
           ) : (
             <>
               {hasGeographicSections ? (

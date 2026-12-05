@@ -93,6 +93,107 @@
   width: 100%;
 }
 
+.home-experiment-page .home-experiment-filters--location-pill .home-experiment-where-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+/*
+ * Home Where pill = same family as idle When chips:
+ * content width, white fill, chip border, tight icon/label/chevron gap.
+ */
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-pill,
+.home-experiment-page.home-experiment-page--refined
+  .home-experiment-filters--location-pill
+  .browse-location-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  border: var(--chip-border) !important;
+  background: var(--chip-bg, #ffffff) !important;
+  box-shadow: 0 1px 2px rgb(40 46 49 / 0.04);
+  font-family: var(--font-sans);
+  font-size: var(--type-chip-size, 14px);
+  font-weight: var(--type-chip-weight, 400);
+  line-height: 1;
+  color: var(--chip-text, #282e31);
+}
+
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-pill:hover,
+.home-experiment-page.home-experiment-page--refined
+  .home-experiment-filters--location-pill
+  .browse-location-pill:hover {
+  border-color: var(--chip-hover-border) !important;
+  background: var(--chip-bg-hover, #f7fbfd) !important;
+  box-shadow: 0 1px 2px rgb(40 46 49 / 0.04);
+}
+
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-pill:active {
+  transform: scale(0.98);
+}
+
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-pill-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-icon,
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-chevron {
+  width: 12px;
+  height: 12px;
+  color: var(--color-muted, #717171);
+  opacity: 0.9;
+}
+
+.home-experiment-page .home-experiment-filters--location-pill .browse-location-value {
+  min-width: 0;
+  font-weight: inherit;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Match discovery When chips at tablet+ (38px / 1rem) */
+@media (min-width: 768px) {
+  .home-experiment-page .home-experiment-filters--location-pill .browse-location-pill,
+  .home-experiment-page.home-experiment-page--refined
+    .home-experiment-filters--location-pill
+    .browse-location-pill {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 0 1rem;
+    border: var(--chip-border) !important;
+    background: var(--chip-bg, #ffffff) !important;
+    box-shadow: 0 1px 2px rgb(40 46 49 / 0.04);
+  }
+}
+
+/* Match compact When chips on narrow screens */
+@media (max-width: 639px) {
+  .home-experiment-page .home-experiment-filters--location-pill .browse-location-pill {
+    min-height: 2.25rem;
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* —— Zone 2: Content area (result label + cards) —— */
 .home-experiment-content {
   width: 100%;

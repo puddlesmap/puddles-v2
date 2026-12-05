@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { BrowseFilters } from '../../utils/filters'
 import {
   resolveBrowseSearchAnchor,
@@ -11,12 +11,13 @@ import { NearbyPinIcon } from './DiscoveryFilterChip'
 import { BROWSE_LOCATION_OPTIONS } from '../layout/BrandLockup'
 
 type LocationKey = (typeof BROWSE_LOCATION_OPTIONS)[number]['key']
+type LocationGroup = (typeof BROWSE_LOCATION_OPTIONS)[number]['group']
 
 interface BrowseLocationOptionsProps {
   selectedCity: BrowseFilters['city']
   onSelect: (city: LocationKey) => void
   variant: 'sheet' | 'popover'
-  /** Experiment: city/ZIP typeahead → ~8 mi search anchor. */
+  /** City/ZIP typeahead → ~8 mi search anchor. Default on. */
   enableSearchAnchor?: boolean
   searchAnchorLabel?: string | null
   onSearchAnchor?: (anchor: BrowseSearchAnchor | null) => void
@@ -53,16 +54,40 @@ function SearchIcon() {
   )
 }
 
+function groupHeading(group: LocationGroup): string | null {
+  if (group === 'south-peninsula') return 'South Peninsula'
+  if (group === 'regional') return 'Around the Bay'
+  return null
+}
+
 export function BrowseLocationOptions({
   selectedCity,
   onSelect,
   variant,
-  enableSearchAnchor = false,
+  enableSearchAnchor = true,
   searchAnchorLabel = null,
   onSearchAnchor,
 }: BrowseLocationOptionsProps) {
   const [query, setQuery] = useState('')
   const [hint, setHint] = useState<string | null>(null)
+
+  const normalized = query.trim().toLowerCase()
+  const visibleOptions = useMemo(() => {
+    if (!normalized) return [...BROWSE_LOCATION_OPTIONS]
+    return BROWSE_LOCATION_OPTIONS.filter((option) =>
+      option.label.toLowerCase().includes(normalized),
+    )
+  }, [normalized])
+
+  const groups = useMemo(() => {
+    const order: LocationGroup[] = ['top', 'south-peninsula', 'regional']
+    return order
+      .map((group) => ({
+        group,
+        options: visibleOptions.filter((option) => option.group === group),
+      }))
+      .filter((entry) => entry.options.length > 0)
+  }, [visibleOptions])
 
   function tryResolve() {
     const resolved = resolveBrowseSearchAnchor(query)
@@ -123,43 +148,55 @@ export function BrowseLocationOptions({
         </div>
       ) : null}
 
-      {BROWSE_LOCATION_OPTIONS.map((city) => {
-        const selected = !searchAnchorLabel && selectedCity === city.key
-
-        if (variant === 'sheet') {
-          return (
-            <button
-              key={city.key}
-              type="button"
-              onClick={() => onSelect(city.key)}
-              className={`flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-left transition-colors ${
-                selected ? 'bg-surface-muted' : 'hover:bg-surface-muted/70'
-              }`}
-            >
-              <LocationLabel cityKey={city.key} label={city.label} />
-              <span
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                  selected ? 'border-charcoal bg-charcoal' : 'border-border'
-                }`}
-                aria-hidden
-              >
-                {selected ? <span className="h-2 w-2 rounded-full bg-white" /> : null}
-              </span>
-            </button>
-          )
-        }
-
+      {groups.map(({ group, options }) => {
+        const heading = groupHeading(group)
         return (
-          <button
-            key={city.key}
-            type="button"
-            onClick={() => onSelect(city.key)}
-            className={`flex w-full items-center rounded-xl px-3 py-3 text-left text-[15px] transition-colors hover:bg-surface-muted ${
-              selected ? 'bg-surface-muted font-semibold' : ''
-            }`}
-          >
-            <LocationLabel cityKey={city.key} label={city.label} />
-          </button>
+          <div key={group} className={heading ? 'mt-2 pt-2 first:mt-0 first:pt-0' : undefined}>
+            {heading ? (
+              <p className="mb-1 px-3 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+                {heading}
+              </p>
+            ) : null}
+            {options.map((city) => {
+              const selected = !searchAnchorLabel && selectedCity === city.key
+
+              if (variant === 'sheet') {
+                return (
+                  <button
+                    key={city.key}
+                    type="button"
+                    onClick={() => onSelect(city.key)}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-left transition-colors ${
+                      selected ? 'bg-surface-muted' : 'hover:bg-surface-muted/70'
+                    }`}
+                  >
+                    <LocationLabel cityKey={city.key} label={city.label} />
+                    <span
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                        selected ? 'border-charcoal bg-charcoal' : 'border-border'
+                      }`}
+                      aria-hidden
+                    >
+                      {selected ? <span className="h-2 w-2 rounded-full bg-white" /> : null}
+                    </span>
+                  </button>
+                )
+              }
+
+              return (
+                <button
+                  key={city.key}
+                  type="button"
+                  onClick={() => onSelect(city.key)}
+                  className={`flex w-full items-center rounded-xl px-3 py-3 text-left text-[15px] transition-colors hover:bg-surface-muted ${
+                    selected ? 'bg-surface-muted font-semibold' : ''
+                  }`}
+                >
+                  <LocationLabel cityKey={city.key} label={city.label} />
+                </button>
+              )
+            })}
+          </div>
         )
       })}
     </div>

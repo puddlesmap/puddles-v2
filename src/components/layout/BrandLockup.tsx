@@ -1,13 +1,15 @@
 import { Logo } from './Logo'
 
 export const BROWSE_LOCATION_OPTIONS = [
-  { key: 'nearby', label: 'Nearby' },
-  { key: 'Palo Alto', label: 'Palo Alto' },
-  { key: 'Los Altos', label: 'Los Altos' },
-  { key: 'Mountain View', label: 'Mountain View' },
-  { key: 'Sunnyvale', label: 'Sunnyvale' },
-  { key: 'other', label: 'Around the Bay' },
-  { key: 'all', label: 'All cities' },
+  { key: 'nearby', label: 'Nearby', group: 'top' },
+  { key: 'all', label: 'All cities', group: 'top' },
+  { key: 'Atherton', label: 'Atherton', group: 'south-peninsula' },
+  { key: 'Menlo Park', label: 'Menlo Park', group: 'south-peninsula' },
+  { key: 'Los Altos', label: 'Los Altos', group: 'south-peninsula' },
+  { key: 'Mountain View', label: 'Mountain View', group: 'south-peninsula' },
+  { key: 'Palo Alto', label: 'Palo Alto', group: 'south-peninsula' },
+  { key: 'Sunnyvale', label: 'Sunnyvale', group: 'south-peninsula' },
+  { key: 'other', label: 'Around the Bay', group: 'regional' },
 ] as const
 
 /** Shared header brand lockup — sizing and visibility are CSS-only. */

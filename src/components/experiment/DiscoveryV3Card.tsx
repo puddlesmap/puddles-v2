@@ -65,6 +65,8 @@ interface DiscoveryV3CardProps extends DiscoveryV3CardData {
   showSaveHeart?: boolean
   /** Soft day pill on media (e.g. TODAY). Saved-only. */
   mediaDayLabel?: string | null
+  /** Lightweight language indicator for non-English / multi-language programs. */
+  languageBadge?: string | null
 }
 
 export function DiscoveryBadge({
@@ -106,9 +108,11 @@ function DiscoveryV3CardContent({
   venueResponsive = false,
   showSaveHeart = true,
   mediaDayLabel = null,
+  languageBadge = null,
 }: DiscoveryV3CardProps) {
   const isMapSheet = density === 'map-sheet'
   const dayPill = mediaDayLabel?.trim() || null
+  const languageLabel = languageBadge?.trim() || null
 
   return (
     <>
@@ -135,6 +139,11 @@ function DiscoveryV3CardContent({
         {dayPill ? (
           <span className="saved-card-day-pill" aria-hidden>
             {dayPill}
+          </span>
+        ) : null}
+        {languageLabel && !isMapSheet ? (
+          <span className="lem-disc-language-badge" title={languageLabel}>
+            {languageLabel}
           </span>
         ) : null}
         {badge ? <DiscoveryBadge badge={badge} /> : null}

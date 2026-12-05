@@ -22,8 +22,15 @@ import {
 } from './ageRange'
 import { eventMatchesPickedYmd } from './pickedDate'
 import { NEARBY_RADIUS_MILES, filterEventsByRadius } from './geo'
+import {
+  eventMatchesLanguageFilter,
+  getBrowseLanguageChipLabel,
+  type EventLanguageId,
+} from './eventLanguages'
 
 export type { AgeFilter }
+export type { EventLanguageId }
+export { getBrowseLanguageChipLabel }
 
 export interface BrowseFilters {
   city: string
@@ -36,6 +43,8 @@ export interface BrowseFilters {
   seasonal: boolean
   /** Free admission. */
   free: boolean
+  /** Empty = Any language. Multi-select OR against event languages. */
+  languages: EventLanguageId[]
 }
 
 export const DEFAULT_BROWSE_FILTERS: BrowseFilters = {
@@ -47,6 +56,7 @@ export const DEFAULT_BROWSE_FILTERS: BrowseFilters = {
   cityLocked: false,
   seasonal: false,
   free: false,
+  languages: [],
 }
 
 function matchesAge(event: Event, age: AgeFilter): boolean {
@@ -112,6 +122,7 @@ export function filterEvents(
       if (f.types.length > 0 && !f.types.some((t) => event.types.includes(t))) return false
       if (f.seasonal && !isSeasonalAdminListing(event)) return false
       if (f.free && !isFreeCost(event.cost)) return false
+      if (!eventMatchesLanguageFilter(event, f.languages ?? [])) return false
     }
 
     return true
@@ -243,7 +254,8 @@ export function hasActiveBrowseFilters(browse: BrowseFilters): boolean {
     browse.age !== 'all' ||
     browse.types.length > 0 ||
     browse.seasonal ||
-    browse.free
+    browse.free ||
+    (browse.languages?.length ?? 0) > 0
   )
 }
 
@@ -255,7 +267,8 @@ export function isBrowseFiltersDefault(browse: BrowseFilters): boolean {
     browse.age === 'all' &&
     browse.types.length === 0 &&
     !browse.seasonal &&
-    !browse.free
+    !browse.free &&
+    (browse.languages?.length ?? 0) === 0
   )
 }
 
@@ -277,6 +290,7 @@ export function getResetBrowseFilters(_current: BrowseFilters): BrowseFilters {
     types: [],
     seasonal: false,
     free: false,
+    languages: [],
   }
 }
 
@@ -292,8 +306,14 @@ export function getBrowseSeeUpcomingFilters(
     if (countFor(next) > 0) return next
   }
 
-  if (next.age !== 'all' || next.types.length > 0 || next.seasonal || next.free) {
-    next = { ...next, age: 'all', types: [], seasonal: false, free: false }
+  if (
+    next.age !== 'all' ||
+    next.types.length > 0 ||
+    next.seasonal ||
+    next.free ||
+    (next.languages?.length ?? 0) > 0
+  ) {
+    next = { ...next, age: 'all', types: [], seasonal: false, free: false, languages: [] }
     if (countFor(next) > 0) return next
   }
 

@@ -7,18 +7,18 @@ import { useLaunchStagingCatalog } from '../context/LaunchStagingContext'
 import { BrowseEventCard } from '../components/BrowseEventCard'
 import type { Event } from '../types/event'
 import { DiscoveryEmptyState } from '../components/empty-states/DiscoveryEmptyState'
-import {
-  DiscoveryFilterChip,
-  NearbyPinIcon,
-} from '../components/filters/DiscoveryFilterChip'
+import { DiscoveryFilterChip } from '../components/filters/DiscoveryFilterChip'
 import {
   WhereWhenPillFilters,
   type WhereWhenCityValue,
 } from '../components/filters/WhereWhenPillFilters'
-import { isNewCityFilter } from '../config/cityLaunch'
+import { FilterPopover, type FilterPopoverType } from '../components/FilterPopover'
+import { FilterSheet, type FilterSheetType } from '../components/FilterSheet'
 import { PageContainer } from '../components/layout/PageContainer'
 import { Footer } from '../components/layout/Footer'
 import { AppHeader } from '../components/layout/AppHeader'
+import { BrowseLocationPill } from '../components/layout/BrowseLocationPill'
+import { getBrowseLocationLabel } from '../components/layout/BrandLockup'
 import { HomeMapPreview } from '../components/home/HomeMapPreview'
 import {
   HOME_EXPERIMENT_REFINED_SUPPORTING_LINE,
@@ -31,7 +31,12 @@ import {
 import { useUserLocation } from '../hooks/useUserLocation'
 import { useApp } from '../context/AppContext'
 import { useEventNavigation } from '../hooks/useEventNavigation'
-import { filterEvents, sortEventsBySchedule } from '../utils/filters'
+import {
+  DEFAULT_BROWSE_FILTERS,
+  filterEvents,
+  sortEventsBySchedule,
+  type BrowseFilters,
+} from '../utils/filters'
 import { eventMatchesPickedYmd } from '../utils/pickedDate'
 import type { TemporalTab } from '../utils/dates'
 import { getFirstTemporalTabWithEvents, getTemporalTabs, ymdForTemporalTab } from '../utils/dates'
@@ -61,20 +66,23 @@ import {
   type HomeReturnSnapshot,
 } from '../utils/homeReturnState'
 
-type CityValue = 'all' | 'other' | 'Palo Alto' | 'Los Altos' | 'Mountain View' | 'Sunnyvale'
+type CityValue =
+  | 'all'
+  | 'other'
+  | 'Atherton'
+  | 'Los Altos'
+  | 'Menlo Park'
+  | 'Mountain View'
+  | 'Palo Alto'
+  | 'Sunnyvale'
 
 type WhereMode =
   | { kind: 'nearby' }
   | { kind: 'city'; value: CityValue }
 
-const CITY_CHIPS: Array<{ value: CityValue; label: string }> = [
-  { value: 'Palo Alto', label: 'Palo Alto' },
-  { value: 'Los Altos', label: 'Los Altos' },
-  { value: 'Mountain View', label: 'Mountain View' },
-  { value: 'Sunnyvale', label: 'Sunnyvale' },
-  { value: 'other', label: 'Around the Bay' },
-  { value: 'all', label: 'All Cities' },
-]
+function isDesktopViewport() {
+  return typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
+}
 
 function getResultsSummary({
   whereMode,
@@ -221,11 +229,40 @@ export function HomeExperimentPage({
     return readHomeReturnSnapshot()?.temporalTab ?? 'today'
   })
   const [pickedYmd, setPickedYmd] = useState<string | null>(null)
+  const [openPopover, setOpenPopover] = useState<FilterPopoverType>(null)
+  const [openSheet, setOpenSheet] = useState<FilterSheetType>(null)
   const { coords, isRequesting, requestLocation } = useUserLocation()
 
   const tabs = getTemporalTabs()
+  const locationCity =
+    whereMode.kind === 'nearby' ? 'nearby' : whereMode.value
+  const locationFilters: BrowseFilters = {
+    ...DEFAULT_BROWSE_FILTERS,
+    city: locationCity,
+    cityLocked: locationCity !== 'all',
+  }
+  const locationLabel =
+    whereMode.kind === 'nearby'
+      ? 'Nearby'
+      : whereMode.value === 'all'
+        ? 'All Cities'
+        : getBrowseLocationLabel(whereMode.value)
 
   rememberHomeUiState({ temporalTab, whereMode })
+
+  function openLocationFilter() {
+    setOpenPopover(null)
+    if (isDesktopViewport()) setOpenPopover('location')
+    else setOpenSheet('location')
+  }
+
+  function applyHomeLocation(next: BrowseFilters) {
+    if (next.city === 'nearby') {
+      handleNearbySelect()
+      return
+    }
+    handleCitySelect(next.city as CityValue)
+  }
 
   const applyHomeSnapshot = useCallback((snapshot: HomeReturnSnapshot) => {
     restoredOnInitRef.current = true
@@ -321,7 +358,9 @@ export function HomeExperimentPage({
     const nextCoords = await requestLocation()
     if (!nextCoords) {
       setWhereMode({ kind: 'city', value: 'all' })
+      return false
     }
+    return true
   }, [requestLocation])
 
   function pickFirstTabForCity(city: CityValue) {
@@ -508,42 +547,31 @@ export function HomeExperimentPage({
     ) : (
       <div
         className={[
-          'home-experiment-filters discovery-filters',
+          'home-experiment-filters discovery-filters home-experiment-filters--location-pill',
           isRefinedLayout ? '' : 'mt-8',
         ]
           .filter(Boolean)
           .join(' ')}
         aria-label="Quick filters"
       >
-        <div className="discovery-filter-group home-experiment-filter-group">
+        <div className="discovery-filter-group home-experiment-filter-group relative">
           <span className="discovery-filter-label" id="home-experiment-where-label">
             Where
           </span>
-          <div
-            className="discovery-filter-chips discovery-filter-chips--scroll"
-            role="group"
-            aria-labelledby="home-experiment-where-label"
-          >
-            <DiscoveryFilterChip
-              label="Nearby"
-              icon={<NearbyPinIcon tone={isRefinedLayout ? 'brand' : 'default'} />}
-              active={whereMode.kind === 'nearby'}
-              onClick={handleNearbySelect}
-            />
-            {CITY_CHIPS.map((chip) => (
-              <DiscoveryFilterChip
-                key={chip.value}
-                label={chip.label}
-                badge={
-                  chip.value !== 'all' && chip.value !== 'other' && isNewCityFilter(chip.value)
-                    ? 'NEW'
-                    : undefined
-                }
-                active={whereMode.kind === 'city' && whereMode.value === chip.value}
-                onClick={() => handleCitySelect(chip.value)}
-              />
-            ))}
+          <div className="discovery-filter-chips home-experiment-where-control">
+            <BrowseLocationPill label={locationLabel} onClick={openLocationFilter} />
           </div>
+          <FilterPopover
+            filters={locationFilters}
+            onApply={(next) => {
+              applyHomeLocation(next)
+              setOpenPopover(null)
+            }}
+            open={openPopover}
+            onClose={() => setOpenPopover(null)}
+            hasNearbyCoords={Boolean(coords)}
+            onRequestNearby={requestNearbyLocation}
+          />
         </div>
 
         <div className="discovery-filter-group home-experiment-filter-group">
@@ -565,6 +593,19 @@ export function HomeExperimentPage({
             ))}
           </div>
         </div>
+
+        <FilterSheet
+          filters={locationFilters}
+          onApply={(next) => {
+            applyHomeLocation(next)
+            setOpenSheet(null)
+          }}
+          open={openSheet}
+          onClose={() => setOpenSheet(null)}
+          hasNearbyCoords={Boolean(coords)}
+          onRequestNearby={requestNearbyLocation}
+          applyLabel="Done"
+        />
       </div>
     )
 

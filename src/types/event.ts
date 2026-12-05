@@ -1,6 +1,8 @@
 import type { EventSession } from './eventSession'
+import type { EventLanguageId } from '../utils/eventLanguages'
 
 export type EventStatus = 'Draft' | 'Published' | 'Hidden' | 'Expired' | 'Cancelled'
+export type { EventLanguageId }
 
 export type City =
   | 'Palo Alto'
@@ -10,6 +12,7 @@ export type City =
   | 'Cupertino'
   | 'Redwood City'
   | 'Menlo Park'
+  | 'Atherton'
   | 'Sunnyvale'
   | 'San Jose'
   | 'Fremont'
@@ -38,6 +41,11 @@ export type City =
   | 'Saratoga'
   | 'Campbell'
   | 'Union City'
+  | 'Foster City'
+  | 'Walnut Creek'
+  | 'Calistoga'
+  | 'Benicia'
+  | 'Santa Rosa'
 
 export type CostLabel = 'Free' | 'Low-cost' | 'Paid' | (string & {})
 
@@ -122,6 +130,11 @@ export interface Event {
   types: ActivityType[]
   /** Raw labels from the sheet "Category Tags" column. */
   categoryTags: string[]
+  /**
+   * Confirmed program languages (multi-value). Prefer this over title/description inference.
+   * Optional — existing catalog rows omit it and Browse falls back to copy signals.
+   */
+  languages?: EventLanguageId[]
   cost: CostLabel
   imageUrl: string
   /** Official page (or upload) URL the approved image came from — Admin provenance. */

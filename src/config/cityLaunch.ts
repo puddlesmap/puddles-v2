@@ -5,6 +5,8 @@ import type { City } from '../types/event'
  */
 export const CITY_FILTER_NEW_UNTIL: Partial<Record<City, string>> = {
   Sunnyvale: '2026-10-31',
+  'Menlo Park': '2027-01-15',
+  Atherton: '2027-01-15',
 }
 
 export function isNewCityFilter(city: City | 'all', now = new Date()): boolean {

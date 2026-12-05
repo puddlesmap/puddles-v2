@@ -338,12 +338,17 @@ export const HOLIDAY_MAGIC_CLOSE_EVENT_IDS = [
   'seasonal-lytton-tree-lighting-2026-12-04',
   'seasonal-los-altos-holiday-tree-celebration-2026-12-04',
   'seasonal-once-upon-a-garden-2026-12-04',
+  'holiday-postcards-sunnyvale-main-library-2026-12-04-16-00',
   'seasonal-breakfast-with-santa-2026-12-05',
   'disc-magical-santa-dance-party-2026-12-05-core-weekend-magical-santa-dance-party-2',
   'manual-selfies-with-santa-2026-12-05',
+  'winter-fun-art-music-family-workshop-csma-finn-center-2026-12-05-10-00',
+  'quaint-victorian-holiday-rengstorff-house-2026-12-05-13-00',
   'barn-lighting-westwind-community-barn-2026-12-06-14-00',
+  'hanukkah-party-at-the-reading-bug-the-reading-bug-2026-12-06-10-00',
   'community-tree-lighting-celebration-civic-center-plaza-2026-12-07-17-30',
   'manual-holiday-market-downtown-los-altos-2026-12-10',
+  'holiday-tree-lighting-cookie-decorating-atherton-library-2026-12-10-16-00',
   'seasonal-allied-arts-christmas-market-2026-12-05',
   'family-fun-days-los-altos-community-center-2026-12-12-10-00',
   'seasonal-german-holiday-market-mv-2026-12-12',
@@ -354,6 +359,7 @@ export const HOLIDAY_MAGIC_CLOSE_EVENT_IDS = [
   'disc-celebrating-yalda-night-2026-12-19-6abc44f5295b3b0033ca0dd7',
   'seasonal-sunnyvale-noon-years-eve-2026-12-30',
   'disc-noon-year-s-eve-celebration-2026-12-31-6a750a3788e9bf28003613ac',
+  'smcl-atherton-noon-year-s-storytime-celebration-with-e-2026-12-31-11-00',
 ] as const
 
 export const HOLIDAY_MAGIC_DRIVE_EVENT_IDS = [
@@ -365,9 +371,12 @@ export const HOLIDAY_MAGIC_DRIVE_EVENT_IDS = [
   'regional-santas-tree-farm-half-moon-bay-2026-11-21',
   'regional-christmas-in-the-park-san-jose-2026-11-27',
   'seasonal-hiller-santa-helicopter-2026-12-05',
+  'calistoga-lighted-tractor-parade-lincoln-avenue-2026-12-05-19-00',
   'regional-fantasy-of-lights-vasona-2026-12-05',
   'regional-crucible-gifty-2026-12-05',
+  'tiny-tuesday-winter-wildlife-lindsay-wildlife-experience-2026-12-08-10-00',
   'regional-fairyland-fairy-winterland-2026-12-12',
+  'benicia-holiday-market-first-street-2026-12-12-10-00',
   'regional-billy-jones-holiday-night-train-2026-12-14',
   'regional-union-square-holiday-ice-rink-2026-11-04',
   'regional-marin-holiday-light-spectacular-2026-11-27',
@@ -377,6 +386,8 @@ export const HOLIDAY_MAGIC_DRIVE_EVENT_IDS = [
   'regional-photosynthesis-conservatory-2026-10-01',
   'regional-lightscape-sf-botanical-2026-11-20',
   'regional-gilroy-north-pole-nights-2026-11-21',
+  'winterfest-frosty-science-chabot-space-science-center-2027-01-02-10-00',
+  'winterfest-frosty-science-chabot-space-science-center-2027-01-03-10-00',
 ] as const
 
 /** Holiday magic — discovery rows to review after roundup / Marin Mommies / Mommy Poppins passes. */

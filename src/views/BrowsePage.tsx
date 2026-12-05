@@ -35,6 +35,7 @@ import {
   sortEventsBySchedule,
   getBrowseActivityChipLabel,
   getBrowseAgeChipLabel,
+  getBrowseLanguageChipLabel,
   getBrowseSeeUpcomingFilters,
   getResetBrowseFilters,
   isBrowseFiltersDefault,
@@ -593,7 +594,7 @@ export function BrowsePage({
     }
   }
 
-  function openFilterChip(key: 'day' | 'time' | 'age' | 'type') {
+  function openFilterChip(key: 'day' | 'time' | 'age' | 'type' | 'language') {
     setOpenPopover(null)
     if (isDesktopViewport()) {
       setOpenPopover(key)
@@ -603,7 +604,7 @@ export function BrowsePage({
   }
 
   const filterChips: Array<{
-    key: 'day' | 'time' | 'age' | 'type'
+    key: 'day' | 'time' | 'age' | 'type' | 'language'
     label: string
     active: boolean
     selectionCount?: number
@@ -636,6 +637,12 @@ export function BrowsePage({
       label: getBrowseActivityChipLabel(browseFilters.types),
       active: browseFilters.types.length > 0,
     },
+    {
+      key: 'language' as const,
+      label: getBrowseLanguageChipLabel(browseFilters.languages ?? []),
+      active: (browseFilters.languages?.length ?? 0) > 0,
+      selectionCount: browseFilters.languages?.length ?? 0,
+    },
   ]
 
   function handleWhereWhenWhere(key: WhereWhenCityValue) {
@@ -663,9 +670,17 @@ export function BrowsePage({
   }
 
   const whereWhenWhereKey = (
-    ['nearby', 'all', 'other', 'Palo Alto', 'Los Altos', 'Mountain View', 'Sunnyvale'].includes(
-      browseFilters.city,
-    )
+    [
+      'nearby',
+      'all',
+      'other',
+      'Atherton',
+      'Los Altos',
+      'Menlo Park',
+      'Mountain View',
+      'Palo Alto',
+      'Sunnyvale',
+    ].includes(browseFilters.city)
       ? browseFilters.city
       : 'all'
   ) as WhereWhenCityValue

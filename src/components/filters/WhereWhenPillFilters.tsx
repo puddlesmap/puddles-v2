@@ -22,9 +22,11 @@ export type WhereWhenCityValue =
   | 'all'
   | 'other'
   | 'nearby'
-  | 'Palo Alto'
+  | 'Atherton'
   | 'Los Altos'
+  | 'Menlo Park'
   | 'Mountain View'
+  | 'Palo Alto'
   | 'Sunnyvale'
 
 type WhereOption = {
@@ -108,12 +110,14 @@ function whereOptionsFor(surface: 'home' | 'browse'): WhereOption[] {
   const allTitle = surface === 'home' ? 'All Cities' : 'All cities'
   return [
     { key: 'nearby', title: 'Nearby', sub: 'Near you · within ~8 mi', tone: 'nearby' },
-    { key: 'Palo Alto', title: 'Palo Alto', sub: 'Core city', tone: 'city' },
-    { key: 'Los Altos', title: 'Los Altos', sub: 'Includes Los Altos Hills', tone: 'city' },
-    { key: 'Mountain View', title: 'Mountain View', sub: 'Core city', tone: 'city' },
-    { key: 'Sunnyvale', title: 'Sunnyvale', sub: 'Core city', tone: 'city' },
-    { key: 'other', title: 'Around the Bay', sub: 'Outside the core four', tone: 'other' },
     { key: 'all', title: allTitle, sub: 'Everything we list', tone: 'other' },
+    { key: 'Atherton', title: 'Atherton', sub: 'South Peninsula', tone: 'city' },
+    { key: 'Menlo Park', title: 'Menlo Park', sub: 'South Peninsula', tone: 'city' },
+    { key: 'Los Altos', title: 'Los Altos', sub: 'Includes Los Altos Hills', tone: 'city' },
+    { key: 'Mountain View', title: 'Mountain View', sub: 'South Peninsula', tone: 'city' },
+    { key: 'Palo Alto', title: 'Palo Alto', sub: 'South Peninsula', tone: 'city' },
+    { key: 'Sunnyvale', title: 'Sunnyvale', sub: 'South Peninsula', tone: 'city' },
+    { key: 'other', title: 'Around the Bay', sub: 'Outings beyond our local cities', tone: 'other' },
   ]
 }
 

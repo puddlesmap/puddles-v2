@@ -35,12 +35,21 @@ export function localCitySlugFromPath(pathname: string): LocalCitySlug | null {
   return slug in LOCAL_CITY_ROUTES ? slug : null
 }
 
+const BROWSE_CITY_QUERY_VALUES = [
+  ...Object.values(LOCAL_CITY_ROUTES),
+  'Menlo Park',
+  'Atherton',
+] as const satisfies readonly City[]
+
 export function resolveCitySlugParam(value: string | null): City | null {
   if (!value) return null
   if (value in LOCAL_CITY_ROUTES) return LOCAL_CITY_ROUTES[value as LocalCitySlug]
+  if (value === 'menlo-park') return 'Menlo Park'
+  if (value === 'atherton') return 'Atherton'
 
-  const cities = Object.values(LOCAL_CITY_ROUTES)
-  return cities.includes(value as City) ? (value as City) : null
+  return (BROWSE_CITY_QUERY_VALUES as readonly string[]).includes(value)
+    ? (value as City)
+    : null
 }
 
 export function cityBrowseHref(citySlug: LocalCitySlug): string {

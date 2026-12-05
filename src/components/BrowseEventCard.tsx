@@ -1,5 +1,6 @@
 import type { Event } from '../types/event'
 import { formatSavedDayPill } from '../utils/dates'
+import { getEventLanguageBadgeLabel } from '../utils/eventLanguages'
 import { getSeasonalEditorialBadgeForEvent } from '../utils/seasonalEditorialBadges'
 import { eventToBrowseCard } from '../utils/browseEventCard'
 import { formatEventCardTitleParts } from '../utils/eventCardTitle'
@@ -86,6 +87,7 @@ export function BrowseEventCard({
         now,
       )
     : null
+  const languageBadge = getEventLanguageBadgeLabel(event)
 
   return (
     <DiscoveryV3Card
@@ -99,6 +101,7 @@ export function BrowseEventCard({
       venueResponsive={venueResponsive}
       showSaveHeart={showSaveHeart}
       mediaDayLabel={mediaDayLabel}
+      languageBadge={languageBadge}
       event={event}
       onClick={onClick}
       selected={selected}

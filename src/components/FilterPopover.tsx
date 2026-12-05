@@ -6,6 +6,7 @@ import type { BrowseSearchAnchor } from '../utils/browseSearchAnchor'
 import { BrowseLocationOptions } from './filters/BrowseLocationOptions'
 import { BrowseDayOptions } from './filters/BrowseDayOptions'
 import { ActivityTypeFilterPills } from './filters/ActivityTypeFilterPills'
+import { LanguageFilterOptions } from './filters/LanguageFilterOptions'
 import { trackBrowseFiltersApplied, trackCitySelected } from '../utils/analytics'
 
 const TIME_OPTIONS: { key: TimeFilter; label: string; sub: string }[] = [
@@ -18,7 +19,7 @@ const TIME_OPTIONS: { key: TimeFilter; label: string; sub: string }[] = [
 
 const AGE_OPTIONS = PUBLIC_AGE_FILTER_OPTIONS
 
-export type FilterPopoverType = 'location' | 'day' | 'time' | 'age' | 'type' | null
+export type FilterPopoverType = 'location' | 'day' | 'time' | 'age' | 'type' | 'language' | null
 
 interface FilterPopoverProps {
   filters: BrowseFilters
@@ -115,7 +116,7 @@ export function FilterPopover({
               selectedCity={draft.city}
               onSelect={applyLocation}
               variant="popover"
-              enableSearchAnchor={filterEnhancements}
+              enableSearchAnchor
               searchAnchorLabel={searchAnchorLabel}
               onSearchAnchor={(anchor) => {
                 onSearchAnchor?.(anchor)
@@ -219,6 +220,37 @@ export function FilterPopover({
                 selected={draft.types}
                 onChange={(types) => apply({ ...draft, types })}
               />
+            </div>
+          </>
+        )}
+
+        {open === 'language' && (
+          <>
+            <h3 className="text-sm font-semibold text-charcoal">Language</h3>
+            <p className="mt-1 text-xs text-muted">
+              Any language by default. Bilingual programs match either language.
+            </p>
+            <div className="mt-2">
+              <LanguageFilterOptions
+                selected={draft.languages ?? []}
+                onChange={(languages) => setDraft({ ...draft, languages })}
+              />
+            </div>
+            <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+              <button
+                type="button"
+                className="text-[15px] font-semibold text-charcoal underline underline-offset-4"
+                onClick={() => setDraft({ ...draft, languages: [] })}
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                className="btn-primary px-5"
+                onClick={() => apply({ ...draft, languages: draft.languages ?? [] })}
+              >
+                Apply
+              </button>
             </div>
           </>
         )}

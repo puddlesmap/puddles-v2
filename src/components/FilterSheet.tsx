@@ -6,6 +6,7 @@ import type { BrowseSearchAnchor } from '../utils/browseSearchAnchor'
 import { BrowseLocationOptions } from './filters/BrowseLocationOptions'
 import { BrowseDayOptions } from './filters/BrowseDayOptions'
 import { ActivityTypeFilterPills } from './filters/ActivityTypeFilterPills'
+import { LanguageFilterOptions } from './filters/LanguageFilterOptions'
 import { trackBrowseFiltersApplied, trackCitySelected } from '../utils/analytics'
 
 const TIME_OPTIONS: { key: TimeFilter; label: string; sub: string }[] = [
@@ -24,6 +25,7 @@ const SHEET_TITLES = {
   time: 'Choose a time of day',
   age: 'Choose an age range',
   type: 'Choose an activity type',
+  language: 'Choose a language',
 } as const
 
 export type FilterSheetType = keyof typeof SHEET_TITLES | null
@@ -49,6 +51,13 @@ interface FilterSheetProps {
    * When set, overrides getFilteredCount / countEvents.
    */
   getResultCount?: (draft: BrowseFilters, draftPickedYmd: string | null) => number
+  /**
+   * Override the primary action label (e.g. Home location sheet → “Done”).
+   * When omitted, uses “Show N results” / “Show results”.
+   */
+  applyLabel?: string
+  /** Noun for the default apply label, e.g. “activities” → “Show 12 activities”. */
+  resultsNoun?: string
 }
 
 export function FilterSheet({
@@ -66,6 +75,8 @@ export function FilterSheet({
   onClearPickedDate,
   countEvents,
   getResultCount,
+  applyLabel,
+  resultsNoun = 'results',
 }: FilterSheetProps) {
   const [draft, setDraft] = useState(filters)
   const [draftPickedYmd, setDraftPickedYmd] = useState<string | null>(pickedYmd)
@@ -96,7 +107,9 @@ export function FilterSheet({
         pickedYmd: draftPickedYmd,
         events: countEvents,
       })
-  const resultsLabel = count > 0 ? `Show ${count} results` : 'Show results'
+  const resultsLabel =
+    applyLabel ??
+    (count > 0 ? `Show ${count} ${resultsNoun}` : `Show ${resultsNoun}`)
 
   function apply() {
     void applyFilters()
@@ -140,6 +153,7 @@ export function FilterSheet({
     if (open === 'time') setDraft({ ...draft, time: 'any' })
     if (open === 'age') setDraft({ ...draft, age: 'all' })
     if (open === 'type') setDraft({ ...draft, types: [] })
+    if (open === 'language') setDraft({ ...draft, languages: [] })
   }
 
   return (
@@ -178,7 +192,7 @@ export function FilterSheet({
                 setDraft({ ...draft, city })
               }}
               variant="sheet"
-              enableSearchAnchor={filterEnhancements}
+              enableSearchAnchor
               searchAnchorLabel={searchAnchorLabel}
               onSearchAnchor={(anchor) => {
                 onSearchAnchor?.(anchor)
@@ -268,6 +282,13 @@ export function FilterSheet({
             <ActivityTypeFilterPills
               selected={draft.types}
               onChange={(types) => setDraft({ ...draft, types })}
+            />
+          )}
+
+          {open === 'language' && (
+            <LanguageFilterOptions
+              selected={draft.languages ?? []}
+              onChange={(languages) => setDraft({ ...draft, languages })}
             />
           )}
         </div>

@@ -76,8 +76,42 @@ export const EVENT_HOST_IMAGES: Record<string, string> = {
     'https://uploads.tickettailorassets.com/v1/production/userfiles/xujsgje5beh6xnbt387a.jpg?_a=BAAHWXDQ',
   'Oshman Family JCC':
     'https://uploads.tickettailorassets.com/v1/production/userfiles/xujsgje5beh6xnbt387a.jpg?_a=BAAHWXDQ',
+  'Jeff Center for Families':
+    'https://uploads.tickettailorassets.com/v1/production/userfiles/xujsgje5beh6xnbt387a.jpg?_a=BAAHWXDQ',
+  // Local-preview discovery hosts (official org / venue identity photos).
+  EcoCenter:
+    'https://upload.wikimedia.org/wikipedia/commons/b/b6/Palo_Alto_Baylands_January_2013_001.jpg',
+  'Little Bookworm Chinese Library':
+    'https://static.wixstatic.com/media/fbdb5b_176e691fc17e4ac7a511233562026f5a%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/fbdb5b_176e691fc17e4ac7a511233562026f5a%7Emv2.jpg',
+  'Atherton Library':
+    'https://smcl.org/wp-content/uploads/sites/22/2016/05/logo-shared-to-social-media.png',
+  'Menlo Park Library':
+    'https://www.menlopark.gov/files/sharedassets/public/v/1/library-and-community-services/images/lcs-team-2023.jpg?w=1200',
+  'Belle Haven Library':
+    'https://www.menlopark.gov/files/sharedassets/public/v/1/library-and-community-services/images/lcs-team-2023.jpg?w=1200',
+  'Lindsay Wildlife Experience':
+    'https://upload.wikimedia.org/wikipedia/commons/b/bb/Bubo%2C_Lindsay%27s_Great_Horned_Owl_.jpg',
+  "Children’s Fairyland":
+    'https://fairyland.org/wp-content/uploads/children_on_carousel-1.png',
+  "Children's Fairyland":
+    'https://fairyland.org/wp-content/uploads/children_on_carousel-1.png',
+  'Peninsula Jewish Community Center':
+    'https://pjcc.org/wp-content/uploads/2025/06/Kids-Playing-In-Bounce-House-1.jpg',
+  'Chabot Space & Science Center':
+    'https://chabotspace.org/wp-content/uploads/2026/08/chabot-entrance.jpg',
+  'Allied Arts Guild':
+    'https://alliedartsguild.org/wp-content/uploads/2019/04/DSC_3009.jpg',
+  'Magical Bridge Playground at Mitchell Park':
+    'https://static.wixstatic.com/media/b287ea_fb25b3107a8c4c3f9a35d06ba6d8f456%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/b287ea_fb25b3107a8c4c3f9a35d06ba6d8f456%7Emv2.jpg',
+  'Talo Yoga Palo Alto':
+    'https://cdn.prod.website-files.com/67b5dc492203c300153847d3/67d070746ed12e09de630d48_0976_07%203.jpg',
+  'Mitchell Park Library':
+    'https://paloalto.bibliocommons.com/events/uploads/images/full/fdfb8e795a6c63d5c07f9549e3131b62/storytime-event.png',
+  'College Terrace Library':
+    'https://paloalto.bibliocommons.com/events/uploads/images/full/9b7a25ea67902bd2fd8d042fab8b9d0b/18.png',
   // Mountain View City Hall Plaza / Lucie Stern: no civic/wrong-venue host defaults.
   // Markets and Lucie Stern programs fall through to clay unless they have their own imageUrl.
+  // Sunnyvale Public Library / PACT: no shared host photo — use event flyer or clay.
 }
 
 /** Case-insensitive venue / host alias → canonical EVENT_HOST_IMAGES key */
@@ -131,6 +165,30 @@ const EVENT_HOST_IMAGE_ALIASES: Record<string, string> = {
   'oshman family jcc · jeff center': 'Oshman Family JCC · Jeff Center',
   'oshman family jcc': 'Oshman Family JCC',
   ofjcc: 'Oshman Family JCC',
+  'jeff center for families': 'Jeff Center for Families',
+  'jeff center': 'Jeff Center for Families',
+  ecocenter: 'EcoCenter',
+  'eco center': 'EcoCenter',
+  'little bookworm chinese library': 'Little Bookworm Chinese Library',
+  'little bookworm': 'Little Bookworm Chinese Library',
+  'atherton library': 'Atherton Library',
+  'menlo park library': 'Menlo Park Library',
+  'belle haven library': 'Belle Haven Library',
+  'lindsay wildlife experience': 'Lindsay Wildlife Experience',
+  'lindsay wildlife': 'Lindsay Wildlife Experience',
+  "children’s fairyland": "Children’s Fairyland",
+  "children's fairyland": "Children's Fairyland",
+  fairyland: "Children's Fairyland",
+  'peninsula jewish community center': 'Peninsula Jewish Community Center',
+  pjcc: 'Peninsula Jewish Community Center',
+  'chabot space & science center': 'Chabot Space & Science Center',
+  chabot: 'Chabot Space & Science Center',
+  'allied arts guild': 'Allied Arts Guild',
+  'magical bridge playground at mitchell park': 'Magical Bridge Playground at Mitchell Park',
+  'talo yoga palo alto': 'Talo Yoga Palo Alto',
+  'talo yoga': 'Talo Yoga Palo Alto',
+  'mitchell park library': 'Mitchell Park Library',
+  'college terrace library': 'College Terrace Library',
   'mountain view city hall plaza': 'Mountain View City Hall Plaza',
   'lucie stern community center': 'Lucie Stern Community Center',
   'lucie stern': 'Lucie Stern Community Center',
