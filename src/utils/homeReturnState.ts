@@ -11,7 +11,16 @@ const STORAGE_KEY = 'puddles:home-return'
 const HOME_RETURN_EVENT = 'puddles:home-return'
 
 const TEMPORAL_TABS: TemporalTab[] = ['today', 'tomorrow', 'weekend']
-const CITY_VALUES = ['all', 'other', 'Palo Alto', 'Los Altos', 'Mountain View', 'Sunnyvale'] as const
+const CITY_VALUES = [
+  'all',
+  'other',
+  'Atherton',
+  'Los Altos',
+  'Menlo Park',
+  'Mountain View',
+  'Palo Alto',
+  'Sunnyvale',
+] as const satisfies readonly import('./homeMapPreview').HomeCityValue[]
 
 /** Latest Home chips while Home is mounted — used when opening an event (including seasonal band). */
 let liveHomeUi: Pick<HomeReturnSnapshot, 'temporalTab' | 'whereMode'> | null = null

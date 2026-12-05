@@ -16,11 +16,22 @@ import { getHomeFilterResultsSummary } from './browseResultsCopy'
 import type { MapBoundsBox } from './mapBounds'
 import { projectLatLngToMapPercent } from './mapBounds'
 
+/** Home Where city chips — keep in sync with Home/Browse South Peninsula filters. */
+export type HomeCityValue =
+  | 'all'
+  | 'other'
+  | 'Atherton'
+  | 'Los Altos'
+  | 'Menlo Park'
+  | 'Mountain View'
+  | 'Palo Alto'
+  | 'Sunnyvale'
+
 export type HomeWhereMode =
   | { kind: 'nearby' }
   | {
       kind: 'city'
-      value: 'all' | 'other' | 'Palo Alto' | 'Los Altos' | 'Mountain View' | 'Sunnyvale'
+      value: HomeCityValue
     }
 
 export interface HomeMapPreviewContext {

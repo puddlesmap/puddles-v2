@@ -49,7 +49,12 @@ import {
   trackCitySelected,
   trackDateFilterSelected,
 } from '../utils/analytics'
-import { homeFiltersToBrowseFilters, getHomeResultsSummaryRefined } from '../utils/homeMapPreview'
+import {
+  homeFiltersToBrowseFilters,
+  getHomeResultsSummaryRefined,
+  type HomeCityValue,
+  type HomeWhereMode,
+} from '../utils/homeMapPreview'
 import { getHomeFilterResultsSummary } from '../utils/browseResultsCopy'
 import { CORE_CITIES_FILTER, OTHER_CITIES_FILTER } from '../utils/cityRegions'
 import {
@@ -66,19 +71,9 @@ import {
   type HomeReturnSnapshot,
 } from '../utils/homeReturnState'
 
-type CityValue =
-  | 'all'
-  | 'other'
-  | 'Atherton'
-  | 'Los Altos'
-  | 'Menlo Park'
-  | 'Mountain View'
-  | 'Palo Alto'
-  | 'Sunnyvale'
+type CityValue = HomeCityValue
 
-type WhereMode =
-  | { kind: 'nearby' }
-  | { kind: 'city'; value: CityValue }
+type WhereMode = HomeWhereMode
 
 function isDesktopViewport() {
   return typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
