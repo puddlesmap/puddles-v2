@@ -4,6 +4,12 @@ import type {
   AudienceSavePayload,
   NewsletterSignupSource,
 } from '../types/audience'
+import { missingClerkTokenResult, resolveClerkSessionToken } from './audienceSessionToken.mjs'
+import {
+  audienceDiagHeaders,
+  createClientDiagCorrelationId,
+  type ClientReconcileDecision,
+} from './audienceSyncDiag'
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   try {
@@ -21,11 +27,33 @@ function asContinue(body: Record<string, unknown>, ok: boolean): AudienceContinu
     email: typeof body.email === 'string' ? body.email : undefined,
     emailVerified: Boolean(body.emailVerified),
     saves: Array.isArray(body.saves)
-      ? body.saves.filter(
-          (row): row is { eventId: string; savedAt: string } =>
-            Boolean(row && typeof row === 'object' && typeof (row as { eventId?: unknown }).eventId === 'string'),
-        )
+      ? body.saves
+          .filter(
+            (row): row is { eventId: string; savedAt?: string; removedAt?: string; reminderEnabled?: boolean } =>
+              Boolean(
+                row &&
+                  typeof row === 'object' &&
+                  typeof (row as { eventId?: unknown }).eventId === 'string',
+              ),
+          )
+          .map((row) => {
+            const savedAt =
+              typeof row.savedAt === 'string' && row.savedAt
+                ? row.savedAt
+                : new Date().toISOString()
+            const removedAt =
+              typeof row.removedAt === 'string' && row.removedAt ? row.removedAt : undefined
+            return {
+              eventId: row.eventId,
+              savedAt,
+              ...(removedAt ? { removedAt } : {}),
+              ...(row.reminderEnabled === true ? { reminderEnabled: true as const } : {}),
+            }
+          })
       : [],
+    ...(body._diag && typeof body._diag === 'object'
+      ? { _diag: body._diag as Record<string, unknown> }
+      : {}),
   }
 }
 
@@ -109,29 +137,30 @@ export async function syncAudienceSaves(input: {
 export async function syncClerkAudienceSaves(input: {
   saves: AudienceSavePayload[]
   getToken: (options?: { skipCache?: boolean }) => Promise<string | null>
+  diagTrigger?: string
+  diagCorrelationId?: string
 }): Promise<AudienceContinueResponse> {
   // Prefer a fresh token — cached session JWTs expire while the UI still looks signed in.
-  let token = await input.getToken({ skipCache: true })
-  if (!token) token = await input.getToken()
+  const token = await resolveClerkSessionToken(input.getToken)
   if (!token) {
-    return {
-      ok: false,
-      error: 'No Clerk session token on this device — try Sign out, then Log in again.',
-      saves: [],
-    }
+    return missingClerkTokenResult()
   }
+  const diagCorrelationId = input.diagCorrelationId || createClientDiagCorrelationId()
   const response = await fetch('/api/audience', {
     method: 'POST',
     credentials: 'same-origin',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
+      ...audienceDiagHeaders(),
     },
     body: JSON.stringify({
       action: 'clerk_session',
       // Body fallback when a proxy/rewrite drops the Authorization header.
       sessionToken: token,
       saves: input.saves,
+      diagTrigger: input.diagTrigger || 'clerk_session',
+      diagCorrelationId,
     }),
   })
   const body = await readJson(response)
@@ -160,8 +189,78 @@ export async function subscribeNewsletter(input: {
   }
 }
 
+/** Preview setup check — no Clerk / no parent data. */
+export async function probeAudienceDiag(): Promise<{
+  ok: boolean
+  diagEnvironment?: boolean
+  envSecretConfigured?: boolean
+  bootstrapAccepted?: boolean
+  headerPresent?: boolean
+  adminSession?: boolean
+  headerAccepted?: boolean
+  context?: string | null
+  error?: string
+}> {
+  const response = await fetch('/api/audience', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      'Content-Type': 'application/json',
+      ...audienceDiagHeaders(),
+    },
+    body: JSON.stringify({ action: 'diag_probe' }),
+  })
+  const body = await readJson(response)
+  if (!response.ok) {
+    return { ok: false, error: typeof body.error === 'string' ? body.error : 'Probe failed.' }
+  }
+  return {
+    ok: body.ok !== false,
+    diagEnvironment: Boolean(body.diagEnvironment),
+    envSecretConfigured: Boolean(body.envSecretConfigured),
+    bootstrapAccepted: Boolean(body.bootstrapAccepted),
+    headerPresent: Boolean(body.headerPresent),
+    adminSession: Boolean(body.adminSession),
+    headerAccepted: Boolean(body.headerAccepted),
+    context: typeof body.context === 'string' ? body.context : null,
+  }
+}
+
+/** Upload client reconcile decisions into the shared Preview server ring (Admin can read both devices). */
+export async function postAudienceDiagClientReconcile(input: {
+  correlationId: string
+  trigger: string
+  clientReconcile: ClientReconcileDecision[]
+}): Promise<boolean> {
+  try {
+    const response = await fetch('/api/audience', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        ...audienceDiagHeaders(),
+      },
+      body: JSON.stringify({
+        action: 'diag_client_reconcile',
+        correlationId: input.correlationId,
+        trigger: input.trigger,
+        clientReconcile: input.clientReconcile,
+      }),
+    })
+    return response.ok
+  } catch {
+    return false
+  }
+}
+
 export async function fetchAudienceAdmin(): Promise<AudienceAdminView> {
-  const response = await fetch('/api/audience', { method: 'GET', credentials: 'same-origin' })
+  const response = await fetch('/api/audience', {
+    method: 'GET',
+    credentials: 'same-origin',
+    headers: {
+      ...audienceDiagHeaders(),
+    },
+  })
   const body = await readJson(response)
   if (!response.ok || body.ok === false) {
     return {
@@ -178,6 +277,10 @@ export async function fetchAudienceAdmin(): Promise<AudienceAdminView> {
       body.summary && typeof body.summary === 'object'
         ? (body.summary as AudienceAdminView['summary'])
         : { total: 0, parents: 0, verified: 0, newsletterOnly: 0, overlap: 0, subscribed: 0 },
+    ...(body._diagMeta && typeof body._diagMeta === 'object'
+      ? { _diagMeta: body._diagMeta as Record<string, unknown> }
+      : {}),
+    ...(Array.isArray(body._diagRing) ? { _diagRing: body._diagRing } : {}),
   }
 }
 

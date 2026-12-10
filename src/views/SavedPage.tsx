@@ -13,6 +13,7 @@ import { PageContainer } from '../components/layout/PageContainer'
 import { useEventNavigation } from '../hooks/useEventNavigation'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useSaved } from '../context/SavedContext'
+import { resetPostHogIdentity } from '../utils/analytics'
 import type { Event } from '../types/event'
 import { getCatalogEventById } from '../utils/eventPages'
 import {
@@ -33,7 +34,10 @@ function SavedSignOutButton() {
       <button
         type="button"
         className="saved-page__persist-login-link"
-        onClick={() => void signOut({ redirectUrl: '/saved' })}
+        onClick={() => {
+          resetPostHogIdentity()
+          void signOut({ redirectUrl: '/saved' })
+        }}
       >
         Sign out
       </button>
