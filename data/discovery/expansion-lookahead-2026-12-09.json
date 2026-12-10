@@ -1,0 +1,242 @@
+{
+  "generatedAt": "2026-12-10T05:24:16.979Z",
+  "window": {
+    "start": "2026-12-09",
+    "end": "2027-03-09",
+    "days": 90
+  },
+  "launchTargets": {
+    "city": "Sunnyvale",
+    "activityTypes": [
+      "Parent & Me",
+      "Festivals & Community"
+    ]
+  },
+  "discoveryGeneratedAt": "2026-12-10T05:24:16.771Z",
+  "expansion": {
+    "sunnyvale": {
+      "inWindow": 0,
+      "pending": 0,
+      "onCatalog": 16
+    },
+    "parentAndMe": {
+      "inWindow": 0,
+      "pending": 0,
+      "onCatalog": 1
+    },
+    "festivals": {
+      "inWindow": 9,
+      "pending": 3,
+      "onCatalog": 19
+    },
+    "byCity": [
+      [
+        "Mountain View",
+        {
+          "total": 56,
+          "pending": 26
+        }
+      ],
+      [
+        "Palo Alto",
+        {
+          "total": 46,
+          "pending": 23
+        }
+      ],
+      [
+        "Los Altos",
+        {
+          "total": 18,
+          "pending": 2
+        }
+      ],
+      [
+        "Oakland",
+        {
+          "total": 2,
+          "pending": 1
+        }
+      ],
+      [
+        "San Carlos",
+        {
+          "total": 2,
+          "pending": 2
+        }
+      ],
+      [
+        "San Francisco",
+        {
+          "total": 1,
+          "pending": 0
+        }
+      ],
+      [
+        "Sausalito",
+        {
+          "total": 1,
+          "pending": 1
+        }
+      ]
+    ],
+    "byType": [
+      [
+        "Stories",
+        91
+      ],
+      [
+        "Outdoor",
+        13
+      ],
+      [
+        "Build & Explore",
+        12
+      ],
+      [
+        "Festivals & Community",
+        9
+      ],
+      [
+        "Music & Movement",
+        7
+      ],
+      [
+        "Arts & Crafts",
+        4
+      ],
+      [
+        "Other",
+        4
+      ]
+    ],
+    "sunnyvalePendingRows": [],
+    "parentAndMePendingRows": [],
+    "festivalsPendingRows": [
+      {
+        "id": "regional-badm-noon-years-eve-2026-12-31",
+        "title": "Noon Year's Eve",
+        "date": "2026-12-31",
+        "startTime": "09:00",
+        "endTime": "14:00",
+        "venue": "Bay Area Discovery Museum",
+        "room": "",
+        "address": "",
+        "city": "Sausalito",
+        "lat": null,
+        "lng": null,
+        "ageRange": "All ages · Little ones welcome",
+        "ageMin": 0,
+        "ageMax": 5,
+        "audiences": "",
+        "types": [
+          "Festivals & Community"
+        ],
+        "categoryTags": [
+          "Regional",
+          "Worth a Drive",
+          "Regional",
+          "Worth a Drive",
+          "Holiday magic"
+        ],
+        "cost": "Paid",
+        "description": "Countdown crafts, noon ball drop, blacklight sensory experience for babies.",
+        "tips": "Confirm 2026 tickets; ignore 2025 sold-out page.",
+        "imageUrl": "",
+        "eventUrl": "https://bayareadiscoverymuseum.org/events/noon-years-eve/",
+        "source": "Regional · Lead · agent",
+        "watchlistSourceId": "",
+        "isCancelled": false,
+        "isRecurring": false,
+        "alreadyOnPuddles": false,
+        "reviewStatus": "pending",
+        "convertedEventId": "",
+        "lastChecked": "2026-10-29"
+      },
+      {
+        "id": "regional-fairyland-countdown-wonderland-2026-12-31",
+        "title": "Countdown in Wonderland",
+        "date": "2026-12-31",
+        "startTime": "10:00",
+        "endTime": "16:00",
+        "venue": "Children's Fairyland",
+        "room": "",
+        "address": "",
+        "city": "Oakland",
+        "lat": null,
+        "lng": null,
+        "ageRange": "All ages · Little ones welcome",
+        "ageMin": 0,
+        "ageMax": 5,
+        "audiences": "",
+        "types": [
+          "Festivals & Community"
+        ],
+        "categoryTags": [
+          "Regional",
+          "Worth a Drive",
+          "Regional",
+          "Worth a Drive",
+          "Holiday magic"
+        ],
+        "cost": "Paid",
+        "description": "Alice-themed daytime New Year's with crafts, puppet shows, bubbles, and noon ball drop.",
+        "tips": "",
+        "imageUrl": "",
+        "eventUrl": "https://www.fairyland.org/countdown-in-wonderland",
+        "source": "Regional · Lead · agent",
+        "watchlistSourceId": "",
+        "isCancelled": false,
+        "isRecurring": false,
+        "alreadyOnPuddles": false,
+        "reviewStatus": "pending",
+        "convertedEventId": "",
+        "lastChecked": "2026-10-29"
+      },
+      {
+        "id": "6b077370b2246f003336505f",
+        "title": "Lunar New Year Celebration!  (欢庆春节)",
+        "date": "2027-01-30",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "venue": "",
+        "room": "",
+        "address": "",
+        "city": "Palo Alto",
+        "lat": null,
+        "lng": null,
+        "ageRange": "0–2, 2–5, 5+",
+        "ageMin": 0,
+        "ageMax": 5,
+        "audiences": "Adults; Kids (6-11); Pre-schoolers (3-5); Seniors; Teens (14-18); Toddlers (18 mos. to 3 yrs); Tweens (11-13)",
+        "types": [
+          "Festivals & Community"
+        ],
+        "categoryTags": [
+          "Celebrations",
+          "Celebrating Cultures"
+        ],
+        "cost": "Free",
+        "description": "Palo Alto City Library's Lunar New Year Celebration will take place Saturday, January 30, 2027.\n\n More details to come.",
+        "tips": "",
+        "imageUrl": "https://paloalto.bibliocommons.com/events/uploads/images/full/51433fc1585dca3ed0949e50dde052de/LNY2027_1780x890.png",
+        "eventUrl": "https://paloalto.bibliocommons.com/events/6b077370b2246f003336505f",
+        "source": "Palo Alto Library · BiblioCommons",
+        "isCancelled": false,
+        "isRecurring": false,
+        "alreadyOnPuddles": false,
+        "reviewStatus": "pending",
+        "convertedEventId": "",
+        "lastChecked": ""
+      }
+    ],
+    "actions": [
+      "**Sunnyvale:** No pending library rows — Sunnyvale Public Library is watchlist-only until `discover-sunnyvale.mjs` exists; verify Mini Yoga Club + FIT4MOM Las Palmas + library seeds.",
+      "**Sunnyvale library:** No automated Sunnyvale branch scraper — add `discover-sunnyvale.mjs` or keep `build-launch-staging.mjs` series seeds current.",
+      "**Parent & Me:** Re-check FIT4MOM weekly graphic (Mondays), Marti Foster, Music Together semester row.",
+      "**Seasonal drive picks:** Editorial farms/haunts live in `seasonal*DriveEvents.ts` — not library scrapers.",
+      "**Core cities only in regular discovery:** Events outside Palo Alto / Los Altos / Mountain View belong in Seasonal → Worth a Little Drive until a city landing justifies a scraper."
+    ]
+  },
+  "watchlistUpdatedAt": "2026-10-20"
+}

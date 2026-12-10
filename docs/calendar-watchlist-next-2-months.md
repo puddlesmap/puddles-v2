@@ -1,27 +1,26 @@
 # Expansion discovery lookahead
 
-Window: **2026-12-03 → 2027-03-03** (90 days)
+Window: **2026-12-09 → 2027-03-09** (90 days)
 
-Generated 2026-12-03T17:02:11.480Z
+Generated 2026-12-10T05:24:16.980Z
 
 ## Launch expansion targets
 
 | Target | In window (discovery queue) | Pending review | On live catalog |
 |--------|----------------------------|----------------|-----------------|
-| **Sunnyvale** (new city) | 1 | 0 | 21 |
-| **Parent & Me** (new type) | 0 | 0 | 2 |
-| **Festivals & Community** (new type) | 17 | 3 | 23 |
+| **Sunnyvale** (new city) | 0 | 0 | 16 |
+| **Parent & Me** (new type) | 0 | 0 | 1 |
+| **Festivals & Community** (new type) | 9 | 3 | 19 |
 
 ## By city (discovery queue, in window)
 
 | City | Total | New for review |
 |------|-------|----------------|
-| Palo Alto | 57 | 21 |
-| Mountain View | 53 | 19 |
-| Los Altos | 20 | 1 |
-| Oakland | 3 | 1 |
-| San Carlos | 3 | 2 |
-| Sunnyvale | 1 | 0 |
+| Mountain View | 56 | 26 |
+| Palo Alto | 46 | 23 |
+| Los Altos | 18 | 2 |
+| Oakland | 2 | 1 |
+| San Carlos | 2 | 2 |
 | San Francisco | 1 | 0 |
 | Sausalito | 1 | 1 |
 
@@ -29,14 +28,13 @@ Generated 2026-12-03T17:02:11.480Z
 
 | Type | Count |
 |------|-------|
-| Stories | 92 |
-| Festivals & Community | 17 |
-| Build & Explore | 14 |
-| Outdoor | 14 |
+| Stories | 91 |
+| Outdoor | 13 |
+| Build & Explore | 12 |
+| Festivals & Community | 9 |
 | Music & Movement | 7 |
-| Other | 6 |
-| Arts & Crafts | 5 |
-| Social & Play | 1 |
+| Arts & Crafts | 4 |
+| Other | 4 |
 
 ## Sunnyvale — pending review
 

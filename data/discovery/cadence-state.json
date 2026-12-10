@@ -1,17 +1,17 @@
 {
   "windows": {
     "0-30": {
-      "lastSuccess": "2026-12-03"
+      "lastSuccess": "2026-12-09"
     },
     "31-60": {
-      "lastSuccess": "2026-12-03"
+      "lastSuccess": "2026-12-09"
     },
     "61-90": {
-      "lastSuccess": "2026-12-03"
+      "lastSuccess": "2026-12-09"
     }
   },
   "lastRun": {
-    "date": "2026-12-03",
+    "date": "2026-12-09",
     "days": 90,
     "full": true,
     "scanned": [
