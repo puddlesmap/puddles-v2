@@ -124,7 +124,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "baby-storytime-mountain-view-public-library-2026-07-01-10-30",
@@ -561,7 +565,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "baby-storytime-mountain-view-public-library-2026-07-08-10-30",
@@ -1433,7 +1441,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "69fccf0ef89ee15800513441",
@@ -1741,7 +1753,11 @@
     "isPast": true,
     "isLive": false,
     "sheetTypesRaw": "Stories",
-    "tips": "For ages 2-5, no registration required."
+    "tips": "For ages 2-5, no registration required.",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "69a0b0f2b48451fc3c0563c6",
@@ -2616,7 +2632,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "68afa7b0022de53d00d27170",
@@ -3740,7 +3760,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "68afa7b0022de53d00d27171",
@@ -4680,7 +4704,10 @@
     "isPast": true,
     "isLive": false,
     "sheetTypesRaw": "Stories, Outdoor, Social & Play",
-    "tips": "Please bring a blanket for your baby."
+    "tips": "Please bring a blanket for your baby.",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "6a120e06c7d3cd58005b3761",
@@ -5082,7 +5109,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "68afa7b0022de53d00d27172",
@@ -5927,7 +5958,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "68afa7b0022de53d00d27173",
@@ -6085,7 +6120,11 @@
     "isPast": true,
     "isLive": false,
     "sheetTypesRaw": "Stories",
-    "tips": "For ages 2-5, no registration required."
+    "tips": "For ages 2-5, no registration required.",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "magical-bridge-storytime-magical-bridge-playground-at-rengstorff-park-2026-08-13-10-00",
@@ -6585,7 +6624,11 @@
     "status": "Expired",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "68afa7b0022de53d00d27174",
@@ -7054,7 +7097,11 @@
     "status": "Published",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-08-25",
@@ -7903,7 +7950,11 @@
     "status": "Published",
     "isPast": true,
     "isLive": false,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-01",
@@ -8590,7 +8641,10 @@
     "isPast": false,
     "isLive": true,
     "sheetTypesRaw": "Stories, Outdoor, Social & Play",
-    "tips": "Please bring a blanket for your baby."
+    "tips": "Please bring a blanket for your baby.",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "698e125a2a787a47a5e73be0",
@@ -8775,7 +8829,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-08",
@@ -9370,7 +9428,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "hebrew",
+      "english"
+    ]
   },
   {
     "id": "6a25aace2ea730c17ab5048a",
@@ -9852,7 +9914,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-14",
@@ -10007,7 +10072,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-15",
@@ -11047,7 +11116,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-22",
@@ -11552,7 +11625,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "japanese"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-25",
@@ -12102,7 +12178,12 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "mandarin",
+      "cantonese",
+      "english"
+    ]
   },
   {
     "id": "smart-start-babytime-mountain-view-public-library-2026-09-28-18-00",
@@ -12225,7 +12306,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-09-29",
@@ -12926,7 +13011,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-family-storytime-2026-10-03-698e125a2a787a47a5e73be4",
@@ -13279,7 +13367,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-10-06",
@@ -14237,7 +14329,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "japanese"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-10-12",
@@ -14303,7 +14398,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-family-storytime-2026-10-13-699f624cb0595799c09f6051",
@@ -14397,7 +14495,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-10-13",
@@ -15676,7 +15778,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-10-20",
@@ -16227,7 +16333,11 @@
     "lng": -122.0363,
     "status": "Published",
     "isPast": false,
-    "isLive": true
+    "isLive": true,
+    "languages": [
+      "hindi",
+      "english"
+    ]
   },
   {
     "id": "otto-family-club-autumn-senses-2026-10-22",
@@ -17002,7 +17112,11 @@
     "lng": -122.0363,
     "status": "Published",
     "isPast": false,
-    "isLive": true
+    "isLive": true,
+    "languages": [
+      "french",
+      "english"
+    ]
   },
   {
     "id": "smart-start-babytime-mountain-view-public-library-2026-10-26-18-00",
@@ -17128,7 +17242,11 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "sheetTypesRaw": "Stories"
+    "sheetTypesRaw": "Stories",
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "jeff-center-free-family-play-2026-10-27",
@@ -17800,7 +17918,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-09-03"
+    "verifiedDate": "2026-09-03",
+    "languages": [
+      "japanese"
+    ]
   },
   {
     "id": "disc-a-boo-tiful-downtown-halloween-2026-10-30-watchlist-dtla-halloween-2026-10-30",
@@ -17962,38 +18083,6 @@
     "isLive": true
   },
   {
-    "id": "halloween-on-cal-ave-2026-10-31",
-    "title": "Halloween on Cal Ave",
-    "description": "Listen to children’s music, get a face painted or a balloon, and see a police vehicle and a horse on the car-free blocks.",
-    "tips": "ticket|Free. No ticket.\ninfo|This Saturday is the Halloween edition of Thursday Live.\ninfo|Parking is in the Cal Ave lots and the garage at 350 Sherman.",
-    "venue": "California Avenue",
-    "address": "California Avenue between El Camino Real and Birch Street, Palo Alto, CA",
-    "city": "Palo Alto",
-    "date": "2026-10-31",
-    "startTime": "10:00",
-    "endTime": "13:00",
-    "ageRange": "All ages · Little ones welcome",
-    "ageMin": 0,
-    "ageMax": 5,
-    "types": [
-      "Festivals & Community"
-    ],
-    "categoryTags": [
-      "Festivals & Community"
-    ],
-    "cost": "Free",
-    "imageUrl": "/events/halloween-on-cal-ave-2026.jpg",
-    "eventUrl": "https://www.paloalto.gov/Events-Directory/City-Manager/Thursday-Live-on-Cal-Ave.-October-31",
-    "lat": 37.4262659,
-    "lng": -122.1417963,
-    "status": "Published",
-    "isSeasonal": true,
-    "isRegional": false,
-    "verifiedDate": "2026-10-28",
-    "isPast": false,
-    "isLive": true
-  },
-  {
     "id": "core-weekend-mv-library-halloween-trick-or-treat-2026-10-31",
     "title": "Halloween Trick-or-Treat",
     "description": "Collect non-food Halloween treats at stations around the library.",
@@ -18022,6 +18111,38 @@
     "isSeasonal": true,
     "isRegional": false,
     "verifiedDate": "2026-10-21",
+    "isPast": false,
+    "isLive": true
+  },
+  {
+    "id": "halloween-on-cal-ave-2026-10-31",
+    "title": "Halloween on Cal Ave",
+    "description": "Listen to children’s music, get a face painted or a balloon, and see a police vehicle and a horse on the car-free blocks.",
+    "tips": "ticket|Free. No ticket.\ninfo|This Saturday is the Halloween edition of Thursday Live.\ninfo|Parking is in the Cal Ave lots and the garage at 350 Sherman.",
+    "venue": "California Avenue",
+    "address": "California Avenue between El Camino Real and Birch Street, Palo Alto, CA",
+    "city": "Palo Alto",
+    "date": "2026-10-31",
+    "startTime": "10:00",
+    "endTime": "13:00",
+    "ageRange": "All ages · Little ones welcome",
+    "ageMin": 0,
+    "ageMax": 5,
+    "types": [
+      "Festivals & Community"
+    ],
+    "categoryTags": [
+      "Festivals & Community"
+    ],
+    "cost": "Free",
+    "imageUrl": "/events/halloween-on-cal-ave-2026.jpg",
+    "eventUrl": "https://www.paloalto.gov/Events-Directory/City-Manager/Thursday-Live-on-Cal-Ave.-October-31",
+    "lat": 37.4262659,
+    "lng": -122.1417963,
+    "status": "Published",
+    "isSeasonal": true,
+    "isRegional": false,
+    "verifiedDate": "2026-10-28",
     "isPast": false,
     "isLive": true
   },
@@ -19101,7 +19222,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-11-06"
+    "verifiedDate": "2026-11-06",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-family-storytime-2026-11-10-699f624cb0595799c09f6055",
@@ -20178,7 +20302,11 @@
     "lng": -122.0818,
     "status": "Published",
     "isPast": false,
-    "isLive": true
+    "isLive": true,
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "disc-music-movement-2026-11-18-6a3dbc0bfddb082f00fe14a4",
@@ -20855,7 +20983,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-11-06"
+    "verifiedDate": "2026-11-06",
+    "languages": [
+      "japanese"
+    ]
   },
   {
     "categoryTags": [
@@ -21456,7 +21587,12 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-11-06"
+    "verifiedDate": "2026-11-06",
+    "languages": [
+      "mandarin",
+      "cantonese",
+      "english"
+    ]
   },
   {
     "id": "disc-family-storytime-2026-12-01-699f624cb0595799c09f6058",
@@ -22455,7 +22591,10 @@
     "isPast": false,
     "isLive": true,
     "isSeasonal": false,
-    "isRegional": false
+    "isRegional": false,
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-family-storytime-2026-12-05-698e125a2a787a47a5e73bed",
@@ -22555,7 +22694,11 @@
     "isPast": false,
     "bestFor": "Families with a caregiver",
     "lat": 37.4629,
-    "lng": -122.1957
+    "lng": -122.1957,
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "categoryTags": [
@@ -23777,7 +23920,10 @@
     "isPast": false,
     "bestFor": "Families with a caregiver",
     "lat": 37.4629,
-    "lng": -122.1957
+    "lng": -122.1957,
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-lego-tuesdays-2026-12-08-68afa7b0022de53d00d27184",
@@ -24035,7 +24181,11 @@
     "lng": -122.0818,
     "status": "Published",
     "isPast": false,
-    "isLive": true
+    "isLive": true,
+    "languages": [
+      "mandarin",
+      "english"
+    ]
   },
   {
     "id": "disc-music-movement-2026-12-09-6a3dbc0bfddb082f00fe14a7",
@@ -24904,7 +25054,11 @@
     "isPast": false,
     "bestFor": "Families with a caregiver",
     "lat": 37.44,
-    "lng": -122.15
+    "lng": -122.15,
+    "languages": [
+      "russian",
+      "english"
+    ]
   },
   {
     "id": "family-fun-days-peninsula-jewish-community-center-2026-12-12-10-30",
@@ -25353,7 +25507,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-11-06"
+    "verifiedDate": "2026-11-06",
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "smcl-atherton-baby-bounce-storytime-with-stay-and-play-2026-12-14-12-00",
@@ -25549,7 +25706,10 @@
     "isPast": false,
     "bestFor": "Families with a caregiver",
     "lat": 37.4629,
-    "lng": -122.1957
+    "lng": -122.1957,
+    "languages": [
+      "asl"
+    ]
   },
   {
     "tips": "ticket|Registration required. Registration opens December 1.\ninfo|Standby seats may open at the start of the program. Arrive on time.",
@@ -25755,6 +25915,39 @@
     "lng": -122.15
   },
   {
+    "id": "sunnyvale-preschool-storytime-2026-12-16-11-00",
+    "title": "Preschool Storytime",
+    "description": "Join a preschool storytime with stories for ages 3–5 and their caregivers.",
+    "tips": "info|No registration — space is limited; doors close when the room is full.",
+    "venue": "Sunnyvale Public Library",
+    "room": "Program Room Half B",
+    "address": "665 W Olive Ave, Sunnyvale, CA 94086",
+    "city": "Sunnyvale",
+    "date": "2026-12-16",
+    "startTime": "11:00",
+    "endTime": "11:30",
+    "ageRange": "2–5",
+    "ageMin": 3,
+    "ageMax": 5,
+    "types": [
+      "Stories"
+    ],
+    "categoryTags": [
+      "Stories"
+    ],
+    "cost": "Free",
+    "imageUrl": "",
+    "imageKind": "fallback",
+    "eventUrl": "https://sunnyvale.libcal.com/event/14784038",
+    "verifiedDate": "2026-12-11",
+    "status": "Published",
+    "isLive": true,
+    "isPast": false,
+    "bestFor": "Preschoolers with a caregiver",
+    "lat": 37.3688,
+    "lng": -122.0363
+  },
+  {
     "id": "family-storytime-menlo-park-library-2026-12-17-10-15",
     "title": "Family Storytime",
     "description": "Share stories and join in with songs and movement at the library.",
@@ -25920,6 +26113,39 @@
     "isRegional": false,
     "isPast": false,
     "isLive": true
+  },
+  {
+    "id": "downtown-los-altos-holiday-market-2026-12-17-16-00",
+    "title": "Downtown Los Altos Holiday Market",
+    "description": "Meet Santa, hear live music, and stroll the evening market with local vendors on State Street.",
+    "tips": "info|Final Downtown Los Altos Holiday Market of the season · 50+ local vendors.",
+    "venue": "State Street Market",
+    "room": "",
+    "address": "170 State Street, Los Altos, CA 94022",
+    "city": "Los Altos",
+    "date": "2026-12-17",
+    "startTime": "16:00",
+    "endTime": "20:00",
+    "ageRange": "All ages",
+    "ageMin": 0,
+    "ageMax": 5,
+    "types": [
+      "Festivals & Community"
+    ],
+    "categoryTags": [
+      "Festivals & Community"
+    ],
+    "cost": "Free",
+    "imageUrl": "",
+    "imageKind": "fallback",
+    "eventUrl": "https://downtownlosaltos.org/event/holiday-market-2/",
+    "verifiedDate": "2026-12-11",
+    "status": "Published",
+    "isLive": true,
+    "isPast": false,
+    "bestFor": "Families with a caregiver",
+    "lat": 37.379,
+    "lng": -122.114
   },
   {
     "id": "disc-a-look-into-the-night-sky-with-astro-eve-2026-12-17-6ae3c3ad9b955d531f7ba1df",
@@ -26283,6 +26509,41 @@
     "lng": -122.15
   },
   {
+    "id": "popcorn-and-pajamas-belle-haven-2026-12-18-17-30",
+    "title": "Popcorn and Pajamas",
+    "description": "Watch The Grinch in holiday pajamas, make crafts, and share popcorn and hot cocoa together.",
+    "tips": "info|Wear holiday pajamas and bring a blanket and pillow.\ninfo|Inside the Event Hall at Belle Haven Community Campus.",
+    "venue": "Belle Haven Community Campus",
+    "room": "Event Hall",
+    "address": "100 Terminal Ave, Menlo Park, CA 94025",
+    "city": "Menlo Park",
+    "date": "2026-12-18",
+    "startTime": "17:30",
+    "endTime": "19:30",
+    "ageRange": "All ages",
+    "ageMin": 0,
+    "ageMax": 5,
+    "types": [
+      "Stories",
+      "Arts & Crafts"
+    ],
+    "categoryTags": [
+      "Stories",
+      "Arts & Crafts"
+    ],
+    "cost": "Free",
+    "imageUrl": "",
+    "imageKind": "fallback",
+    "eventUrl": "https://www.menlopark.gov/Citywide-calendar/Community-events/20261218-Popcorn-and-Pajamas",
+    "verifiedDate": "2026-12-11",
+    "status": "Published",
+    "isLive": true,
+    "isPast": false,
+    "bestFor": "Families with a caregiver",
+    "lat": 37.4789,
+    "lng": -122.1682
+  },
+  {
     "id": "core-weekend-playhouse-gingerbread-man-2026-12-19",
     "title": "Playhouse Series: The Gingerbread Man",
     "description": "Follow The Gingerbread Man in a storyteller-style performance with simple costumes, familiar characters, and opportunities for children to get up and move.",
@@ -26429,6 +26690,41 @@
     "bestFor": "Families with a caregiver",
     "lat": 37.44,
     "lng": -122.15
+  },
+  {
+    "id": "family-storytime-stay-and-play-atherton-2026-12-19-10-30",
+    "title": "Family Storytime With Stay and Play!",
+    "description": "Sing, move, and hear stories together, then stay to play and socialize in the children’s room.",
+    "tips": "info|Storytime for the first 30 minutes, then Stay and Play with caregivers.",
+    "venue": "Atherton Library",
+    "room": "Children’s Room",
+    "address": "2 Dinkelspiel Station Lane, Atherton, CA 94027",
+    "city": "Atherton",
+    "date": "2026-12-19",
+    "startTime": "10:30",
+    "endTime": "11:30",
+    "ageRange": "0–2, 2–5",
+    "ageMin": 0,
+    "ageMax": 5,
+    "types": [
+      "Stories",
+      "Social & Play"
+    ],
+    "categoryTags": [
+      "Stories",
+      "Social & Play"
+    ],
+    "cost": "Free",
+    "imageUrl": "",
+    "imageKind": "fallback",
+    "eventUrl": "https://smcl.bibliocommons.com/v2/events/6a97433c341bb11431ee69cf",
+    "verifiedDate": "2026-12-11",
+    "status": "Published",
+    "isLive": true,
+    "isPast": false,
+    "bestFor": "Families with a caregiver",
+    "lat": 37.463,
+    "lng": -122.196
   },
   {
     "categoryTags": [
@@ -27008,7 +27304,10 @@
     "status": "Published",
     "isPast": false,
     "isLive": true,
-    "verifiedDate": "2026-11-06"
+    "verifiedDate": "2026-11-06",
+    "languages": [
+      "japanese"
+    ]
   },
   {
     "id": "smcl-atherton-baby-bounce-storytime-with-stay-and-play-2026-12-21-12-00",
@@ -27277,7 +27576,10 @@
     "isPast": false,
     "bestFor": "Families with a caregiver",
     "lat": 37.4629,
-    "lng": -122.1957
+    "lng": -122.1957,
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-family-craft-pom-pom-photo-frames-2026-12-22-6a7d12d9be1482002986fdd2",
@@ -27890,7 +28192,10 @@
     "isPast": false,
     "bestFor": "Families with a caregiver",
     "lat": 37.44,
-    "lng": -122.15
+    "lng": -122.15,
+    "languages": [
+      "asl"
+    ]
   },
   {
     "id": "disc-lego-tuesdays-2026-12-29-68afa7b0022de53d00d27187",

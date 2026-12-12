@@ -35,10 +35,12 @@ import {
   sortEventsBySchedule,
   getBrowseActivityChipLabel,
   getBrowseAgeChipLabel,
+  collectAvailableEventLanguages,
   getBrowseLanguageChipLabel,
   getBrowseSeeUpcomingFilters,
   getResetBrowseFilters,
   isBrowseFiltersDefault,
+  shouldShowLanguageFilter,
   type BrowseFilters,
   type DiscoveryGate,
 } from '../utils/filters'
@@ -368,6 +370,35 @@ export function BrowsePage({
     return sortEventsBySchedule(base, new Date(), { forYmd: filterYmd })
   }, [browseFilters, pickedYmd, filterYmd, searchAnchor, coords, discoveryGate, resolveCatalog])
 
+  /** Language choices reflect the current pool ignoring the language filter itself. */
+  const availableLanguages = useMemo(() => {
+    const pool = filterBrowseEventList({
+      catalog: resolveCatalog(),
+      browse: { ...browseFilters, languages: [] },
+      discoveryGate,
+      pickedYmd,
+      searchAnchor,
+      coords,
+    })
+    return collectAvailableEventLanguages(pool)
+  }, [browseFilters, pickedYmd, searchAnchor, coords, discoveryGate, resolveCatalog])
+
+  const showLanguageFilter = shouldShowLanguageFilter(availableLanguages)
+
+  useEffect(() => {
+    const selected = browseFilters.languages ?? []
+    if (selected.length === 0) return
+    const next = selected.filter((id) => availableLanguages.includes(id))
+    if (next.length === selected.length) return
+    setBrowseFilters({ ...browseFilters, languages: next })
+  }, [availableLanguages, browseFilters, setBrowseFilters])
+
+  useEffect(() => {
+    if (showLanguageFilter) return
+    if (openPopover === 'language') setOpenPopover(null)
+    if (openSheet === 'language') setOpenSheet(null)
+  }, [showLanguageFilter, openPopover, openSheet])
+
   const getFilterSheetResultCount = useCallback(
     (draft: BrowseFilters, draftPickedYmd: string | null) =>
       filterBrowseEventList({
@@ -637,12 +668,16 @@ export function BrowsePage({
       label: getBrowseActivityChipLabel(browseFilters.types),
       active: browseFilters.types.length > 0,
     },
-    {
-      key: 'language' as const,
-      label: getBrowseLanguageChipLabel(browseFilters.languages ?? []),
-      active: (browseFilters.languages?.length ?? 0) > 0,
-      selectionCount: browseFilters.languages?.length ?? 0,
-    },
+    ...(showLanguageFilter
+      ? [
+          {
+            key: 'language' as const,
+            label: getBrowseLanguageChipLabel(browseFilters.languages ?? []),
+            active: (browseFilters.languages?.length ?? 0) > 0,
+            selectionCount: browseFilters.languages?.length ?? 0,
+          },
+        ]
+      : []),
   ]
 
   function handleWhereWhenWhere(key: WhereWhenCityValue) {
@@ -796,6 +831,7 @@ export function BrowsePage({
               pickedYmd={pickedYmd}
               onPickDate={setPickedYmd}
               onClearPickedDate={() => setPickedYmd(null)}
+              availableLanguages={availableLanguages}
             />
           </div>
           </div>
@@ -816,6 +852,7 @@ export function BrowsePage({
         onPickDate={setPickedYmd}
         onClearPickedDate={() => setPickedYmd(null)}
         getResultCount={getFilterSheetResultCount}
+        availableLanguages={availableLanguages}
       />
 
       {viewMode === 'map' && events.length > 0 && !awaitingNearby ? (

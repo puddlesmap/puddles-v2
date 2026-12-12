@@ -1,6 +1,9 @@
 /**
  * Browse language filter + card indicators.
  * Confirmed `event.languages` wins when set; otherwise infer lightly from title/description/tags.
+ *
+ * Mandarin vs Cantonese are separate options. Tag both only when the provider names both
+ * (e.g. "Mandarin/Cantonese"). Bare "Chinese" / 中文 infers Mandarin only.
  */
 
 export const BROWSE_LANGUAGE_OPTIONS = [
@@ -12,11 +15,18 @@ export const BROWSE_LANGUAGE_OPTIONS = [
     matchTokens: ['english'],
   },
   {
-    id: 'chinese',
-    label: 'Chinese 中文',
-    chipLabel: 'Chinese',
-    badge: '中文',
-    matchTokens: ['chinese', 'mandarin', 'cantonese', '中文', '中英', '雙語'],
+    id: 'mandarin',
+    label: 'Mandarin 普通话',
+    chipLabel: 'Mandarin',
+    badge: '中',
+    matchTokens: ['mandarin', 'chinese', '中文', '中英', '普通话', '普通話', '國語'],
+  },
+  {
+    id: 'cantonese',
+    label: 'Cantonese 廣東話',
+    chipLabel: 'Cantonese',
+    badge: '粵',
+    matchTokens: ['cantonese', '粵語', '广东话', '廣東話', '廣東'],
   },
   {
     id: 'spanish',
@@ -24,6 +34,49 @@ export const BROWSE_LANGUAGE_OPTIONS = [
     chipLabel: 'Spanish',
     badge: 'ES',
     matchTokens: ['spanish', 'español', 'espanol', 'bilingüe', 'bilingue'],
+  },
+  {
+    id: 'russian',
+    label: 'Russian Русский',
+    chipLabel: 'Russian',
+    badge: 'РУ',
+    matchTokens: ['russian', 'русский', 'русск'],
+  },
+  {
+    id: 'japanese',
+    label: 'Japanese 日本語',
+    chipLabel: 'Japanese',
+    badge: '日',
+    matchTokens: ['japanese', '日本語'],
+  },
+  {
+    id: 'hebrew',
+    label: 'Hebrew עברית',
+    chipLabel: 'Hebrew',
+    badge: 'עב',
+    matchTokens: ['hebrew', 'עברית'],
+  },
+  {
+    id: 'hindi',
+    label: 'Hindi हिन्दी',
+    chipLabel: 'Hindi',
+    badge: 'हि',
+    matchTokens: ['hindi', 'हिन्दी'],
+  },
+  {
+    id: 'french',
+    label: 'French Français',
+    chipLabel: 'French',
+    badge: 'FR',
+    matchTokens: ['french', 'français', 'francais'],
+  },
+  {
+    id: 'asl',
+    label: 'ASL',
+    chipLabel: 'ASL',
+    badge: 'ASL',
+    // Narrow tokens only — bare "asl" matches SCCLD accessibility boilerplate "(ex. ASL)".
+    matchTokens: ['asl for', 'baby sign', 'american sign language', 'signs and rhymes'],
   },
 ] as const
 
@@ -77,6 +130,27 @@ export function eventMatchesLanguageFilter(
   if (selected.length === 0) return true
   const eventLanguages = resolveEventLanguages(event)
   return selected.some((id) => eventLanguages.includes(id))
+}
+
+/**
+ * Languages present on at least one event, in filter-option order.
+ * Used to hide empty language filter choices.
+ */
+export function collectAvailableEventLanguages(
+  events: LanguageAwareCopy[],
+): EventLanguageId[] {
+  const present = new Set<EventLanguageId>()
+  for (const event of events) {
+    for (const id of resolveEventLanguages(event)) {
+      present.add(id)
+    }
+  }
+  return BROWSE_LANGUAGE_OPTIONS.map((option) => option.id).filter((id) => present.has(id))
+}
+
+/** Language chip/panel is useful only when a non-English program exists in the pool. */
+export function shouldShowLanguageFilter(available: EventLanguageId[]): boolean {
+  return available.some((id) => id !== 'english')
 }
 
 /**

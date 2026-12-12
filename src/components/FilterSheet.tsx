@@ -7,6 +7,7 @@ import { BrowseLocationOptions } from './filters/BrowseLocationOptions'
 import { BrowseDayOptions } from './filters/BrowseDayOptions'
 import { ActivityTypeFilterPills } from './filters/ActivityTypeFilterPills'
 import { LanguageFilterOptions } from './filters/LanguageFilterOptions'
+import type { EventLanguageId } from '../utils/eventLanguages'
 import { trackBrowseFiltersApplied, trackCitySelected } from '../utils/analytics'
 
 const TIME_OPTIONS: { key: TimeFilter; label: string; sub: string }[] = [
@@ -58,6 +59,8 @@ interface FilterSheetProps {
   applyLabel?: string
   /** Noun for the default apply label, e.g. “activities” → “Show 12 activities”. */
   resultsNoun?: string
+  /** Languages with ≥1 matching event in the current browse pool. */
+  availableLanguages?: EventLanguageId[]
 }
 
 export function FilterSheet({
@@ -77,6 +80,7 @@ export function FilterSheet({
   getResultCount,
   applyLabel,
   resultsNoun = 'results',
+  availableLanguages,
 }: FilterSheetProps) {
   const [draft, setDraft] = useState(filters)
   const [draftPickedYmd, setDraftPickedYmd] = useState<string | null>(pickedYmd)
@@ -289,6 +293,7 @@ export function FilterSheet({
             <LanguageFilterOptions
               selected={draft.languages ?? []}
               onChange={(languages) => setDraft({ ...draft, languages })}
+              availableLanguages={availableLanguages}
             />
           )}
         </div>

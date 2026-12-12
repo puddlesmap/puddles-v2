@@ -23,14 +23,16 @@ import {
 import { eventMatchesPickedYmd } from './pickedDate'
 import { NEARBY_RADIUS_MILES, filterEventsByRadius } from './geo'
 import {
+  collectAvailableEventLanguages,
   eventMatchesLanguageFilter,
   getBrowseLanguageChipLabel,
+  shouldShowLanguageFilter,
   type EventLanguageId,
 } from './eventLanguages'
 
 export type { AgeFilter }
 export type { EventLanguageId }
-export { getBrowseLanguageChipLabel }
+export { collectAvailableEventLanguages, getBrowseLanguageChipLabel, shouldShowLanguageFilter }
 
 export interface BrowseFilters {
   city: string

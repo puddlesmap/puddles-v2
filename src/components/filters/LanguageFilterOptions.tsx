@@ -8,13 +8,24 @@ interface LanguageFilterOptionsProps {
   onChange: (languages: EventLanguageId[]) => void
   /** Compact list rows for popover / sheet (default). */
   variant?: 'list' | 'pills'
+  /**
+   * When set, only these languages are listed (still in catalog option order).
+   * Omit to show the full option list.
+   */
+  availableLanguages?: EventLanguageId[]
 }
 
 export function LanguageFilterOptions({
   selected,
   onChange,
   variant = 'list',
+  availableLanguages,
 }: LanguageFilterOptionsProps) {
+  const options =
+    availableLanguages == null
+      ? BROWSE_LANGUAGE_OPTIONS
+      : BROWSE_LANGUAGE_OPTIONS.filter((option) => availableLanguages.includes(option.id))
+
   function toggle(id: EventLanguageId) {
     onChange(
       selected.includes(id) ? selected.filter((value) => value !== id) : [...selected, id],
@@ -24,7 +35,7 @@ export function LanguageFilterOptions({
   if (variant === 'pills') {
     return (
       <div className="pill-wrap">
-        {BROWSE_LANGUAGE_OPTIONS.map((option) => {
+        {options.map((option) => {
           const isSelected = selected.includes(option.id)
           return (
             <button
@@ -53,7 +64,7 @@ export function LanguageFilterOptions({
       >
         <span>Any language</span>
       </button>
-      {BROWSE_LANGUAGE_OPTIONS.map((option) => {
+      {options.map((option) => {
         const isSelected = selected.includes(option.id)
         return (
           <button
