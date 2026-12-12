@@ -89,6 +89,35 @@ export function mapSaveForClient(row) {
   }
 }
 
+/**
+ * Sync responses must include tombstones so other devices can drop hearts.
+ * Admin / reminder UIs keep using mapSaveForClient (active-only).
+ */
+export function mapSaveForSync(row) {
+  if (!row?.eventId) return null
+  if (isActiveSave(row)) {
+    return {
+      eventId: row.eventId,
+      savedAt: row.savedAt,
+      ...(row.reminderEnabled ? { reminderEnabled: true } : {}),
+    }
+  }
+  if (!row.removedAt) return null
+  return {
+    eventId: row.eventId,
+    savedAt: row.savedAt,
+    removedAt: row.removedAt,
+  }
+}
+
+export function listUserSavesForSync(state, userId) {
+  if (!userId) return []
+  return (state?.savedEvents || [])
+    .filter((row) => row?.userId === userId && row?.eventId)
+    .map(mapSaveForSync)
+    .filter(Boolean)
+}
+
 export function mergeSaveRow(existing, incoming) {
   if (!existing) {
     const next = {
@@ -105,10 +134,40 @@ export function mergeSaveRow(existing, incoming) {
     return next
   }
 
-  const savedAt = earlierIso(existing.savedAt, incoming.savedAt) || incoming.savedAt
+  const earliestSavedAt = earlierIso(existing.savedAt, incoming.savedAt) || incoming.savedAt
   const reSaved = !incoming.removedAt
   if (reSaved) {
-    const next = { userId: existing.userId, eventId: existing.eventId, savedAt }
+    // Stale devices may still send an active row after another device removed it.
+    // Resurrect only when the incoming save is strictly newer than the tombstone.
+    if (existing.removedAt && !isActiveSave(existing)) {
+      if (!(incoming.savedAt && existing.removedAt && incoming.savedAt > existing.removedAt)) {
+        return {
+          userId: existing.userId,
+          eventId: existing.eventId,
+          savedAt: earliestSavedAt,
+          removedAt: existing.removedAt,
+          ...(existing.reminderLastSentForYmd
+            ? { reminderLastSentForYmd: existing.reminderLastSentForYmd }
+            : {}),
+        }
+      }
+      // Use the re-save timestamp so peer clients can apply this active over their tombstones.
+      const next = {
+        userId: existing.userId,
+        eventId: existing.eventId,
+        savedAt: incoming.savedAt || earliestSavedAt,
+      }
+      if (incoming.reminderEnabled) {
+        next.reminderEnabled = true
+        next.reminderConsentAt = incoming.reminderConsentAt || new Date().toISOString()
+        next.reminderConsentVersion = incoming.reminderConsentVersion || REMINDER_CONSENT_VERSION
+      }
+      if (existing.reminderLastSentForYmd) {
+        next.reminderLastSentForYmd = existing.reminderLastSentForYmd
+      }
+      return next
+    }
+    const next = { userId: existing.userId, eventId: existing.eventId, savedAt: earliestSavedAt }
     const reminderEnabled =
       incoming.reminderEnabled === true
         ? true
@@ -126,9 +185,45 @@ export function mergeSaveRow(existing, incoming) {
     return next
   }
   const removedAt = laterIso(existing.removedAt, incoming.removedAt)
-  const next = { userId: existing.userId, eventId: existing.eventId, savedAt }
+  const next = { userId: existing.userId, eventId: existing.eventId, savedAt: earliestSavedAt }
   if (removedAt) next.removedAt = removedAt
   return next
+}
+
+function saveRowFingerprint(row) {
+  return [
+    String(row?.eventId || ''),
+    String(row?.savedAt || ''),
+    String(row?.removedAt || ''),
+    row?.reminderEnabled === true ? '1' : '0',
+  ].join('\t')
+}
+
+/** Stable fingerprint of one user's save rows (including tombstones). */
+export function userSavesFingerprint(state, userId) {
+  return (state?.savedEvents || [])
+    .filter((row) => row?.userId === userId && row?.eventId)
+    .map(saveRowFingerprint)
+    .sort()
+    .join('\n')
+}
+
+function parentPersistFingerprint(parent) {
+  if (!parent) return ''
+  return [
+    String(parent.userId || ''),
+    String(parent.email || ''),
+    String(parent.emailVerifiedAt || ''),
+    parent.remindersGloballyEnabled === false ? '0' : '1',
+  ].join('\t')
+}
+
+function newsletterLinkFingerprint(state, email) {
+  return (state?.newsletter || [])
+    .filter((row) => row?.email === email)
+    .map((row) => `${row.email}\t${row.userId || ''}\t${row.status || ''}`)
+    .sort()
+    .join('\n')
 }
 
 export function upsertSaves(state, userId, saves) {
@@ -217,9 +312,7 @@ export function continueWithEmail(state, input, now = new Date().toISOString()) 
   const verified = Boolean(parent.emailVerifiedAt)
   if (verified) next = linkNewsletterToParent(next, parent)
 
-  const activeSaves = verified
-    ? (next.savedEvents || []).filter((row) => row.userId === parent.userId && isActiveSave(row))
-    : []
+  const saves = verified ? listUserSavesForSync(next, parent.userId) : []
 
   return {
     ok: true,
@@ -227,7 +320,7 @@ export function continueWithEmail(state, input, now = new Date().toISOString()) 
     userId: parent.userId,
     email,
     emailVerified: verified,
-    saves: activeSaves.map(mapSaveForClient).filter(Boolean),
+    saves,
     remindersGloballyEnabled: parent.remindersGloballyEnabled !== false,
   }
 }
@@ -239,10 +332,11 @@ export function upsertClerkParent(state, input, now = new Date().toISOString()) 
     return { ok: false, error: 'Missing Clerk user.', status: 400 }
   }
 
-  let parent = findParentById(state, userId) || findParentByEmail(state, email)
+  const beforeParent = findParentById(state, userId) || findParentByEmail(state, email)
   const previousUserId =
-    parent?.userId && parent.userId !== userId ? parent.userId : null
-  if (!parent) {
+    beforeParent?.userId && beforeParent.userId !== userId ? beforeParent.userId : null
+  let parent
+  if (!beforeParent) {
     parent = {
       userId,
       email,
@@ -253,10 +347,10 @@ export function upsertClerkParent(state, input, now = new Date().toISOString()) 
     }
   } else {
     parent = {
-      ...parent,
+      ...beforeParent,
       userId,
       email,
-      emailVerifiedAt: parent.emailVerifiedAt || now,
+      emailVerifiedAt: beforeParent.emailVerifiedAt || now,
       lastSeenAt: now,
     }
   }
@@ -265,18 +359,28 @@ export function upsertClerkParent(state, input, now = new Date().toISOString()) 
   if (previousUserId) next = reassignSavesUserId(next, previousUserId, userId)
   next = upsertSaves(next, userId, input?.saves)
   next = linkNewsletterToParent(next, parent)
-  const activeSaves = (next.savedEvents || []).filter(
-    (row) => row.userId === userId && isActiveSave(row),
-  )
-  return {
+  const response = {
     ok: true,
-    state: next,
     userId,
     email,
     emailVerified: true,
-    saves: activeSaves.map(mapSaveForClient).filter(Boolean),
+    saves: listUserSavesForSync(next, userId),
     remindersGloballyEnabled: parent.remindersGloballyEnabled !== false,
   }
+
+  // No-op sync: skip blob write and do not bump lastSeenAt when nothing persisted changed.
+  if (
+    beforeParent &&
+    !previousUserId &&
+    userSavesFingerprint(state, userId) === userSavesFingerprint(next, userId) &&
+    parentPersistFingerprint(beforeParent) ===
+      parentPersistFingerprint({ ...parent, lastSeenAt: beforeParent.lastSeenAt }) &&
+    newsletterLinkFingerprint(state, email) === newsletterLinkFingerprint(next, email)
+  ) {
+    return response
+  }
+
+  return { ...response, state: next }
 }
 
 export function setSaveReminder(state, input, now = new Date().toISOString()) {
@@ -325,9 +429,6 @@ export function setSaveReminder(state, input, now = new Date().toISOString()) {
     next = replaceParent(next, { ...parent, remindersGloballyEnabled: true, lastSeenAt: now })
   }
 
-  const activeSaves = (next.savedEvents || []).filter(
-    (row) => row.userId === userId && isActiveSave(row),
-  )
   const nextParent = findParentById(next, userId)
   return {
     ok: true,
@@ -335,7 +436,7 @@ export function setSaveReminder(state, input, now = new Date().toISOString()) {
     userId,
     email: nextParent?.email,
     emailVerified: Boolean(nextParent?.emailVerifiedAt),
-    saves: activeSaves.map(mapSaveForClient).filter(Boolean),
+    saves: listUserSavesForSync(next, userId),
     remindersGloballyEnabled: nextParent?.remindersGloballyEnabled !== false,
   }
 }
@@ -358,9 +459,16 @@ export function syncSaves(state, input, now = new Date().toISOString()) {
   const parent = findParentById(state, userId)
   if (!parent) return { ok: false, error: 'Unknown parent.', status: 404 }
 
-  let next = replaceParent(state, { ...parent, lastSeenAt: now })
-  next = upsertSaves(next, userId, input?.saves)
-  return { ok: true, state: next, userId }
+  const next = upsertSaves(state, userId, input?.saves)
+  if (userSavesFingerprint(state, userId) === userSavesFingerprint(next, userId)) {
+    return { ok: true, userId }
+  }
+
+  return {
+    ok: true,
+    state: replaceParent(next, { ...parent, lastSeenAt: now }),
+    userId,
+  }
 }
 
 export function subscribeNewsletter(state, input, now = new Date().toISOString()) {

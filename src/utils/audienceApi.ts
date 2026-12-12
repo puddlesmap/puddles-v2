@@ -4,6 +4,7 @@ import type {
   AudienceSavePayload,
   NewsletterSignupSource,
 } from '../types/audience'
+import { missingClerkTokenResult, resolveClerkSessionToken } from './audienceSessionToken.mjs'
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   try {
@@ -21,10 +22,29 @@ function asContinue(body: Record<string, unknown>, ok: boolean): AudienceContinu
     email: typeof body.email === 'string' ? body.email : undefined,
     emailVerified: Boolean(body.emailVerified),
     saves: Array.isArray(body.saves)
-      ? body.saves.filter(
-          (row): row is { eventId: string; savedAt: string } =>
-            Boolean(row && typeof row === 'object' && typeof (row as { eventId?: unknown }).eventId === 'string'),
-        )
+      ? body.saves
+          .filter(
+            (row): row is { eventId: string; savedAt?: string; removedAt?: string; reminderEnabled?: boolean } =>
+              Boolean(
+                row &&
+                  typeof row === 'object' &&
+                  typeof (row as { eventId?: unknown }).eventId === 'string',
+              ),
+          )
+          .map((row) => {
+            const savedAt =
+              typeof row.savedAt === 'string' && row.savedAt
+                ? row.savedAt
+                : new Date().toISOString()
+            const removedAt =
+              typeof row.removedAt === 'string' && row.removedAt ? row.removedAt : undefined
+            return {
+              eventId: row.eventId,
+              savedAt,
+              ...(removedAt ? { removedAt } : {}),
+              ...(row.reminderEnabled === true ? { reminderEnabled: true as const } : {}),
+            }
+          })
       : [],
   }
 }
@@ -111,14 +131,9 @@ export async function syncClerkAudienceSaves(input: {
   getToken: (options?: { skipCache?: boolean }) => Promise<string | null>
 }): Promise<AudienceContinueResponse> {
   // Prefer a fresh token — cached session JWTs expire while the UI still looks signed in.
-  let token = await input.getToken({ skipCache: true })
-  if (!token) token = await input.getToken()
+  const token = await resolveClerkSessionToken(input.getToken)
   if (!token) {
-    return {
-      ok: false,
-      error: 'No Clerk session token on this device — try Sign out, then Log in again.',
-      saves: [],
-    }
+    return missingClerkTokenResult()
   }
   const response = await fetch('/api/audience', {
     method: 'POST',
