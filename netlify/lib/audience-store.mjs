@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { connectLambda, getStore, setEnvironmentContext } from '@netlify/blobs'
+import { connectLambda, getDeployStore, getStore, setEnvironmentContext } from '@netlify/blobs'
 function onNetlifyRuntime() {
   const cwd = process.cwd()
   if (cwd === '/var/task' || cwd.startsWith('/var/task/')) return true
@@ -14,9 +14,8 @@ import {
   consumeLoginToken,
   continueWithEmail,
   emptyAudience,
-  isActiveSave,
   issueLoginToken,
-  mapSaveForClient,
+  listUserSavesForSync,
   setNewsletterProviderContactId,
   setSaveReminder,
   subscribeNewsletter,
@@ -71,6 +70,17 @@ export function audienceConsistency(context) {
 }
 
 /**
+ * CAS / mutation reads: request strong only when the runtime can actually serve it.
+ * Deploy Preview and edge-only contexts lack `uncachedEdgeURL`; forcing strong fails with:
+ * "Netlify Blobs has failed to perform a read using strong consistency…"
+ */
+export function mutationConsistency(context = readBlobContext()) {
+  if (context?.uncachedEdgeURL || context?.uncachedURL || context?.uncached_url) return 'strong'
+  if (context?.apiURL) return 'strong'
+  return 'eventual'
+}
+
+/**
  * Prefer per-request Lambda Blobs credentials when present.
  *
  * A site-env `NETLIFY_BLOBS_CONTEXT` can go stale ("Failed to decode token: Token
@@ -108,6 +118,36 @@ function useFileStore() {
   return !onNetlifyRuntime()
 }
 
+/**
+ * Site-scoped getStore('audience') is shared by production AND Deploy Previews.
+ * Non-production contexts must use getDeployStore so preview QA cannot rewrite live saves.
+ *
+ * Important: Netlify Functions sometimes omit CONTEXT at runtime. Empty CONTEXT used to
+ * fall through to getStore and write production — detect preview hosts as a backup.
+ * @see https://www.netlify.com/knowledge-base/why-your-deploy-preview-can-delete-netlify-blobs-data/
+ */
+export function useDeployScopedAudienceStore(env = process.env) {
+  const context = String(env.CONTEXT || '').trim().toLowerCase()
+  if (context === 'production') return false
+  if (context === 'deploy-preview' || context === 'branch-deploy' || context === 'dev') {
+    return true
+  }
+
+  const urls = [env.URL, env.DEPLOY_URL, env.DEPLOY_PRIME_URL, env.SITE_URL]
+    .filter(Boolean)
+    .map((value) => String(value).toLowerCase())
+  const joined = urls.join(' ')
+  if (joined.includes('deploy-preview') || /--[\w-]+\.netlify\.app/.test(joined)) {
+    return true
+  }
+  // Custom production domain → shared store. Unknown Netlify runtime → isolate (safe default).
+  if (joined.includes('puddlesmap.com') && !joined.includes('netlify.app')) return false
+  if (env.NETLIFY === 'true' || env.AWS_LAMBDA_FUNCTION_NAME || env.LAMBDA_TASK_ROOT) {
+    return context !== 'production'
+  }
+  return false
+}
+
 function blobsErrorMessage(error) {
   const message = error instanceof Error ? error.message : String(error || 'Audience storage failed.')
   if (/token expired|failed to decode token/i.test(message)) {
@@ -120,10 +160,17 @@ function blobsErrorMessage(error) {
   return message
 }
 
+function openAudienceBlobStore(consistency) {
+  if (useDeployScopedAudienceStore()) {
+    return getDeployStore({ name: 'audience', consistency })
+  }
+  return getStore({ name: 'audience', consistency })
+}
+
 function openBlobStore() {
   const consistency = audienceConsistency(readBlobContext())
   try {
-    return { store: getStore({ name: 'audience', consistency }), consistency }
+    return { store: openAudienceBlobStore(consistency), consistency }
   } catch (error) {
     throw new Error(blobsErrorMessage(error))
   }
@@ -181,12 +228,23 @@ function audiencePayload(state) {
   }
 }
 
-async function readBlobState(store, consistency) {
+/**
+ * @param {import('@netlify/blobs').Store} store
+ * @param {'strong' | 'eventual'} consistency
+ * @param {{ allowEventualFallback?: boolean }} [options]
+ */
+async function readBlobState(store, consistency, options = {}) {
+  const allowEventualFallback = options.allowEventualFallback !== false
   try {
     return await withTimeout(store.getWithMetadata('state', { type: 'json', consistency }), 8000)
   } catch (error) {
-    // Strong reads need uncachedEdgeURL; fall back so admin is not stuck empty.
-    if (consistency === 'strong' && !/token expired|failed to decode token/i.test(String(error))) {
+    // Admin/session reads may fall back so the UI is not stuck empty.
+    // Mutation CAS must never fall back — eventual etags cause false conflicts.
+    if (
+      allowEventualFallback &&
+      consistency === 'strong' &&
+      !/token expired|failed to decode token/i.test(String(error))
+    ) {
       console.error('[audience] Strong blob read failed; retrying eventual', error)
       return withTimeout(store.getWithMetadata('state', { type: 'json', consistency: 'eventual' }), 8000)
     }
@@ -194,12 +252,37 @@ async function readBlobState(store, consistency) {
   }
 }
 
-async function readState() {
+/**
+ * @param {{ forMutation?: boolean }} [options]
+ * forMutation: prefer strong CAS when available; never request strong without uncachedEdgeURL/apiURL.
+ */
+export async function readState(options = {}) {
+  const forMutation = options.forMutation === true
   if (useFileStore()) {
     return { state: fileReadState(), etag: null, backend: 'file', store: null }
   }
+
+  if (forMutation) {
+    const consistency = mutationConsistency()
+    let store
+    try {
+      store = openAudienceBlobStore(consistency)
+    } catch (error) {
+      throw new Error(blobsErrorMessage(error))
+    }
+    // Do not fall back across consistency modes mid-CAS (mixed etags). Pick one mode above.
+    const saved = await readBlobState(store, consistency, { allowEventualFallback: false })
+    if (!saved) return { state: emptyAudience(), etag: null, backend: 'blobs', store }
+    return {
+      state: { ...emptyAudience(), ...(saved.data || {}) },
+      etag: saved.etag || null,
+      backend: 'blobs',
+      store,
+    }
+  }
+
   const { store, consistency } = openBlobStore()
-  const saved = await readBlobState(store, consistency)
+  const saved = await readBlobState(store, consistency, { allowEventualFallback: true })
   if (!saved) return { state: emptyAudience(), etag: null, backend: 'blobs', store }
   return {
     state: { ...emptyAudience(), ...(saved.data || {}) },
@@ -209,7 +292,7 @@ async function readState() {
   }
 }
 
-async function writeState(loaded, state) {
+export async function writeState(loaded, state) {
   const payload = audiencePayload(state)
   if (loaded.backend !== 'blobs') {
     fileWriteState(payload)
@@ -230,23 +313,59 @@ function withWriteLock(fn) {
   return run
 }
 
-/** @param {(state: ReturnType<typeof emptyAudience>) => AudienceMutation} apply */
-async function mutate(apply) {
-  return withWriteLock(async () => {
-    for (let attempt = 0; attempt < 4; attempt += 1) {
-      const loaded = await readState()
-      const result = apply(loaded.state)
-      if (!result?.ok) return result
-      if (!result.state) return result
-      const modified = await writeState(loaded, result.state)
-      if (modified) return result
+/**
+ * Bounded compare-and-swap: re-read before every write attempt.
+ * Exported for regression tests with injected IO.
+ *
+ * @param {{
+ *   read: () => Promise<{ state: object, etag?: string | null, backend?: string, store?: unknown }>,
+ *   write: (loaded: object, state: object) => Promise<boolean>,
+ *   apply: (state: object) => AudienceMutation,
+ *   maxAttempts?: number,
+ * }} io
+ */
+export async function runAudienceCompareAndSwap(io) {
+  const maxAttempts = typeof io.maxAttempts === 'number' ? io.maxAttempts : 4
+  let lastReadError = null
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    let loaded
+    try {
+      loaded = await io.read()
+      lastReadError = null
+    } catch (error) {
+      lastReadError = error
+      continue
     }
+    const result = io.apply(loaded.state)
+    if (!result?.ok) return result
+    if (!result.state) return result
+    const modified = await io.write(loaded, result.state)
+    if (modified) return result
+  }
+  if (lastReadError) {
     return {
       ok: false,
-      error: 'Audience list was updated at the same time. Try again.',
+      error: lastReadError instanceof Error ? lastReadError.message : String(lastReadError),
       status: 503,
     }
-  })
+  }
+  return {
+    ok: false,
+    error: 'Audience list was updated at the same time. Try again.',
+    status: 503,
+  }
+}
+
+/** @param {(state: ReturnType<typeof emptyAudience>) => AudienceMutation} apply */
+async function mutate(apply) {
+  return withWriteLock(() =>
+    runAudienceCompareAndSwap({
+      read: () => readState({ forMutation: true }),
+      write: writeState,
+      apply,
+      maxAttempts: 4,
+    }),
+  )
 }
 
 /** @returns {Promise<AudienceMutation>} */
@@ -347,16 +466,12 @@ export async function readParentSessionView(userId) {
   const { state } = await readState()
   const parent = (state.parents || []).find((row) => row.userId === userId)
   if (!parent?.emailVerifiedAt) return { ok: false, error: 'Not signed in.', status: 401 }
-  const saves = (state.savedEvents || [])
-    .filter((row) => row.userId === userId && isActiveSave(row))
-    .map(mapSaveForClient)
-    .filter(Boolean)
   return {
     ok: true,
     userId: parent.userId,
     email: parent.email,
     emailVerified: true,
-    saves,
+    saves: listUserSavesForSync(state, userId),
     remindersGloballyEnabled: parent.remindersGloballyEnabled !== false,
   }
 }

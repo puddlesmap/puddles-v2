@@ -2,9 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   emptyAudience,
+  mergeSaveRow,
   reassignSavesUserId,
+  syncSaves,
   upsertClerkParent,
   buildAudienceRows,
+  isActiveSave,
 } from '../src/utils/audienceCore.mjs'
 
 test('upsertClerkParent creates a verified parent and stores saves', () => {
@@ -81,3 +84,101 @@ test('reassignSavesUserId merges overlapping event ids', () => {
   assert.equal(a.reminderEnabled, true)
   assert.equal(a.savedAt, '2026-01-01T00:00:00.000Z')
 })
+
+test('upsertClerkParent no-op omits state and preserves lastSeenAt', () => {
+  const seeded = upsertClerkParent(emptyAudience(), {
+    userId: 'user_clerk_noop',
+    email: 'noop@example.com',
+    saves: [{ eventId: 'storytime', savedAt: '2026-11-01T12:00:00.000Z' }],
+  })
+  assert.equal(seeded.ok, true)
+  assert.ok(seeded.state)
+  const lastSeenAt = seeded.state.parents[0].lastSeenAt
+
+  const again = upsertClerkParent(seeded.state, {
+    userId: 'user_clerk_noop',
+    email: 'noop@example.com',
+    saves: [{ eventId: 'storytime', savedAt: '2026-11-01T12:00:00.000Z' }],
+  })
+  assert.equal(again.ok, true)
+  assert.equal('state' in again && again.state != null, false)
+  assert.equal(seeded.state.parents[0].lastSeenAt, lastSeenAt)
+  assert.equal(again.saves.length, 1)
+})
+
+test('syncSaves no-op omits state when payload unchanged', () => {
+  const seeded = upsertClerkParent(emptyAudience(), {
+    userId: 'user_sync',
+    email: 'sync@example.com',
+    saves: [{ eventId: 'farm', savedAt: '2026-11-01T00:00:00.000Z' }],
+  })
+  const result = syncSaves(seeded.state, {
+    userId: 'user_sync',
+    saves: [{ eventId: 'farm', savedAt: '2026-11-01T00:00:00.000Z' }],
+  })
+  assert.equal(result.ok, true)
+  assert.equal(result.state, undefined)
+})
+
+test('mergeSaveRow keeps tombstone when stale device sends older active row', () => {
+  const existing = {
+    userId: 'u1',
+    eventId: 'evt',
+    savedAt: '2026-11-01T00:00:00.000Z',
+    removedAt: '2026-11-10T00:00:00.000Z',
+  }
+  const merged = mergeSaveRow(existing, {
+    userId: 'u1',
+    eventId: 'evt',
+    savedAt: '2026-11-01T00:00:00.000Z',
+  })
+  assert.equal(merged.removedAt, '2026-11-10T00:00:00.000Z')
+  assert.equal(isActiveSave(merged), false)
+})
+
+test('mergeSaveRow resurrects when re-save is newer than removedAt', () => {
+  const existing = {
+    userId: 'u1',
+    eventId: 'evt',
+    savedAt: '2026-11-01T00:00:00.000Z',
+    removedAt: '2026-11-10T00:00:00.000Z',
+  }
+  const merged = mergeSaveRow(existing, {
+    userId: 'u1',
+    eventId: 'evt',
+    savedAt: '2026-11-11T00:00:00.000Z',
+  })
+  assert.equal(merged.removedAt, undefined)
+  assert.equal(isActiveSave(merged), true)
+  // Re-save timestamp must win so peer devices can clear their tombstones.
+  assert.equal(merged.savedAt, '2026-11-11T00:00:00.000Z')
+})
+
+test('upsertClerkParent does not resurrect from stale active payload', () => {
+  const removed = upsertClerkParent(emptyAudience(), {
+    userId: 'user_tomb',
+    email: 'tomb@example.com',
+    saves: [
+      {
+        eventId: 'pumpkin',
+        savedAt: '2026-11-01T00:00:00.000Z',
+        removedAt: '2026-11-12T00:00:00.000Z',
+      },
+    ],
+  })
+  assert.equal(removed.saves.length, 1)
+  assert.equal(removed.saves[0].removedAt, '2026-11-12T00:00:00.000Z')
+  assert.equal(buildAudienceRows(removed.state)[0].savedCount, 0)
+
+  const stale = upsertClerkParent(removed.state, {
+    userId: 'user_tomb',
+    email: 'tomb@example.com',
+    saves: [{ eventId: 'pumpkin', savedAt: '2026-11-01T00:00:00.000Z' }],
+  })
+  const syncTombstone = stale.saves.find((item) => item.eventId === 'pumpkin')
+  assert.ok(syncTombstone?.removedAt)
+  const row = (stale.state || removed.state).savedEvents.find((item) => item.eventId === 'pumpkin')
+  assert.ok(row?.removedAt)
+  assert.equal(buildAudienceRows(stale.state || removed.state)[0].savedCount, 0)
+})
+
