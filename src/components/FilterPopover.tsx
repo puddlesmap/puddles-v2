@@ -7,6 +7,7 @@ import { BrowseLocationOptions } from './filters/BrowseLocationOptions'
 import { BrowseDayOptions } from './filters/BrowseDayOptions'
 import { ActivityTypeFilterPills } from './filters/ActivityTypeFilterPills'
 import { LanguageFilterOptions } from './filters/LanguageFilterOptions'
+import type { EventLanguageId } from '../utils/eventLanguages'
 import { trackBrowseFiltersApplied, trackCitySelected } from '../utils/analytics'
 
 const TIME_OPTIONS: { key: TimeFilter; label: string; sub: string }[] = [
@@ -34,6 +35,8 @@ interface FilterPopoverProps {
   pickedYmd?: string | null
   onPickDate?: (ymd: string) => void
   onClearPickedDate?: () => void
+  /** Languages with ≥1 matching event in the current browse pool. */
+  availableLanguages?: EventLanguageId[]
 }
 
 export function FilterPopover({
@@ -49,6 +52,7 @@ export function FilterPopover({
   pickedYmd = null,
   onPickDate,
   onClearPickedDate,
+  availableLanguages,
 }: FilterPopoverProps) {
   const [draft, setDraft] = useState(filters)
 
@@ -234,6 +238,7 @@ export function FilterPopover({
               <LanguageFilterOptions
                 selected={draft.languages ?? []}
                 onChange={(languages) => setDraft({ ...draft, languages })}
+                availableLanguages={availableLanguages}
               />
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
