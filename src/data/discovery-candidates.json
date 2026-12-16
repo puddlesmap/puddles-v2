@@ -9,9 +9,9 @@
     "days": 90
   },
   "stats": {
-    "candidates": 262,
+    "candidates": 266,
     "alreadyOnPuddles": 169,
-    "newForReview": 93,
+    "newForReview": 97,
     "bySource": {
       "Calendar Watchlist · Marti Foster Yoga": 5,
       "Calendar Watchlist · Los Altos History Museum": 1,
@@ -43,7 +43,11 @@
       "Mountain View Library · LibCal": 55,
       "Palo Alto Library · BiblioCommons": 43,
       "Calendar Watchlist · Linden Tree Books": 13,
-      "SCCL · Los Altos": 4
+      "SCCL · Los Altos": 4,
+      "Downtown Los Altos Village Association": 1,
+      "City of Menlo Park": 1,
+      "San Mateo County Libraries": 1,
+      "Sunnyvale Public Library": 1
     }
   },
   "candidates": [
@@ -9886,6 +9890,150 @@
       "reviewStatus": "pending",
       "convertedEventId": "",
       "lastChecked": ""
+    },
+    {
+      "id": "downtown-los-altos-holiday-market-state-street-2026-12-17-16-00",
+      "title": "Downtown Los Altos Holiday Market",
+      "date": "2026-12-17",
+      "startTime": "16:00",
+      "endTime": "20:00",
+      "venue": "State Street",
+      "room": "",
+      "address": "State Street, Downtown Los Altos, CA",
+      "city": "Los Altos",
+      "lat": null,
+      "lng": null,
+      "ageRange": "All ages",
+      "ageMin": null,
+      "ageMax": null,
+      "audiences": "",
+      "types": [
+        "Festivals & Community"
+      ],
+      "categoryTags": [
+        "Festivals & Community"
+      ],
+      "cost": "See organizer",
+      "description": "Meet Santa, listen to live music and browse holiday gifts from local vendors at the evening market on State Street.",
+      "tips": "",
+      "internalReviewNotes": "Check previous Hidden occurrence reason; verify exact map pin and free entry; Image rights not verified: approved local clay. Seasonal suggestion only; do not publish. Evidence: December 17, 4–8 p.m.; live music, Santa, and 50+ local market vendors.",
+      "imageUrl": "/event-fallbacks/festivals.png",
+      "eventUrl": "https://downtownlosaltos.org/event/holiday-market-2/",
+      "source": "Downtown Los Altos Village Association",
+      "isCancelled": false,
+      "isRecurring": false,
+      "alreadyOnPuddles": false,
+      "reviewStatus": "pending",
+      "convertedEventId": "",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "popcorn-and-pajamas-belle-haven-community-campus-2026-12-18-17-30",
+      "title": "Popcorn and Pajamas",
+      "date": "2026-12-18",
+      "startTime": "17:30",
+      "endTime": "19:30",
+      "venue": "Belle Haven Community Campus",
+      "room": "Event Hall",
+      "address": "100 Terminal Ave, Menlo Park, CA 94025",
+      "city": "Menlo Park",
+      "lat": 37.4789018,
+      "lng": -122.168162,
+      "ageRange": "All ages",
+      "ageMin": null,
+      "ageMax": null,
+      "audiences": "",
+      "types": [
+        "Festivals & Community"
+      ],
+      "categoryTags": [
+        "Festivals & Community"
+      ],
+      "cost": "Free",
+      "description": "Watch The Grinch in holiday pajamas, make crafts and enjoy popcorn and hot cocoa together.",
+      "tips": "info|Bring a blanket and pillow to the Event Hall.",
+      "internalReviewNotes": "Verify existing venue geocode if null; Image rights not verified: approved local clay. Seasonal suggestion only; do not publish. Evidence: December 18, 5:30–7:30 p.m.; free family film, popcorn, cocoa and crafts; event hall.",
+      "imageUrl": "/event-fallbacks/festivals.png",
+      "eventUrl": "https://www.menlopark.gov/Citywide-calendar/Community-events/20261218-Popcorn-and-Pajamas",
+      "source": "City of Menlo Park",
+      "isCancelled": false,
+      "isRecurring": false,
+      "alreadyOnPuddles": false,
+      "reviewStatus": "pending",
+      "convertedEventId": "",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "family-storytime-with-stay-and-play-atherton-library-2026-12-19-10-30",
+      "title": "Family Storytime With Stay and Play!",
+      "date": "2026-12-19",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venue": "Atherton Library",
+      "room": "Children’s room",
+      "address": "2 Dinkelspiel Station Lane, Atherton, CA 94027",
+      "city": "Atherton",
+      "lat": null,
+      "lng": null,
+      "ageRange": "0–2, 2–5",
+      "ageMin": null,
+      "ageMax": null,
+      "audiences": "",
+      "types": [
+        "Stories"
+      ],
+      "categoryTags": [
+        "Stories"
+      ],
+      "cost": "Free",
+      "description": "Sing, move and hear stories in the children’s room, then stay for playtime with other families.",
+      "tips": "info|Storytime fills the first half hour.",
+      "internalReviewNotes": "Verify existing venue geocode if null; Image rights not verified: approved local clay. Seasonal suggestion only; do not publish. Evidence: December 19, 10:30–11:30 a.m.; 30-minute storytime followed by play; Atherton children’s room.",
+      "imageUrl": "/event-fallbacks/stories.png",
+      "eventUrl": "https://smcl.bibliocommons.com/v2/events/6a97433c341bb11431ee69cf",
+      "source": "San Mateo County Libraries",
+      "isCancelled": false,
+      "isRecurring": false,
+      "alreadyOnPuddles": false,
+      "reviewStatus": "pending",
+      "convertedEventId": "",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "preschool-storytime-sunnyvale-main-library-2026-12-16-11-00",
+      "title": "Preschool Storytime",
+      "date": "2026-12-16",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "venue": "Sunnyvale Main Library",
+      "room": "Program Room Half B",
+      "address": "665 W Olive Ave, Sunnyvale, CA 94086",
+      "city": "Sunnyvale",
+      "lat": null,
+      "lng": null,
+      "ageRange": "3–5",
+      "ageMin": 3,
+      "ageMax": 5,
+      "audiences": "",
+      "types": [
+        "Stories"
+      ],
+      "categoryTags": [
+        "Stories"
+      ],
+      "cost": "Free",
+      "description": "Listen to stories together during a library storytime for preschoolers and their caregivers.",
+      "tips": "info|No registration required; doors close when the room fills.",
+      "internalReviewNotes": "Verify existing venue geocode if null; Image rights not verified: approved local clay. Seasonal suggestion only; do not publish. Evidence: December 16, 11–11:30 a.m.; free; ages 3–5 with caregivers, no registration, capacity limited.",
+      "imageUrl": "/event-fallbacks/stories.png",
+      "eventUrl": "https://sunnyvale.libcal.com/event/14784038",
+      "source": "Sunnyvale Public Library",
+      "isCancelled": false,
+      "isRecurring": false,
+      "alreadyOnPuddles": false,
+      "reviewStatus": "pending",
+      "convertedEventId": "",
+      "lastChecked": "2026-12-11"
     }
   ]
 }
